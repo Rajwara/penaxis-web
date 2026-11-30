@@ -454,27 +454,39 @@ export const whyUsMetrics = [
 ];
 
 export const team = [
+  // Order = the grid on /game-changers, 3 per row.
+  // Row 1
   { name: "Adeel Aslam", role: "CEO & Founder", image: "/images/team/adeel-aslam.webp", bio: "Leads vision and strategy for everything we build." },
   { name: "Shahzad Ali", role: "Co-Founder & COO", image: "/images/team/shahzad-ali.webp", bio: "Keeps operations running smoothly and the business on solid ground." },
   { name: "Muhammad Akram", role: "Co-Founder & COO", image: "/images/team/muhammad-akram.webp", linkedin: "https://www.linkedin.com/in/muhammadakram12", bio: "Leads strategy and operations behind every successful project." },
-  { name: "Sopio Pipia", role: "Business Partner", image: "/images/team/sopio-pipia.webp", linkedin: "https://www.linkedin.com/in/sopio-pipia", bio: "Builds partnerships and growth opportunities across every market." },
+  // Row 2
   { name: "Laiba Zafar", role: "Social Media Coordinator", image: "/images/team/laiba-zafar.webp", bio: "Shapes our voice and presence across every platform." },
   { name: "Saad Sultan", role: "Lead CRM & Automation Engineer", image: "/images/team/saad-sultan.webp", bio: "Builds the CRM and automation systems that keep everything connected." },
-  { name: "Sumaira Hussain", role: "HR Operations Executive", image: "/images/team/sumaira-hussain.webp", bio: "Keeps HR operations running smoothly for the whole team." },
-  { name: "Hamza Durrani", role: "Business Development Manager", image: "/images/team/hamza-durrani.webp", bio: "Drives new business and keeps the pipeline moving." },
-  { name: "Fizza Shahzad", role: "Creative & Brand Lead", image: "/images/team/fizza-shahzad.webp", bio: "Creates content that gets people talking." },
-  { name: "Zaid Bin Arif", role: "Business Analyst", image: "/images/team/zaid-bin-arif.webp", bio: "Connects with prospects and turns conversations into deals." },
-  { name: "Abdullah Sadiq", role: "Outbound Growth Specialist", image: "/images/team/abdullah-sadiq.webp", bio: "Opens doors and builds relationships that turn into partnerships." },
   { name: "Adnan Farooq", role: "Business Operations & Accounts Executive", image: "/images/team/adnan-farooq.webp", bio: "Keeps the books balanced and operations running without friction." },
+  // Row 3
+  { name: "Abdul Ahad", role: "Performance Marketing", image: "/images/team/abdul-ahad.webp", bio: "Runs the paid campaigns that keep qualified leads coming in." },
+  { name: "Sumaira Hussain", role: "HR Operations Executive", image: "/images/team/sumaira-hussain.webp", bio: "Keeps HR operations running smoothly for the whole team." },
+  { name: "Abdullah Sadiq", role: "Outbound Growth Specialist", image: "/images/team/abdullah-sadiq.webp", bio: "Opens doors and builds relationships that turn into partnerships." },
+  // Row 4
+  { name: "Zaid Bin Arif", role: "Business Analyst", image: "/images/team/zaid-bin-arif.webp", bio: "Connects with prospects and turns conversations into deals." },
   { name: "Hamza Khan", role: "Motion Graphics Designer", image: "/images/team/hamza-khan.webp", bio: "Turns ideas into clean, thoughtful visuals." },
-  { name: "Ali Raza", role: "Sales Development Representative", image: "/images/team/ali-raza.webp", bio: "Builds relationships that grow into long-term partnerships." },
+  { name: "Fizza Shahzad", role: "Creative & Brand Lead", image: "/images/team/fizza-shahzad.webp", bio: "Creates content that gets people talking." },
+  // Row 5
   { name: "Musahb Ali", role: "Data Strategy Specialist", image: "/images/team/musahb-ali.webp", bio: "Turns raw data into clear, actionable strategy." },
+  { name: "Hamza Durrani", role: "Business Development Manager", image: "/images/team/hamza-durrani.webp", bio: "Drives new business and keeps the pipeline moving." },
+  { name: "Maryam", role: "Regional Growth Partner - Georgia", image: "", bio: "Grows Penaxis's presence and partnerships in Georgia." }, // photo to come
+  // Row 6
   { name: "Asad Saleem Farooq", role: "Regional Growth Partner - North America", image: "/images/team/asad-saleem-farooq.webp", bio: "Grows Penaxis's presence and partnerships across North America." },
+  { name: "Sopio Pipia", role: "Business Partner", image: "/images/team/sopio-pipia.webp", linkedin: "https://www.linkedin.com/in/sopio-pipia", bio: "Builds partnerships and growth opportunities across every market." },
+  { name: "Umer Faraz", role: "Regional Sales Manager", image: "/images/team/umer-faraz.webp", bio: "Drives regional sales strategy and keeps the pipeline moving forward." },
+  // Row 7
+  { name: "Ali Raza", role: "Sales Development Representative", image: "/images/team/ali-raza.webp", bio: "Builds relationships that grow into long-term partnerships." },
   { name: "Ahmad Raza", role: "CMS and Web Solutions Expert", image: "/images/team/ahmad-raza.webp", bio: "Builds and maintains CMS-powered websites and web solutions for clients." },
   { name: "Hamza Shabbir", role: "Business Development Representative", image: "/images/team/hamza-shabbir.webp", bio: "Opens conversations that turn into new business." },
+  // Row 8
+  { name: "Maryam", role: "Business Development Representative - Germany", image: "", bio: "Opens conversations that turn into new business in Germany." }, // photo to come
   { name: "Muhammad Saad Salman", role: "CMS Developer", image: "/images/team/muhammad-saad-salman.webp", bio: "Builds and maintains the CMS-powered sites and platforms our clients run on." },
-  { name: "Umer Faraz", role: "Regional Sales Manager", image: "/images/team/umer-faraz.webp", bio: "Drives regional sales strategy and keeps the pipeline moving forward." },
-  { name: "Abdul Ahad", role: "Performance Marketing", image: "/images/team/abdul-ahad.webp", bio: "Runs the paid campaigns that keep qualified leads coming in." },
+  { name: "Muzzam", role: "", image: "", bio: "" }, // role and photo to come
 ];
 
 export const contact = {

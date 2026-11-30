@@ -99,7 +99,7 @@ export default function TeamPage() {
           <div className="tm-grid">
             {team.map((m, i) => (
               <article
-                key={m.name}
+                key={`${m.name}-${i}`}
                 className={`tm-card tm-reveal ${DIR[i % 3]}`}
                 style={{ transitionDelay: `${(i % 3) * 0.1}s` }}
               >
