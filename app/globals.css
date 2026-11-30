@@ -13209,3 +13209,5 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 @media (min-width: 801px) { .nx-collage { grid-template-rows: 400px 345px; } }
 /* Industries hero collage: Penaxis images are already purple-graded, so keep their colour (only slightly dimmed for the text) */
 .nx-tile img[src*="/industries-page/hero-"] { filter: saturate(.95) brightness(.88); }
+/* Industries hero: bottom-right tile no longer slides under the two above it, so every tile has the same 16px gap */
+@media (min-width: 801px) { .nx-hero .nx-t6 { margin-top: 0; } }
