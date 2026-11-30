@@ -23,17 +23,18 @@ export default function CaseStudiesMegaMenu() {
       cta={{ label: "Talk to us", href: "/case-studies#lets-work-together" }}
       sectionLabel="Latest work"
       viewAll={{ label: "All case studies", href: "/case-studies" }}
-    >
-      <div className="mm-filters">
-        <div className="mm-filter-row">
-          <span className="mm-filter-label">Explore:</span>
+      introExtra={
+        <div className="mm-intro-filters">
+          <span className="mm-intro-filters-label">Explore</span>
           {FILTER_MODES.map((m) => (
-            <a key={m.id} href={modeHref(m.id)} className="svc-tag">
+            <a key={m.id} href={modeHref(m.id)} className="mm-intro-filter">
               {m.label}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </a>
           ))}
         </div>
-      </div>
+      }
+    >
       <div className="mm-grid mm-grid--3">
         {LATEST.map((c) => (
           <a key={c.slug} href={`/case-studies/${c.slug}`} className="mm-work">

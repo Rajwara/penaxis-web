@@ -13,6 +13,7 @@ type Props = {
   cta: { label: string; href: string };
   sectionLabel: string;
   viewAll: { label: string; href: string };
+  introExtra?: ReactNode; // optional block in the dark intro panel, under the text
   children: ReactNode;
 };
 
@@ -24,13 +25,14 @@ function Arrow() {
   );
 }
 
-export default function MegaShell({ eyebrow, title, text, cta, sectionLabel, viewAll, children }: Props) {
+export default function MegaShell({ eyebrow, title, text, cta, sectionLabel, viewAll, introExtra, children }: Props) {
   return (
     <div className="mega-panel mm">
       <div className="mm-intro">
         <p className="mm-eyebrow">{eyebrow}</p>
         <p className="mm-title">{title}</p>
         <p className="mm-text">{text}</p>
+        {introExtra}
         <a href={cta.href} className="mm-cta">
           <span>{cta.label}</span>
           <span className="mm-cta-icon">
