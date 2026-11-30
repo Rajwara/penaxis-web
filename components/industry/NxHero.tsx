@@ -5,17 +5,17 @@ import type { ReactNode } from "react";
 // collage with a centred title, intro, frosted "describe what you want to
 // build" bar and chip links. Used on /industries and every single industry
 // page. Wrap-free: brings its own .nx scope. Styles: .nx-* in globals.css.
-// TEMP IMAGES: the template's own images until Penaxis uploads replacements.
+// Collage images: Penaxis uploads (public/images/industries-page/hero-1..7).
 
 const CDN = "https://8ded8880.delivery.rocketcdn.me/themes/neuros/wp-content/uploads/";
 export const NX_IMG = {
-  t1: CDN + "2024/03/home-4-1-min.jpg",
-  t2a: CDN + "2024/03/home-4-2-min.jpg",
-  t2b: CDN + "2024/02/mitchell-luo-mkNOHMD3a-I-unsplash-2-min.jpg",
-  t3: CDN + "2024/03/home-4-4-min.jpg",
-  t4: CDN + "2024/03/closeup-red-pattern-with-hexagon-holes-1-min.jpg",
-  t5: CDN + "2024/03/home-4-3-min.jpg",
-  t6: CDN + "2024/03/home-4-5-min.jpg",
+  t1: "/images/industries-page/hero-1.webp",
+  t2a: "/images/industries-page/hero-2.webp",
+  t2b: "/images/industries-page/hero-3.webp",
+  t3: "/images/industries-page/hero-4.webp",
+  t4: "/images/industries-page/hero-5.webp",
+  t5: "/images/industries-page/hero-6.webp",
+  t6: "/images/industries-page/hero-7.webp",
   aboutBg: CDN + "2024/03/Vector.png",
   aboutShape: CDN + "2024/03/2.png",
   waves: CDN + "2024/04/home-4-bg-1.png",
