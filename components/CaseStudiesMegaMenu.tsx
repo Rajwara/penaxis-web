@@ -23,7 +23,7 @@ export default function CaseStudiesMegaMenu() {
     <MegaShell
       eyebrow="Case studies"
       title="Work that speaks for itself"
-      text={`${caseStudies.length} projects across logistics, healthcare, SaaS, e-commerce and more.`}
+      text="Projects across logistics, healthcare, SaaS, e-commerce and more."
       cta={{ label: "Talk to us", href: "/case-studies#lets-work-together" }}
       sectionLabel="Latest work"
       viewAll={{ label: "All case studies", href: "/case-studies" }}
@@ -45,10 +45,10 @@ export default function CaseStudiesMegaMenu() {
           <a key={c.slug} href={`/case-studies/${c.slug}`} className="mm-work">
             <span className="mm-work-img">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.gridImage || c.image} alt="" loading="lazy" />
+              <img src={c.bannerImages[0] || c.gridImage || c.image} alt="" loading="lazy" />
             </span>
-            <span className="mm-work-tag">{c.tags[0]}</span>
-            <span className="mm-work-title">{c.title}</span>
+            <span className="mm-work-tag">{c.industry}</span>
+            <span className="mm-work-title">{c.shortTitle}</span>
           </a>
         ))}
       </div>

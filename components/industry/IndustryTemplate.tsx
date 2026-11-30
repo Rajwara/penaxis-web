@@ -29,18 +29,6 @@ import "@fontsource-variable/wix-madefor-display/index.css";
 
 type Industry = (typeof industries)[number];
 
-// Closest real project for industries that have no case study tagged with them.
-const RELATED_CASES: Record<string, string[]> = {
-  "Hospitality & Tourism": ["hotel-booking-revenue-platform"],
-  "Fashion, Beauty & Lifestyle": ["luxury-furniture-ecommerce"],
-  "Architecture, Interiors & Fit-Out": ["luxury-furniture-ecommerce"],
-  "Pharmaceuticals & Life Sciences": ["patient-care-management-platform"],
-  "Physiotherapy & Rehabilitation": ["patient-care-management-platform"],
-  "Mental Health & Psychology": ["patient-care-management-platform"],
-  "Wholesale & Distribution": ["drivelo-logistics-platform"],
-  "Cybersecurity & Information Security": ["cybersecurity-hr-platform"],
-};
-
 const Label = ({ children }: { children: React.ReactNode }) => <span className="nx-label">{children}</span>;
 
 function Btn({ href, children, light }: { href: string; children: React.ReactNode; light?: boolean }) {
@@ -54,11 +42,11 @@ function Btn({ href, children, light }: { href: string; children: React.ReactNod
 
 export default function IndustryTemplate({ industry }: { industry: Industry }) {
   const extra = INDUSTRY_EXTRAS[industry.title];
-  // Real projects for this industry: case studies tagged with it, plus a
-  // hand-picked closest match for industries without a tagged project.
-  // Delivered projects first, max 2. No match -> the section is hidden.
-  const own = caseStudies.filter((s) => s.tags.includes(industry.title) || (RELATED_CASES[industry.title] ?? []).includes(s.slug));
-  const studies = [...own].sort((a, b) => Number(b.status === "delivered") - Number(a.status === "delivered")).slice(0, 2);
+  // Projects for this industry: case studies tagged with it (real ones
+  // first), max 2. No match -> the section is hidden.
+  const own = caseStudies.filter((s) => s.tags.includes(industry.title));
+  // already ordered real projects first (confirmed -> stated -> illustrative)
+  const studies = own.slice(0, 2);
   const svc = (extra?.services ?? services.map((s) => s.slug))
     .map((slug) => services.find((s) => s.slug === slug))
     .filter((s): s is (typeof services)[number] => !!s);
@@ -115,7 +103,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
               <div className="nx-proj-head pd-reveal">
                 <div>
                   <Label>case studies</Label>
-                  <h2 id="nx-proj-title" className="nx-h2">Real projects in this industry</h2>
+                  <h2 id="nx-proj-title" className="nx-h2">{studies.some((s) => s.status !== "illustrative") ? "Projects in this industry" : "Example projects in this industry"}</h2>
                 </div>
                 <Btn href="/case-studies">All case studies</Btn>
               </div>
@@ -127,7 +115,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
                       <span className="nx-proj-media">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img} alt="" loading="lazy" />
-                        <span className="nx-proj-status">{s.status === "delivered" ? "Delivered" : "Concept"}</span>
+                        <span className="nx-proj-status">{s.status === "delivered" ? "Delivered" : s.status === "concept" ? "Proposal" : "Illustrative"}</span>
                       </span>
                       <span className="nx-proj-body">
                         <span className="nx-proj-tags">

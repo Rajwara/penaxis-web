@@ -76,7 +76,7 @@ export const FAQ: FaqTopic[] = [
       {
         q: "Can we see examples of what you've built before?",
         a: "Yes - explore our case studies for real, delivered projects across industries like logistics, healthcare, and e-commerce, with the actual problems we solved and what we built.",
-        image: "/images/case-studies/grid/drivelo-logistics-platform-grid.webp",
+        image: "/images/case-studies/px/px-041-grid.webp",
         link: { label: "Case studies", href: "/case-studies" },
       },
       // Getting Started

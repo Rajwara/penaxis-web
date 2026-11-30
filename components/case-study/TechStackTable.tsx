@@ -6,7 +6,7 @@ export default function TechStackTable({ groups }: { groups: { label: string; it
   return (
     <div className="csx-tech pd-reveal" role="table" aria-label="Tech stack">
       {groups.map((g) => {
-        const items = g.items.split(",").map((s) => techItem(s.trim())).filter((i) => i.name);
+        const items = g.items.split(g.items.includes(" · ") ? " · " : ",").map((s) => techItem(s.trim())).filter((i) => i.name);
         const withLogo = items.filter((i) => i.logos.length);
         const text = items.filter((i) => !i.logos.length);
         return (

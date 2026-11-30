@@ -13190,3 +13190,18 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 /* Industry page banners: the scene sits along the bottom of each image, so
    anchor the crop low (image moves up) instead of cropping from the centre. */
 .abh-bg[src*="/industry-banners/"] { object-position: 50% 92%; }
+/* Case study: notice on illustrative / proposal-stage drafts */
+.csx-draft-note { margin: -16px 0 32px; padding: 14px 18px; border: 1px solid rgba(106,68,154,.35); border-radius: 14px; background: rgba(106,68,154,.07); font-size: 15px; line-height: 1.5; color: #3d2a57; }
+.csx-draft-note strong { color: #6A449A; }
+.csx-facts { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.csv2-cardgrid .csv2-tag.is-draft { background: #6A449A; border-color: #6A449A; color: #fff; }
+/* Case-study cards: long anonymised titles get a smaller heading */
+.csv2-cardgrid .hv2c-card-title, .ics-card .hv2c-card-title { font-size: clamp(26px, 2.1vw, 34px); line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* Case-study grid: cards grow with their content (long titles, more tags),
+   tighter heading gap; the decorative corner icon is dropped here. */
+.csv2-cardgrid .hv2c-card { height: auto; min-height: 30rem; }
+.csv2-cardgrid .hv2c-card-icon { display: none; }
+.csv2-cardgrid .hv2c-card-head { padding-bottom: 1.5rem; }
+.csv2-cardgrid .hv2c-card-bottom { height: 0.5rem; }
+/* Homepage featured cards: same smaller title size for long titles */
+.hv2c-carousel .hv2c-card-title { font-size: clamp(26px, 2.1vw, 34px); line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }

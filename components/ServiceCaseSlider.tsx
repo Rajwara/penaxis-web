@@ -17,16 +17,16 @@ const toCard = (c: Study): SliderCard => ({
   href: `/case-studies/${c.slug}`,
   title: CASE_STUDY_SHORT_TITLES[c.slug] ?? c.title,
   blurb: c.blurb,
-  image: ("cardImage" in c && c.cardImage) || ("bannerImages" in c && c.bannerImages?.[0]) || c.gridImage || c.image,
-  highlightTag: c.tags[0],
+  image: c.cardImage || c.bannerImages[0] || c.gridImage || c.image,
+  highlightTag: c.status === "illustrative" ? "Illustrative" : c.industry,
   tags: (CASE_STUDY_CAPABILITIES[c.slug] ?? []).slice(0, 2),
   metrics: (c.metrics ?? []).slice(0, 2),
 });
 
-const delivered = (a: Study, b: Study) => Number(b.status === "delivered") - Number(a.status === "delivered");
 
 export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string; serviceTitle: string }) {
-  const own = caseStudies.filter((c) => (CASE_STUDY_SERVICES[c.slug] ?? []).includes(slug)).sort(delivered);
+  // caseStudies is already ordered real projects first
+  const own = caseStudies.filter((c) => (CASE_STUDY_SERVICES[c.slug] ?? []).includes(slug));
   const topUp = own.length >= 3 ? [] : caseStudies.filter((c) => !own.includes(c) && c.status === "delivered").slice(0, 4 - own.length);
   const studies = [...own, ...topUp].slice(0, 8);
   const isOwn = topUp.length === 0;
@@ -35,11 +35,11 @@ export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string
     <CardSlider
       id="svc-cases-title"
       eyebrow="Case studies"
-      title={isOwn ? "Results from real projects." : "Featured work."}
+      title={isOwn ? "Selected projects." : "Featured work."}
       intro={
         isOwn
-          ? `Real projects where we delivered ${serviceTitle.toLowerCase()} for our clients.`
-          : "A selection of real projects we have designed, built and delivered for our clients."
+          ? `Projects where we brought ${serviceTitle.toLowerCase()} to life, from strategy to launch.`
+          : "A selection of projects we have designed, built and delivered for our clients."
       }
       cards={studies.map(toCard)}
       hoverLabel="View case study"

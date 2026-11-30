@@ -13,41 +13,32 @@ export const FILTER_MODES: { id: FilterMode; label: string }[] = [
   { id: "tech", label: "By tools & technology" },
 ];
 
-// Which service(s) each case study shows. Matches the service pages' "Proof"
-// picks. Assigned from each project write-up - REVIEW before launch.
-export const CASE_STUDY_SERVICES: Record<string, string[]> = {
-  "drivelo-logistics-platform": ["web-crm-software"],
-  "ai-receptionist-visitor-kiosk": ["ai-mvp"],
-  "bidlogics-tender-intelligence": ["ai-mvp"],
-  "seka-gravel-cycling-platform": ["web-crm-software"],
-  "hotel-booking-revenue-platform": ["ai-mvp", "web-crm-software"],
-  "the-plate-agent-marketplace": ["ai-mvp", "web-crm-software"],
-  "dry-cleaning-delivery-platform": ["web-crm-software", "digital-transformation"],
-  "cybersecurity-hr-platform": ["digital-transformation", "web-crm-software"],
-  "ai-automotive-search-oktabytes": ["ai-mvp"],
-  "patient-care-management-platform": ["web-crm-software", "digital-transformation"],
-  "recruitment-talent-platform": ["digital-transformation", "ai-mvp"],
-  "luxury-furniture-ecommerce": ["web-crm-software"],
-};
+// Which service(s) each case study delivered (from the case study data).
+export const CASE_STUDY_SERVICES: Record<string, string[]> = Object.fromEntries(caseStudies.map((c) => [c.slug, c.services]));
 
 // Tools & technology groups, matched against each case study's tech stack.
 const TECH: { label: string; re: RegExp }[] = [
-  { label: "AI & LLMs", re: /OpenAI|Claude|Gemini|Llama|LangChain|GPT|Whisper|SageMaker/i },
+  { label: "AI & LLMs", re: /OpenAI|Claude|Gemini|Llama|LangChain|GPT|Whisper|SageMaker|DeepSeek|Qwen|Gemma|Mistral|CrewAI|Dify/i },
+  { label: "AI agents & voice", re: /CrewAI|LangGraph|Vapi|Deepgram|ElevenLabs|Retell|voice agent/i },
+  { label: "Automation (n8n, Make, Zapier)", re: /\bn8n\b|\bMake\b|Zapier|UiPath|Power Automate/ },
   { label: "React & Next.js", re: /\bReact\b|Next\.js/ },
-  { label: "Mobile apps", re: /React Native|Kotlin|iOS|Android/ },
+  { label: "Mobile apps", re: /React Native|Flutter|Kotlin|Swift|iOS|Android/ },
+  { label: "Python, Django & FastAPI", re: /Python|FastAPI|Django/ },
   { label: "Node.js & NestJS", re: /Node\.js|NestJS/ },
-  { label: "Python & FastAPI", re: /Python|FastAPI/ },
   { label: "PostgreSQL", re: /PostgreSQL/ },
   { label: "AWS", re: /\bAWS\b|Amazon/ },
-  { label: "Azure", re: /Azure/ },
-  { label: "Docker", re: /Docker/ },
-  { label: "Stripe & payments", re: /Stripe|Checkout\.com|PayPal/ },
+  { label: "Azure & Microsoft", re: /Azure|Microsoft|Power BI|Dynamics/ },
+  { label: "Google Cloud & Firebase", re: /Google Cloud|Firebase|Cloud Run/ },
+  { label: "CRM (Salesforce, HubSpot, Zoho)", re: /Salesforce|HubSpot|Zoho|Monday\.com|Pipedrive/ },
+  { label: "WhatsApp & messaging", re: /WhatsApp|Twilio|SMS gateway/ },
+  { label: "Stripe & payments", re: /Stripe|Checkout\.com|PayPal|Moyasar|payment gateway/i },
   { label: "Shopify", re: /Shopify/ },
-  { label: "Webflow", re: /Webflow/ },
+  { label: "WordPress & Webflow", re: /WordPress|Webflow/ },
+  { label: "SEO & analytics", re: /Google Analytics|Search Console|Semrush|Ahrefs|Looker Studio/ },
+  { label: "3D & WebGL", re: /Three\.js|WebGL|Blender|React Three Fiber/ },
 ];
 
-const stackText = (s: Study) =>
-  ("techStack" in s && Array.isArray(s.techStack) ? s.techStack.map((g) => g.items).join(", ") : "");
+const stackText = (s: Study) => [...s.technologies, ...s.techStack.map((g) => g.items)].join(" · ");
 
 const keep = (opts: FilterOption[]) => opts.filter((o) => caseStudies.some(o.match));
 

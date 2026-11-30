@@ -45,7 +45,11 @@ const MOBILE_SUBMENUS: Record<string, { items: { label: string; href: string }[]
     items: INDUSTRY_MENU.flatMap((g) => g.items),
   },
   "Case Studies": {
-    items: caseStudies.map((c) => ({ label: c.title, href: `/case-studies/${c.slug}` })),
+    // first six (real projects first) + the full list
+    items: [
+      ...caseStudies.slice(0, 6).map((c) => ({ label: c.shortTitle, href: `/case-studies/${c.slug}` })),
+      { label: "All case studies", href: "/case-studies" },
+    ],
   },
 };
 

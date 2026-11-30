@@ -5,25 +5,24 @@ import { useEffect, useRef } from "react";
 import { caseStudies } from "@/lib/data";
 import { CASE_STUDY_SHORT_TITLES } from "@/lib/caseStudyCards";
 
-// /industries "07 Featured case studies": a premium horizontal slider of
-// published, delivered case studies only (real imagery + the metrics already
-// shown on each case study page). Aleafiate, PharmaCrop and FP Global are
-// NOT included until their case studies are approved and published.
-// "services" = our reading of what each project delivered - confirm before launch.
+// /industries "07 Featured case studies": a horizontal slider of real
+// (confirmed) case studies, using the data from lib/caseStudies.ts. Only
+// confirmed and stated engagements are featured - never illustrative drafts.
 
-const FEATURED: { slug: string; industry: string; services: string[] }[] = [
-  { slug: "hotel-booking-revenue-platform", industry: "Hospitality & Tourism", services: ["Custom software", "Dashboards", "AI forecasting"] },
-  { slug: "drivelo-logistics-platform", industry: "Logistics & Transportation", services: ["Mobile apps", "Dispatch platform", "Website"] },
-  { slug: "the-plate-agent-marketplace", industry: "Automotive & Mobility", services: ["Marketplace", "AI valuation", "Payments"] },
-  { slug: "cybersecurity-hr-platform", industry: "Cybersecurity & Information Security", services: ["Corporate website", "HR platform"] },
-  { slug: "seka-gravel-cycling-platform", industry: "Sports, Fitness & Wellness", services: ["CMS website", "Memberships", "Marketplace"] },
-];
+const FEATURED_IDS = ["PX-041", "PX-007", "PX-045", "PX-003", "PX-058", "PX-029"];
 
-const SLIDES = FEATURED.flatMap((f) => {
-  const c = caseStudies.find((s) => s.slug === f.slug);
+const SLIDES = FEATURED_IDS.flatMap((id) => {
+  const c = caseStudies.find((s) => s.id === id && s.draftStatus !== "illustrative");
   if (!c) return [];
-  const image = ("cardImage" in c && c.cardImage) || ("bannerImages" in c && c.bannerImages?.[0]) || c.gridImage || c.image;
-  return [{ ...f, title: CASE_STUDY_SHORT_TITLES[c.slug] ?? c.title, blurb: c.blurb, image, metrics: (c.metrics ?? []).slice(0, 2) }];
+  return [{
+    slug: c.slug,
+    industry: c.industry,
+    services: c.subServices.slice(0, 2),
+    title: CASE_STUDY_SHORT_TITLES[c.slug] ?? c.title,
+    blurb: c.blurb,
+    image: c.cardImage || c.bannerImages[0] || c.gridImage || c.image,
+    metrics: (c.metrics ?? []).slice(0, 2),
+  }];
 });
 
 function CardIcon() {

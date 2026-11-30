@@ -306,6 +306,8 @@ export default function CaseStudyV2Grid() {
                       </div>
                       <p className="hv2c-card-desc">{study.blurb}</p>
                       <div className="csv2-card-tags">
+                        {study.draftStatus === "illustrative" && <span className="csv2-tag is-draft">Illustrative</span>}
+                        {study.draftStatus === "proposal" && <span className="csv2-tag is-draft">Proposal stage</span>}
                         {study.tags.map((tag) => (
                           <span
                             key={tag}

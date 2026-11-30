@@ -5,8 +5,6 @@ import Footer from "@/components/Footer";
 import DetailLayout, { DetailArticle, DetailGallery, DetailH2, DetailList, DetailNav, DetailP } from "@/components/detail/DetailLayout";
 import Link from "next/link";
 import { caseStudies, services, slugify } from "@/lib/data";
-import { CASE_STUDY_SERVICES } from "@/lib/caseStudyFilters";
-import { CASE_STUDY_AI } from "@/lib/caseStudyAI";
 import CaseStudyStats from "@/components/case-study/CaseStudyStats";
 import TechStackTable from "@/components/case-study/TechStackTable";
 
@@ -15,6 +13,8 @@ import TechStackTable from "@/components/case-study/TechStackTable";
 // facts (industries, services, built with: as tags) -> hero in a browser
 // mockup -> project overview + stats counter -> gallery -> what we built ->
 // AI in this project -> tech stack -> impact -> prev/next.
+// Content: lib/caseStudies.ts (case study repository, anonymised). Illustrative
+// drafts carry a visible notice and are hidden automatically at launch.
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -41,15 +41,16 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
   const imgs = study.bannerImages ?? [];
   const hero = imgs[0] || study.gridImage || study.image;
   const thumb = (c: (typeof caseStudies)[number]) => c.gridImage || c.image;
-  const stack = study.techStack?.[0]?.items.split(",").slice(0, 3).map((x) => x.trim());
-  const svc = (CASE_STUDY_SERVICES[study.slug] ?? [])
+  const stack = study.technologies.slice(0, 3);
+  const svc = study.services
     .map((id) => services.find((x) => x.slug === id))
     .filter((x): x is (typeof services)[number] => !!x);
-  const ai = CASE_STUDY_AI[study.slug];
+  const ai = study.ai;
   const facts: { label: string; tags: { text: string; href?: string }[] }[] = [
     { label: study.tags.length > 1 ? "Industries" : "Industry", tags: study.tags.map((t) => ({ text: t, href: `/industries/${slugify(t)}` })) },
     ...(svc.length ? [{ label: svc.length > 1 ? "Services" : "Service", tags: svc.map((x) => ({ text: x.title, href: `/services/${x.slug}` })) }] : []),
     ...(stack?.length ? [{ label: "Built with", tags: stack.map((t) => ({ text: t })) }] : []),
+    { label: "Client", tags: [{ text: study.clientType }, ...(study.region ? [{ text: study.region }] : [])] },
   ];
 
   return (
@@ -74,6 +75,18 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
             ))}
           </div>
 
+          {study.draftStatus === "illustrative" && (
+            <p className="csx-draft-note pd-reveal">
+              <strong>Illustrative example.</strong> A research-based example of a project in this industry, not a delivered Penaxis
+              client project.
+            </p>
+          )}
+          {study.draftStatus === "proposal" && (
+            <p className="csx-draft-note pd-reveal">
+              <strong>Proposal stage.</strong> This engagement has been proposed; delivery is not yet confirmed.
+            </p>
+          )}
+
           {/* Hero image presented in a browser-window mockup */}
           <div className="csx-mockup pd-reveal">
             <div className="csx-mockup-window">
@@ -89,7 +102,7 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
           <DetailArticle>
             <DetailH2>Project overview</DetailH2>
             <DetailP>{study.overview}</DetailP>
-            <DetailP>{study.challenge}</DetailP>
+            {study.challenge && <DetailP>{study.challenge}</DetailP>}
             {study.metrics?.length ? <CaseStudyStats metrics={study.metrics} /> : null}
 
             <DetailGallery images={imgs.slice(1, 3).map((src) => ({ src }))} />
@@ -115,12 +128,6 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
                     </div>
                   ))}
                 </div>
-                {ai.tools?.length ? (
-                  <div className="csx-ai-tools">
-                    <span>Models & tools:</span>
-                    {ai.tools.map((t) => <span key={t} className="csx-tag is-dark">{t}</span>)}
-                  </div>
-                ) : null}
               </section>
             ) : null}
 
@@ -134,6 +141,7 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
             <DetailH2>The impact</DetailH2>
             <DetailP>{study.impactIntro}</DetailP>
             <DetailList items={study.impactPoints} />
+            {study.impactNote && <DetailP>{study.impactNote}</DetailP>}
           </DetailArticle>
 
           <DetailNav
