@@ -85,7 +85,7 @@ export default function IndustriesPage() {
         {/* 07 Featured case studies (published, delivered projects only) */}
         <IndustryCaseSlider />
         {/* Geographical coverage */}
-        <GeoCoverage />
+        <GeoCoverage linkTo="industries" />
         {/* 08 FAQs (FAQs page design, numbered) */}
         <div className="fq-solo">
           <FaqSections

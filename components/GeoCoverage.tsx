@@ -15,7 +15,9 @@ const PRESENCE: Record<string, string> = {
   "North America": "Regional growth partner for North America",
 };
 
-export default function GeoCoverage({ title = "Working across borders." }: { title?: string }) {
+// linkTo "industries": cards filter the /industries showcase (same page) by
+// region; default: cards open /case-studies filtered by region.
+export default function GeoCoverage({ title = "Working across borders.", linkTo = "case-studies" }: { title?: string; linkTo?: "case-studies" | "industries" }) {
   const regions = REGIONS.map((r) => {
     const projects = caseStudies.filter((c) => r.places.includes(c.region));
     const countries = [...new Set(projects.map((c) => c.region))].filter((c) => c !== "Gulf region");
@@ -46,7 +48,12 @@ export default function GeoCoverage({ title = "Working across borders." }: { tit
 
         <div className="geo-grid">
           {regions.map((r) => (
-            <Link key={r.label} href={`/case-studies?by=region&filter=${encodeURIComponent(r.label)}#browse`} className="geo-card">
+            <Link
+              key={r.label}
+              href={linkTo === "industries" ? `/industries?region=${encodeURIComponent(r.label)}#all-industries` : `/case-studies?by=region&filter=${encodeURIComponent(r.label)}#browse`}
+              data-region={linkTo === "industries" ? r.label : undefined}
+              className="geo-card"
+            >
               <span className="geo-card-top">
                 <span className="geo-pin" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
@@ -57,7 +64,7 @@ export default function GeoCoverage({ title = "Working across borders." }: { tit
               {r.presence && <span className="geo-presence">{r.presence}</span>}
               {r.countries.length > 0 && <span className="geo-countries">{r.countries.join(" · ")}</span>}
               <span className="geo-link">
-                View projects
+                {linkTo === "industries" ? "View industries" : "View projects"}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
               </span>
             </Link>
