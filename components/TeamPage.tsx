@@ -92,7 +92,7 @@ export default function TeamPage() {
         shade={0.15}
         label="Our team"
         title="Small team, big results"
-        intro="Meet the people behind Penaxis's strategy, technology and growth work, across Pakistan, the UAE and beyond."
+        intro="Meet the people behind Penaxis's strategy, technology and growth work, across Pakistan, the UAE, Germany and beyond."
       />
       <section className="tm-section tm-after-banner">
         <div className="tm-container">
