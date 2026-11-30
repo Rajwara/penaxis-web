@@ -13182,3 +13182,8 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .mm-filter-label { min-width: 62px; font: 500 15px/1 var(--mm-heading); text-transform: uppercase; color: #000; }
 .mm-filter-row .svc-tag { padding: 0.32rem 0.65rem; font-size: 12.5px; }
 #browse { scroll-margin-top: 0; }
+/* Case Studies banner play button: Penaxis logo on white, play icon as a small purple badge */
+.phb-video.is-logo { background-color: #fff; background-size: 125%; background-repeat: no-repeat; box-shadow: 0 10px 30px rgba(0,0,0,.25); overflow: visible; }
+.phb-video.is-logo::before { border-radius: 100rem; }
+.phb-video.is-logo .phb-video-icon { position: absolute; right: -.02em; bottom: -.02em; width: .26em; height: .26em; margin: 0; padding: .06em .05em .06em .07em; border-radius: 50%; background: #6A449A; color: #fff; box-shadow: 0 4px 12px rgba(106,68,154,.45); transition: transform .3s; }
+.phb-video.is-logo:hover .phb-video-icon { transform: scale(1.12); }

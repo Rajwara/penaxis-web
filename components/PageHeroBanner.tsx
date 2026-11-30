@@ -17,6 +17,7 @@ import "@fontsource-variable/wix-madefor-display/index.css";
 const BG = "https://cdn.prod.website-files.com/6ae1b423d7bb90956e94a0c5/6ae2f23a220861febdf1d7e5_h1_bg-1.webp";
 const VIDEO_SRC = "/videos/founders-video.mp4";
 const VIDEO_POSTER = "/images/hero/founders-video-poster.webp";
+const PLAY_LOGO = "/images/hero/play-button-logo.webp"; // Penaxis X mark on the round play button
 const BADGE = "STRATEGY • DESIGN • TECHNOLOGY • GROWTH •";
 
 type Line = { text: string; indent?: boolean };
@@ -92,11 +93,11 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
               })}
             </h1>
             <button
-              className="phb-video"
+              className="phb-video is-logo"
               type="button"
               aria-label="Play video"
               onClick={open}
-              style={{ backgroundImage: `url(${VIDEO_POSTER})` }}
+              style={{ backgroundImage: `url(${PLAY_LOGO})` }}
             >
               <span className="phb-video-icon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
