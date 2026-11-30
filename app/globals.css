@@ -13205,3 +13205,5 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .csv2-cardgrid .hv2c-card-bottom { height: 0.5rem; }
 /* Homepage featured cards: same smaller title size for long titles */
 .hv2c-carousel .hv2c-card-title { font-size: clamp(26px, 2.1vw, 34px); line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* Industries hero: a little taller (rows were 347px + 299px) */
+@media (min-width: 801px) { .nx-collage { grid-template-rows: 400px 345px; } }
