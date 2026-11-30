@@ -109,9 +109,9 @@ export default function CaseStudyV2Grid() {
             </div>
             <h2 className="csv2-title">Browse our work</h2>
             <p className="csv2-lead">
-              Real projects we&apos;ve delivered for clients across industries,
-              services and technologies. Choose how you&apos;d like to explore
-              our work, then narrow it down.
+              Projects for clients across industries, services, technologies
+              and regions. Choose how you&apos;d like to explore our work, then
+              narrow it down.
             </p>
           </div>
 

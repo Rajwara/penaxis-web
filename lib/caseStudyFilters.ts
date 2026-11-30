@@ -1,16 +1,28 @@
-// Filters for the /case-studies grid. A "parent" filter (industry, service or
-// tools & technology) decides which options appear in the pill bar.
+// Filters for the /case-studies grid. A "parent" filter (industry, service,
+// tools & technology or geographical region) decides which options appear in
+// the pill bar.
 // Only options that match at least one case study are shown.
 import { caseStudies, services } from "./data";
 
 type Study = (typeof caseStudies)[number];
-export type FilterMode = "industry" | "service" | "tech";
+export type FilterMode = "industry" | "service" | "tech" | "region";
 export type FilterOption = { id: string; label: string; match: (s: Study) => boolean };
 
 export const FILTER_MODES: { id: FilterMode; label: string }[] = [
   { id: "industry", label: "By industry" },
   { id: "service", label: "By service" },
   { id: "tech", label: "By tools & technology" },
+  { id: "region", label: "By geographical region" },
+];
+
+// Geographical regions: each case study's client location grouped into a region.
+const REGIONS: { label: string; places: string[] }[] = [
+  { label: "Middle East & GCC", places: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Gulf region", "Bahrain", "Oman", "Kuwait"] },
+  { label: "Europe", places: ["Germany", "Netherlands", "Denmark", "Portugal", "France", "Sweden", "Georgia", "Spain", "Italy"] },
+  { label: "United Kingdom & Ireland", places: ["United Kingdom", "Ireland"] },
+  { label: "North America", places: ["United States", "Canada"] },
+  { label: "Australia & New Zealand", places: ["Australia", "New Zealand"] },
+  { label: "South Asia", places: ["Pakistan", "Bangladesh", "India"] },
 ];
 
 // Which service(s) each case study delivered (from the case study data).
@@ -55,8 +67,11 @@ const SERVICE_OPTIONS: FilterOption[] = keep(
 
 const TECH_OPTIONS: FilterOption[] = keep(TECH.map((t) => ({ id: t.label, label: t.label, match: (s) => t.re.test(stackText(s)) })));
 
+const REGION_OPTIONS: FilterOption[] = keep(REGIONS.map((r) => ({ id: r.label, label: r.label, match: (s) => r.places.includes(s.region) })));
+
 export const FILTER_OPTIONS: Record<FilterMode, FilterOption[]> = {
   industry: INDUSTRY_OPTIONS,
   service: SERVICE_OPTIONS,
   tech: TECH_OPTIONS,
+  region: REGION_OPTIONS,
 };
