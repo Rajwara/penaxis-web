@@ -71,3 +71,20 @@ export function industryBannerForPage(pageTitle: string): string | undefined {
   const slug = slugify(pageTitle);
   return BANNERS.has(slug) ? `/images/industry-banners/${slug}.webp` : undefined;
 }
+
+// FAQ image for each single industry page (public/images/industry-faq/<page slug>.webp).
+// it-and-managed-services and recruitment-and-human-resources are spare
+// uploads for pages that share one (Software, IT & SaaS; Consulting, Staffing & Immigration).
+const FAQ_IMAGES = new Set([
+  "hospitality-and-tourism", "food-delivery-and-grocery", "e-commerce-and-retail", "fashion-beauty-and-lifestyle",
+  "healthcare-and-wellness", "pharmaceuticals-and-life-sciences", "physiotherapy-and-rehabilitation", "mental-health-and-psychology",
+  "real-estate-and-property", "architecture-interiors-and-fit-out", "construction-and-engineering", "home-services-and-maintenance",
+  "automotive-and-auto-care", "logistics-and-transportation", "manufacturing-and-industrial", "wholesale-and-distribution",
+  "software-it-and-saas", "cybersecurity-and-information-security", "education-and-edtech", "consulting-staffing-and-immigration",
+  "personal-brands-and-professionals", "sports-and-fitness",
+]);
+
+export function industryFaqImageForPage(pageTitle: string): string | undefined {
+  const slug = slugify(pageTitle);
+  return FAQ_IMAGES.has(slug) ? `/images/industry-faq/${slug}.webp` : undefined;
+}
