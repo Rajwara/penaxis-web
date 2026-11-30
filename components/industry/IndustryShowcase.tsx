@@ -6,8 +6,6 @@ import { industries, slugify } from "@/lib/data";
 import { moreIndustries } from "@/lib/industriesMore";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import { industryImageForLabel } from "@/lib/industryImages";
-import { caseStudies } from "@/lib/data";
-import { REGIONS } from "@/lib/caseStudyFilters";
 
 
 // /industries "showcase" gallery, ported from the supplied
@@ -68,19 +66,6 @@ const ITEMS = CARDS.map(([title, copy], i) => {
 });
 const FIRST = 12;
 
-// Geographical filter: an industry matches a region when it has case studies
-// from clients in that region (case study tags = industry page titles).
-const pageSlug = (href: string) => href.split("/").pop() ?? "";
-const REGIONS_OF = new Map(
-  ITEMS.map((it) => {
-    const rs = REGIONS.filter((r) =>
-      caseStudies.some((c) => r.places.includes(c.region) && c.tags.some((t) => slugify(t) === pageSlug(it.href)))
-    ).map((r) => r.label);
-    return [it.title, rs] as const;
-  })
-);
-const REGION_FILTERS = REGIONS.map((r) => r.label).filter((l) => [...REGIONS_OF.values()].some((rs) => rs.includes(l)));
-
 const colsFor = (w: number) => (w <= 767 ? 1 : w <= 1024 ? 2 : 4);
 
 function Chevron() {
@@ -96,14 +81,13 @@ export default function IndustryShowcase() {
   const [shown, setShown] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [fullH, setFullH] = useState<number | null>(null);
-  const [region, setRegion] = useState("all");
-  const filtered = region !== "all";
+
   const boxRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   // All 24 are laid out from the start (placement is deterministic, so the
   // first 12 never move); the panel's height animates between the cut-off
   // height and the full content height.
-  const visible = filtered ? ITEMS.filter((it) => (REGIONS_OF.get(it.title) ?? []).includes(region)) : ITEMS;
+  const visible = ITEMS;
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -127,28 +111,6 @@ export default function IndustryShowcase() {
     );
     io.observe(h);
     return () => io.disconnect();
-  }, []);
-
-  // Region from the URL (?region=...) and from the Geographical coverage cards
-  // on this page (links with data-region): select it and scroll here.
-  useEffect(() => {
-    const valid = (r: string | null) => !!r && REGION_FILTERS.includes(r);
-    const go = (r: string) => {
-      setRegion(r);
-      setTimeout(() => sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-    };
-    const q = new URLSearchParams(window.location.search).get("region");
-    if (valid(q)) go(q!);
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-region]");
-      const r = a?.dataset.region ?? null;
-      if (!a || !valid(r) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      window.history.replaceState(null, "", `?region=${encodeURIComponent(r!)}#all-industries`);
-      go(r!);
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
   }, []);
 
   const measure = () => boxRef.current && setFullH(boxRef.current.scrollHeight);
@@ -182,7 +144,7 @@ export default function IndustryShowcase() {
   let li = 0;
   return (
     <section ref={sectionRef} id="all-industries" className="isc-section" aria-labelledby="isc-title">
-      <div ref={boxRef} className={`isc${expanded ? " is-expanded" : ""}${filtered ? " is-filtered" : ""}`} data-nav-theme="dark" style={expanded && fullH ? { height: fullH } : undefined}>
+      <div ref={boxRef} className={`isc${expanded ? " is-expanded" : ""}`} data-nav-theme="dark" style={expanded && fullH ? { height: fullH } : undefined}>
         <div className="isc-head">
           <span className="isc-sub">industries we empower</span>
           <h2 ref={titleRef} id="isc-title" className={`isc-title${shown ? " is-visible" : ""}`} aria-label={TITLE}>
@@ -202,31 +164,11 @@ export default function IndustryShowcase() {
           <p className="isc-intro">{INTRO}</p>
         </div>
 
-        <div className="isc-geo" role="group" aria-label="Filter industries by geographical location">
-          <span className="isc-geo-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-            Select by geographical location
-          </span>
-          <div className="isc-geo-pills">
-            {["all", ...REGION_FILTERS].map((r) => (
-              <button key={r} type="button" aria-pressed={region === r} className={`isc-geo-pill${region === r ? " is-active" : ""}`} onClick={() => setRegion(r)}>
-                {r === "all" ? "All regions" : r}
-              </button>
-            ))}
-          </div>
-          {filtered && (
-            <p className="isc-geo-note">
-              {visible.length} {visible.length === 1 ? "industry" : "industries"} with projects in {region}.{" "}
-              <Link href={`/case-studies?by=region&filter=${encodeURIComponent(region)}#browse`}>View the projects ➚</Link>
-            </p>
-          )}
-        </div>
-
         <div id="isc-gallery" className="isc-gallery" aria-live="polite">
           {columns.map((col, ci) => (
             <div key={ci} className="isc-col">
               {col.map((it) => {
-                const extra = !filtered && ITEMS.indexOf(it) >= FIRST;
+                const extra = ITEMS.indexOf(it) >= FIRST;
                 return (
                 <Link key={it.title} href={it.href} className={`isc-item${extra ? " is-extra" : ""}`} tabIndex={extra && !expanded ? -1 : undefined} aria-hidden={extra && !expanded ? true : undefined}>
                   <span className="isc-media" style={{ aspectRatio: String(it.ratio) }}>
