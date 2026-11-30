@@ -16,7 +16,7 @@ import { contact } from "@/lib/data";
 const LINK_COLUMNS = [
   { eyebrow: "What we do?", title: "Services", href: "/services/ai-mvp" },
   { eyebrow: "Who we are?", title: "About Us", href: "/who-we-are" },
-  { eyebrow: "How we deliver", title: "Contact Us", href: "/contact-us" },
+  { eyebrow: "Got questions?", title: "FAQs", href: "/faqs" },
   { eyebrow: "What we think", title: "Insights", href: "/blog" },
 ];
 
