@@ -474,7 +474,7 @@ export const team = [
   // Row 5
   { name: "Musahb Ali", role: "Data Strategy Specialist", image: "/images/team/musahb-ali.webp", bio: "Turns raw data into clear, actionable strategy." },
   { name: "Hamza Durrani", role: "Business Development Manager", image: "/images/team/hamza-durrani.webp", bio: "Drives new business and keeps the pipeline moving." },
-  { name: "Maryam", role: "Regional Growth Partner - Georgia", image: "", bio: "Grows Penaxis's presence and partnerships in Georgia." }, // photo to come
+  { name: "Mariam Derbaidze", role: "Regional Growth Partner - Georgia", image: "/images/team/mariam-derbaidze.webp", bio: "Grows Penaxis's presence and partnerships in Georgia." },
   // Row 6
   { name: "Asad Saleem Farooq", role: "Regional Growth Partner - North America", image: "/images/team/asad-saleem-farooq.webp", bio: "Grows Penaxis's presence and partnerships across North America." },
   { name: "Sopio Pipia", role: "Business Partner", image: "/images/team/sopio-pipia.webp", linkedin: "https://www.linkedin.com/in/sopio-pipia", bio: "Builds partnerships and growth opportunities across every market." },
@@ -484,9 +484,9 @@ export const team = [
   { name: "Ahmad Raza", role: "CMS and Web Solutions Expert", image: "/images/team/ahmad-raza.webp", bio: "Builds and maintains CMS-powered websites and web solutions for clients." },
   { name: "Hamza Shabbir", role: "Business Development Representative", image: "/images/team/hamza-shabbir.webp", bio: "Opens conversations that turn into new business." },
   // Row 8
-  { name: "Maryam", role: "Business Development Representative - Germany", image: "", bio: "Opens conversations that turn into new business in Germany." }, // photo to come
+  { name: "Mariam Badalyan", role: "Business Development Representative - Germany", image: "/images/team/mariam-badalyan.webp", bio: "Opens conversations that turn into new business in Germany." },
   { name: "Muhammad Saad Salman", role: "CMS Developer", image: "/images/team/muhammad-saad-salman.webp", bio: "Builds and maintains the CMS-powered sites and platforms our clients run on." },
-  { name: "Muzzam", role: "", image: "", bio: "" }, // role and photo to come
+  { name: "Muazam", role: "", image: "/images/team/muazam.webp", bio: "" }, // role to come
 ];
 
 export const contact = {
