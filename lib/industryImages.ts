@@ -52,3 +52,22 @@ export function industryImageForPage(pageTitle: string): IndustryImage | undefin
 }
 
 export const INDUSTRIES_FAQ_IMAGE = DIR + "faq.webp";
+
+// Banner background for each single industry page (public/images/industry-banners/<page slug>.webp).
+// Two menu industries share a page, so their extra uploads are kept but unused:
+// it-and-managed-services (page: software-it-and-saas) and
+// recruitment-and-human-resources (page: consulting-staffing-and-immigration).
+const BANNERS = new Set([
+  "architecture-interiors-and-fit-out", "automotive-and-auto-care", "construction-and-engineering",
+  "consulting-staffing-and-immigration", "cybersecurity-and-information-security", "e-commerce-and-retail",
+  "education-and-edtech", "fashion-beauty-and-lifestyle", "food-delivery-and-grocery", "healthcare-and-wellness",
+  "home-services-and-maintenance", "hospitality-and-tourism", "logistics-and-transportation",
+  "manufacturing-and-industrial", "mental-health-and-psychology", "personal-brands-and-professionals",
+  "pharmaceuticals-and-life-sciences", "physiotherapy-and-rehabilitation", "real-estate-and-property",
+  "software-it-and-saas", "sports-and-fitness", "wholesale-and-distribution",
+]);
+
+export function industryBannerForPage(pageTitle: string): string | undefined {
+  const slug = slugify(pageTitle);
+  return BANNERS.has(slug) ? `/images/industry-banners/${slug}.webp` : undefined;
+}
