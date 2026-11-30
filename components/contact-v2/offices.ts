@@ -27,7 +27,7 @@ const coords: Record<string, { lat: number; lng: number }> = {
 };
 
 const images: Record<string, string> = {
-  Lahore: "/images/hero/office-logo-desk.jpg",
+  Lahore: "/images/contact-us/lahore-office.webp",
   Dubai: "/images/contact-us/dubai-office.webp",
 };
 
