@@ -10,6 +10,7 @@ import IndustryShowcase from "@/components/industry/IndustryShowcase";
 import IndustryCaseSlider from "@/components/industry/IndustryCaseSlider";
 import FaqSections from "@/components/FaqSections";
 import HomeV2Cta from "@/components/HomeV2Cta";
+import GeoCoverage from "@/components/GeoCoverage";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 
 const INDUSTRY_FAQS = [
@@ -83,6 +84,8 @@ export default function IndustriesPage() {
         <IndustryShowcase />
         {/* 07 Featured case studies (published, delivered projects only) */}
         <IndustryCaseSlider />
+        {/* Geographical coverage */}
+        <GeoCoverage />
         {/* 08 FAQs (FAQs page design, numbered) */}
         <div className="fq-solo">
           <FaqSections

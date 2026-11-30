@@ -5,6 +5,7 @@ import HomeV2Services from "@/components/HomeV2Services";
 import EngagementModels from "@/components/EngagementModels";
 import IndustrySlider from "@/components/industry/IndustrySlider";
 import HomeV2Cta from "@/components/HomeV2Cta";
+import TechStackShowcase from "@/components/TechStackShowcase";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -35,6 +36,8 @@ export default function ServicesPage() {
         {/* Industries slider (same design as the case-study slider on /industries) */}
         <IndustrySlider />
         <EngagementModels />
+        {/* Tech stack (before the CTA) */}
+        <TechStackShowcase />
         {/* "Let's work together" banner, same as the homepage (mega-menu
             "Start a project" links here: /services#lets-work-together) */}
         <div className="hv2-page">

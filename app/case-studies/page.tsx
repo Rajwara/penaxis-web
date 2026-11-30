@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import CaseStudyV2Grid from "@/components/CaseStudyV2Grid";
 import HomeV2Cta from "@/components/HomeV2Cta";
+import GeoCoverage from "@/components/GeoCoverage";
 import Footer from "@/components/Footer";
 import { caseStudies } from "@/lib/data";
 
@@ -46,6 +47,7 @@ export default function CaseStudiesPage() {
           person="/images/hero/case-studies-person.webp"
         />
         <CaseStudyV2Grid />
+        <GeoCoverage title="Projects around the world." />
         {/* "Let's work together" banner, same as the homepage (mega-menu
             "Talk to us" links here: /case-studies#lets-work-together) */}
         <div className="hv2-page">

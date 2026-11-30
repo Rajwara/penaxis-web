@@ -13222,3 +13222,53 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .mm-intro-filter svg { width: 11px; height: 11px; flex-shrink: 0; transition: transform .2s; }
 .mm-intro-filter:hover { background: #6A449A; border-color: #6A449A; }
 .mm-intro-filter:hover svg { transform: translate(1px, -1px); }
+
+/* ==================================================================
+   Tech stack showcase (/services) and Geographical coverage
+   (/industries, /case-studies)
+   ================================================================== */
+.tss { padding: 120px 0; background: #F8F8F8; font-family: "Wix Madefor Display Variable", "Wix Madefor Display", Arial, sans-serif; color: #222; }
+.tss-container { max-width: 1290px; margin: 0 auto; padding: 0 30px; }
+.tss-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: 40px; }
+.tss-eyebrow, .geo-eyebrow { display: inline-flex; align-items: center; column-gap: .75rem; margin-bottom: 18px; font: 500 18px/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; letter-spacing: -0.02em; text-transform: uppercase; color: #6A449A; }
+.tss-eyebrow::before, .tss-eyebrow::after, .geo-eyebrow::before, .geo-eyebrow::after { content: ""; width: .375rem; height: .375rem; border-radius: 999px; background: currentColor; }
+.tss .tss-title, .geo .geo-title { margin: 0; font: 500 clamp(44px, 5.6vw, 80px)/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; letter-spacing: -0.02em; text-transform: uppercase; color: #000; }
+.tss-intro { margin: 0; font-size: 17px; line-height: 1.6; color: #555; }
+.tss-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tss-tab { padding: 10px 18px; border: 1px solid #e2dee9; border-radius: 999px; background: #fff; color: #222; font: 500 16px/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.tss-tab:hover { border-color: #6A449A; color: #6A449A; }
+.tss-tab.is-active { background: #6A449A; border-color: #6A449A; color: #fff; }
+.tss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tss-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 132px; padding: 18px 10px 14px; border-radius: 16px; background: #121016; animation: tssIn .5s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); transition: transform .25s, box-shadow .25s; }
+.tss-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(106,68,154,.3); }
+.tss-tile img { width: auto; height: 44px; max-width: 70%; object-fit: contain; }
+.tss-tile span { font-size: 13px; line-height: 1.25; text-align: center; color: rgba(255,255,255,.82); }
+@keyframes tssIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tss-tile { animation: none; } }
+@media (max-width: 900px) { .tss { padding: 80px 0; } .tss-head { grid-template-columns: 1fr; } .tss-container { padding: 0 20px; } .tss-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .tss-tile { min-height: 110px; } .tss-tile img { height: 36px; } }
+
+.geo { padding: 20px; background: #F8F8F8; font-family: "Wix Madefor Display Variable", "Wix Madefor Display", Arial, sans-serif; }
+.geo-inner { padding: 100px clamp(24px, 5vw, 80px); border-radius: 20px; color: #fff;
+  background: radial-gradient(70% 90% at 100% 0%, rgba(138,99,189,.45), rgba(106,68,154,0) 60%), radial-gradient(50% 70% at 0% 100%, rgba(106,68,154,.3), rgba(106,68,154,0) 60%), #0d0a14; }
+.geo-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: 48px; }
+.geo-eyebrow { color: #c2a8e6; }
+.geo .geo-title { color: #fff; }
+.geo-intro { margin: 0 0 22px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.72); }
+.geo-stats { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; color: rgba(255,255,255,.65); }
+.geo-stats b { display: block; font: 500 44px/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; color: #fff; }
+.geo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.geo-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: rgba(255,255,255,.04); color: #fff; text-decoration: none; transition: border-color .3s, background .3s, transform .3s; }
+.geo-card:hover { border-color: rgba(169,136,211,.6); background: rgba(106,68,154,.18); transform: translateY(-3px); }
+.geo-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.geo-pin { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(106,68,154,.35); color: #c2a8e6; }
+.geo-pin svg { width: 20px; height: 20px; }
+.geo-count { font-size: 13px; color: rgba(255,255,255,.65); }
+.geo-count b { font: 500 22px/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; color: #fff; }
+.geo-name { font: 500 28px/1.05 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; }
+.geo-presence { font-size: 14px; line-height: 1.45; color: #c2a8e6; }
+.geo-countries { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.7); }
+.geo-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; font: 500 16px/1 "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; text-transform: uppercase; color: #c2a8e6; }
+.geo-link svg { width: 14px; height: 14px; transition: transform .25s; }
+.geo-card:hover .geo-link svg { transform: translate(2px, -2px); }
+@media (max-width: 900px) { .geo-inner { padding: 70px 22px; } .geo-head { grid-template-columns: 1fr; } .geo-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .geo { padding: 12px; } .geo-grid { grid-template-columns: 1fr; } }

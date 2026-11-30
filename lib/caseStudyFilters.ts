@@ -16,7 +16,7 @@ export const FILTER_MODES: { id: FilterMode; label: string }[] = [
 ];
 
 // Geographical regions: each case study's client location grouped into a region.
-const REGIONS: { label: string; places: string[] }[] = [
+export const REGIONS: { label: string; places: string[] }[] = [
   { label: "Middle East & GCC", places: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Gulf region", "Bahrain", "Oman", "Kuwait"] },
   { label: "Europe", places: ["Germany", "Netherlands", "Denmark", "Portugal", "France", "Sweden", "Georgia", "Spain", "Italy"] },
   { label: "United Kingdom & Ireland", places: ["United Kingdom", "Ireland"] },
