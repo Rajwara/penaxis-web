@@ -200,25 +200,26 @@ export default function IndustryShowcase() {
             ))}
           </h2>
           <p className="isc-intro">{INTRO}</p>
-          <div className="isc-geo" role="group" aria-label="Filter industries by geographical location">
-            <span className="isc-geo-label">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-              Select by geographical location
-            </span>
-            <div className="isc-geo-pills">
-              {["all", ...REGION_FILTERS].map((r) => (
-                <button key={r} type="button" aria-pressed={region === r} className={`isc-geo-pill${region === r ? " is-active" : ""}`} onClick={() => setRegion(r)}>
-                  {r === "all" ? "All regions" : r}
-                </button>
-              ))}
-            </div>
-            {filtered && (
-              <p className="isc-geo-note">
-                {visible.length} {visible.length === 1 ? "industry" : "industries"} with projects in {region}.{" "}
-                <Link href={`/case-studies?by=region&filter=${encodeURIComponent(region)}#browse`}>View the projects ➚</Link>
-              </p>
-            )}
+        </div>
+
+        <div className="isc-geo" role="group" aria-label="Filter industries by geographical location">
+          <span className="isc-geo-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            Select by geographical location
+          </span>
+          <div className="isc-geo-pills">
+            {["all", ...REGION_FILTERS].map((r) => (
+              <button key={r} type="button" aria-pressed={region === r} className={`isc-geo-pill${region === r ? " is-active" : ""}`} onClick={() => setRegion(r)}>
+                {r === "all" ? "All regions" : r}
+              </button>
+            ))}
           </div>
+          {filtered && (
+            <p className="isc-geo-note">
+              {visible.length} {visible.length === 1 ? "industry" : "industries"} with projects in {region}.{" "}
+              <Link href={`/case-studies?by=region&filter=${encodeURIComponent(region)}#browse`}>View the projects ➚</Link>
+            </p>
+          )}
         </div>
 
         <div id="isc-gallery" className="isc-gallery" aria-live="polite">

@@ -13299,3 +13299,9 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .isc-media::after { z-index: 2; }
 .isc-item:hover .isc-media::before { opacity: .6; }
 .isc-content { z-index: 3; }
+/* Region filter: full section width, one line (bar like the case studies filter) */
+.isc-geo { position: relative; z-index: 1; margin: -15px 0 40px max(0px, calc((100vw - 1232px) / 2 - 70px)); max-width: calc(100% - max(0px, calc((100vw - 1232px) / 2 - 70px))); }
+.isc-geo-pills { flex-wrap: nowrap; gap: 4px; width: fit-content; max-width: 100%; padding: 6px; overflow-x: auto; scrollbar-width: none; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.06); }
+.isc-geo-pills::-webkit-scrollbar { display: none; }
+.isc-geo-pill { flex: none; white-space: nowrap; border-color: transparent; background: transparent; }
+@media (max-width: 991px) { .isc-geo { margin-left: 0; max-width: 100%; } }
