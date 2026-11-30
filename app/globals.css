@@ -13305,3 +13305,8 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .isc-geo-pills::-webkit-scrollbar { display: none; }
 .isc-geo-pill { flex: none; white-space: nowrap; border-color: transparent; background: transparent; }
 @media (max-width: 991px) { .isc-geo { margin-left: 0; max-width: 100%; } }
+/* Single industry page: "Facing these challenges?" strip in dark */
+.nx-chal-cta { border-color: transparent; background: radial-gradient(80% 160% at 100% 50%, rgba(106,68,154,.45), rgba(106,68,154,0) 60%), #121016; }
+.nx-chal-cta > span { color: #fff; }
+.nx-chal-cta .nx-btn { background: #fff; border-color: #fff; color: #111; }
+.nx-chal-cta .nx-btn:hover { background: #6A449A; border-color: #6A449A; color: #fff; }
