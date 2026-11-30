@@ -13211,3 +13211,7 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .nx-tile img[src*="/industries-page/hero-"] { filter: saturate(.95) brightness(.88); }
 /* Industries hero: bottom-right tile no longer slides under the two above it, so every tile has the same 16px gap */
 @media (min-width: 801px) { .nx-hero .nx-t6 { margin-top: 0; } }
+/* Industries search: the site's standard pill button (light variant) */
+.nx-prompt button.nx-search-btn { gap: 0.9rem; padding: 0.4rem 0.4rem 0.4rem 1.35rem; border: 0; border-radius: 9999px; background: #fff !important; color: #222 !important; font-family: var(--font-body, inherit); font-size: 0.9rem; font-weight: 500; line-height: 1; }
+.nx-prompt button.nx-search-btn:hover { background: #f1ecf8 !important; }
+.nx-prompt button.nx-search-btn .hv2-btn-icon { background: #222; color: #fff; }

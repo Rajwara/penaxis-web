@@ -88,7 +88,12 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
           aria-activedescendant={showList && count ? `${listId}-${active}` : undefined}
           autoComplete="off"
         />
-        <button type="submit">➚ Search</button>
+        <button type="submit" className="hv2-btn hv2-btn--light nx-search-btn">
+          <span className="hv2-btn-label">Search</span>
+          <span className="hv2-btn-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+        </button>
       </form>
 
       {showList && (
