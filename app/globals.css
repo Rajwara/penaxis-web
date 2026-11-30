@@ -13272,3 +13272,12 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .geo-card:hover .geo-link svg { transform: translate(2px, -2px); }
 @media (max-width: 900px) { .geo-inner { padding: 70px 22px; } .geo-head { grid-template-columns: 1fr; } .geo-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .geo { padding: 12px; } .geo-grid { grid-template-columns: 1fr; } }
+/* Careers hero: arrow tile black by default, purple on hover. Hovering the
+   tile swaps the headline colours: "Your Next Best Career" -> purple,
+   "Move Starts Here" grey -> black. */
+.car-page .crh-muted { color: #b3b3b3; transition: color .35s ease; }
+.car-page .crh-title { transition: color .35s ease; }
+.car-page .crh-tile { background: #000; cursor: pointer; transition: background .35s ease; }
+.car-page .crh-tile:hover { background: #6A449A; }
+.car-page .crh-title:has(.crh-tile:hover) { color: #6A449A; }
+.car-page .crh-title:has(.crh-tile:hover) .crh-muted { color: #000; }
