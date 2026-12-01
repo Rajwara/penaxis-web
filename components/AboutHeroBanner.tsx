@@ -12,7 +12,7 @@ const BG_IMAGE = "/images/who-we-are/about-banner-bg.webp"; // uploaded banner b
 const PILL_IMAGE = "/images/who-we-are/about-banner-pill.jpg"; // uploaded pill image
 
 // Reusable: /who-we-are uses the defaults; /services passes its own copy.
-type Props = { label?: string; line1?: string; line2?: string; text?: string; bg?: string; pill?: string };
+type Props = { label?: string; line1?: string; line2?: string; text?: string; bg?: string; pill?: string | false };
 
 export default function AboutHeroBanner({
   label = "About us",
@@ -41,10 +41,12 @@ export default function AboutHeroBanner({
               {line1}
               <span className="abh-line">
                 {line2}
-                <span className="abh-pill">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={pill} alt="" />
-                </span>
+                {pill && (
+                  <span className="abh-pill">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={pill} alt="" />
+                  </span>
+                )}
               </span>
             </h1>
           </div>

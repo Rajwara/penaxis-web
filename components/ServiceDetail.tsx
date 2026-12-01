@@ -52,7 +52,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
   return (
     <>
       {/* Same banner as the About page (AboutHeroBanner), as-is */}
-      <AboutHeroBanner label="Our services" line1={titleLines[0]} line2={titleLines[1]} text={service.short} bg={SERVICE_BANNER[service.slug]} />
+      <AboutHeroBanner label="Our services" line1={titleLines[0]} line2={titleLines[1]} text={service.short} bg={SERVICE_BANNER[service.slug]} pill={false} />
 
 
       {/* Why us */}

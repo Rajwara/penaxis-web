@@ -26,6 +26,7 @@ export default function ServicesPage() {
           label="Our services"
           line1="Build, launch"
           line2="& grow"
+          pill={false}
           text="AI-powered MVPs, digital transformation, fractional sales and growth, and web, CRM and software solutions, delivered by one team."
         />
         {/* Same services section as /home-v2 (the .hv2-page wrapper gives it
