@@ -13298,3 +13298,4 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
   .abh-content.is-long { flex-direction: column; align-items: flex-start; }
   .abh-content.is-long .abh-text { text-align: left; max-width: 560px; }
 }
+.tm-cta img.tm-cta-bg { object-fit: cover; }

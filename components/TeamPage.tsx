@@ -10,7 +10,7 @@ import "@fontsource-variable/wix-madefor-display/index.css";
 // /game-changers (our team), built from the supplied "Our Team" template:
 // photo banner (shared ContactBanner, like /contact-us), a 3-column grid of tall photo cards
 // (image zooms on hover; members with a LinkedIn profile get a glass
-// LinkedIn pill), and a dark "Join our team" banner with flowing lines.
+// LinkedIn pill), and a "Join our team" banner on the uploaded purple ribbon background.
 // Branded like /home-v2: Big Shoulders + Wix Madefor, purple #6A449A.
 
 const PLACEHOLDER =
@@ -21,37 +21,6 @@ const PLACEHOLDER =
   );
 
 const DIR = ["from-left", "", "from-right"];
-
-function Waves() {
-  const paths: string[] = [];
-  for (let i = 0; i < 38; i++) {
-    const o = i * 9;
-    paths.push(`M${-50 + o} 620 C ${120 + o} ${380 - o * 0.4}, ${-40 + o} ${120 + o * 0.3}, ${260 + o * 1.2} ${-20 + o * 0.2}`);
-    paths.push(`M1150 ${300 + o * 0.8} C ${900 - o} ${420 + o * 0.5}, ${700 - o * 0.5} 640, ${450 - o} 640`);
-  }
-  return (
-    <svg className="tm-cta-bg" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="tm-g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a988d3" />
-          <stop offset=".55" stopColor="#6A449A" />
-          <stop offset="1" stopColor="#1d1130" />
-        </linearGradient>
-        <linearGradient id="tm-g2" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8b67bf" />
-          <stop offset=".5" stopColor="#c2a8e6" stopOpacity=".6" />
-          <stop offset="1" stopColor="#6A449A" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#tm-g1)" strokeWidth="1.4" opacity=".9">
-        {paths.map((d, i) => (
-          <path key={i} d={d} />
-        ))}
-      </g>
-      <path d="M700 0 C 820 120, 980 60, 1100 160 L1100 0Z" fill="url(#tm-g2)" opacity=".85" />
-    </svg>
-  );
-}
 
 export default function TeamPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -127,7 +96,8 @@ export default function TeamPage() {
 
       <section className="tm-wide">
         <div className="tm-cta tm-reveal" data-nav-theme="dark">
-          <Waves />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="tm-cta-bg" src="/images/hero/join-our-team-banner.webp" alt="" aria-hidden="true" />
           <p className="tm-subtitle is-light">Join our team</p>
           <h2>
             Start a career with <span className="tm-fade">Penaxis</span>
