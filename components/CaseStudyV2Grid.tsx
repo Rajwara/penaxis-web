@@ -68,18 +68,33 @@ export default function CaseStudyV2Grid() {
   // preselect that parent filter + option, then bring the grid into view
   // (re-scroll once the pinned sections above have their final height).
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const by = q.get("by") as FilterMode | null;
-    const f = q.get("filter");
-    if (!by || !(by in FILTER_OPTIONS)) return;
-    setMode(by);
-    if (f && FILTER_OPTIONS[by].some((o) => o.id === f)) setActive(f);
-    const go = () => document.getElementById("browse")?.scrollIntoView({ block: "start" });
-    const t1 = setTimeout(go, 200);
-    const t2 = setTimeout(go, 900);
+    let t1: ReturnType<typeof setTimeout> | undefined;
+    let t2: ReturnType<typeof setTimeout> | undefined;
+    const apply = (smooth: boolean) => {
+      const q = new URLSearchParams(window.location.search);
+      const by = q.get("by") as FilterMode | null;
+      const f = q.get("filter");
+      if (!by || !(by in FILTER_OPTIONS)) return;
+      setMode(by);
+      setActive(f && FILTER_OPTIONS[by].some((o) => o.id === f) ? f : "all");
+      setMenuOpen(false);
+      const go = () => document.getElementById("browse")?.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+      clearTimeout(t1);
+      clearTimeout(t2);
+      t1 = setTimeout(go, smooth ? 50 : 200);
+      if (!smooth) t2 = setTimeout(go, 900);
+    };
+    apply(false);
+    // Same-page links (e.g. the Geographical coverage cards below the grid)
+    // change the URL without remounting: re-apply on those and on back/forward.
+    const onChange = () => apply(true);
+    window.addEventListener("csv2:filter", onChange);
+    window.addEventListener("popstate", onChange);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      window.removeEventListener("csv2:filter", onChange);
+      window.removeEventListener("popstate", onChange);
     };
   }, []);
 

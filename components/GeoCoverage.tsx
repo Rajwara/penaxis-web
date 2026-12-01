@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { caseStudies } from "@/lib/data";
 import { REGIONS } from "@/lib/caseStudyFilters";
@@ -53,6 +55,13 @@ export default function GeoCoverage({ title = "Working across borders.", linkTo 
               href={linkTo === "industries" ? `/industries?region=${encodeURIComponent(r.label)}#all-industries` : `/case-studies?by=region&filter=${encodeURIComponent(r.label)}#browse`}
               data-region={linkTo === "industries" ? r.label : undefined}
               className="geo-card"
+              onClick={linkTo === "industries" ? undefined : (e) => {
+                // Already on /case-studies: switch the grid's filter in place.
+                if (window.location.pathname !== "/case-studies") return;
+                e.preventDefault();
+                window.history.pushState(null, "", `/case-studies?by=region&filter=${encodeURIComponent(r.label)}#browse`);
+                window.dispatchEvent(new Event("csv2:filter"));
+              }}
             >
               <span className="geo-card-top">
                 <span className="geo-pin" aria-hidden="true">
