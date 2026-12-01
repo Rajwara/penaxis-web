@@ -68,6 +68,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
           bg={industryBannerForPage(industry.title)}
           line1={titleLines[0]}
           line2={titleLines[1]}
+          pill={false}
           text={`${industry.copy} We design, build and grow the technology that helps businesses like yours succeed.`}
         />
 
