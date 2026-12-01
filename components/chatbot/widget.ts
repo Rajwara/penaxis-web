@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* Penaxis chatbot widget ("Pixel"), ported from the supplied chatbot-widget
+/* Penaxis chatbot widget ("Paxi"), ported from the supplied chatbot-widget
    file and rebranded. Plain DOM code (like the original), mounted once by
    components/chatbot/Chatbot.tsx. All content comes from real site data
    passed in from the layout: services, sub-services, case studies, industry
@@ -16,7 +16,7 @@ export type ChatbotData = {
 
 export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
   const CONFIG = {
-    botName: "Pixel",
+    botName: "Paxi",
     brand: "Penaxis",
     responseTime: "Our team replies within one business day.",
     contactUrl: "/contact-us",
@@ -160,7 +160,7 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
   const teaser = $("pxcTeaser");
   function teaserText() {
     const c = context();
-    return c.industry ? `Working in ${c.industry}? See what we've built.` : c.service ? `Questions about ${CONFIG.services[c.service].title}? I can help.` : "Hi! Need help finding the right service?";
+    return c.industry ? `Working in ${c.industry}? See what we've built.` : c.service ? `Questions about ${CONFIG.services[c.service].title}? I can help.` : `Hi, I'm ${CONFIG.botName}! Need help finding the right service?`;
   }
   teaser.querySelector("span").textContent = teaserText();
   later(() => { if (!root.classList.contains("pxc-open")) teaser.classList.add("show"); }, CONFIG.teaserDelay);
