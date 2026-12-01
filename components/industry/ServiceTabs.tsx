@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { SERVICE_TAGS } from "@/lib/serviceTags";
+import { pillClass, PillInner } from "@/components/PillButton";
 
 // "Relevant services" tabs on single industry pages: one tab per service
 // that fits the industry (most relevant first). Accessible tablist:
@@ -93,13 +94,12 @@ export default function ServiceTabs({ industry, items }: { industry: string; ite
             </div>
           )}
           <div className="nx-st-actions">
-            <Link href={`/services/${s.slug}`} className="hv2-btn">
-              <span className="hv2-btn-label">Explore service</span>
-              <span className="hv2-btn-icon">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-              </span>
+            <Link href={`/services/${s.slug}`} className={pillClass("light")}>
+              <PillInner label="Explore service" />
             </Link>
-            <a href="#enquiry" className="nx-st-link">Discuss your project ➚</a>
+            <a href="#enquiry" className={pillClass("outline", "nx-st-outline")}>
+              <PillInner label="Discuss your project" />
+            </a>
           </div>
         </div>
       </div>

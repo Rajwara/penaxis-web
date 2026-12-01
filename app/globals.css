@@ -12754,7 +12754,7 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .nx-st-eng { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.6); }
 .nx-st-eng em { padding: 5px 11px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; font-style: normal; font-weight: 600; color: rgba(255,255,255,.85); }
 .nx-st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 8px; }
-.nx-st-actions .hv2-btn { background: #fff; color: #000; }
+.nx-st-actions { gap: 14px; }
 .nx-st-link { font: 500 17px/1 var(--font-display); text-transform: uppercase; color: #c2a8e6; text-decoration: none; }
 .nx-st-link:hover { color: #fff; }
 @media (max-width: 991px) {
@@ -13500,3 +13500,11 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 
 /* Email us: Penaxis mark in a white circle instead of a photo */
 .hv2q-avatar.is-logo { object-fit: contain; background: #fff; padding: 0.6rem; margin-right: 0.25rem; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+
+/* Industry service tabs: outline pill in white on the dark card */
+.nx-st-actions .hv2-btn--outline.nx-st-outline { color: #fff; border-color: rgba(255,255,255,.5); }
+.nx-st-actions .nx-st-outline .hv2-btn-icon { background: #fff; }
+.nx-st-actions .nx-st-outline .hv2-btn-icon svg { color: #6A449A; }
+.nx-st-actions .nx-st-outline:hover { background: #fff; color: #000; border-color: #fff; }
+.nx-st-actions .nx-st-outline:hover .hv2-btn-icon { background: #6A449A; }
+.nx-st-actions .nx-st-outline:hover .hv2-btn-icon svg { color: #fff; }
