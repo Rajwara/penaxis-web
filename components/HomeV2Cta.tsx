@@ -250,7 +250,7 @@ export default function HomeV2Cta({
                   </div>
 
                   <div className={`hv2q-contact ${slide("left")}`}>
-                    <img className="hv2q-avatar" src="/images/team/email-avatar.webp" alt="" />
+                    <img className="hv2q-avatar is-logo" src="/images/logo/penaxis-mark.png" alt="Penaxis" />
                     <div>
                       <div className="hv2q-text-s is-light">Email us</div>
                       <a href={`mailto:${contact.email}`} className="hv2q-link is-underline">{contact.email}</a>

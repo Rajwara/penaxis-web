@@ -13497,3 +13497,6 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .ef .ef-back, .ef .ef-browse { background: #fff; }
 .map-directions { padding: 0.25rem 0.25rem 0.25rem 1rem; font-size: 15px; gap: 0.6rem; }
 .map-directions .hv2-btn-icon { width: 28px; height: 28px; }
+
+/* Email us: Penaxis mark in a white circle instead of a photo */
+.hv2q-avatar.is-logo { object-fit: contain; background: #fff; padding: 0.6rem; margin-right: 0.25rem; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
