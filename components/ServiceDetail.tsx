@@ -16,6 +16,11 @@ import { INDUSTRY_MENU } from "@/lib/industryMenu";
 // first, then general ones) and the enquiry form.
 
 // General questions shown on every service page after the service's own.
+// Per-service banner and FAQ images (others fall back to the shared banner /
+// the service's list image).
+const SERVICE_BANNER: Record<string, string> = { "ai-mvp": "/images/services/ai-mvp-banner.webp" };
+const SERVICE_FAQ_IMAGE: Record<string, string> = { "ai-mvp": "/images/services/ai-mvp-faq.webp" };
+
 const GENERAL_FAQ = ["Who owns the code and IP once the project is done?", "Do you offer support after launch?", "How do you communicate during a project?", "How are payments structured?"];
 
 export default function ServiceDetail({ slug }: { slug: string }) {
@@ -37,7 +42,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
   return (
     <>
       {/* Same banner as the About page (AboutHeroBanner), as-is */}
-      <AboutHeroBanner label="Our services" line1={titleLines[0]} line2={titleLines[1]} text={service.short} />
+      <AboutHeroBanner label="Our services" line1={titleLines[0]} line2={titleLines[1]} text={service.short} bg={SERVICE_BANNER[service.slug]} />
 
 
       {/* Why us */}
@@ -58,7 +63,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
           nav={false}
           numbered
           heading="Everything you need to know."
-          image={("listImage" in service && service.listImage) || service.heroImage}
+          image={SERVICE_FAQ_IMAGE[service.slug] ?? (("listImage" in service && service.listImage) || service.heroImage)}
           topics={[{ id: "service-faq", title: `${service.title} FAQs`, items: faqs }]}
         />
       </div>
