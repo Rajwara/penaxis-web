@@ -223,7 +223,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "CMS platform dependencies (fully custom build)"
       }
     ],
-    "cardImage": "/images/industries-page/architecture-interiors-and-fit-out.webp",
+    "cardImage": "/images/case-studies/cards/px-029.webp",
     "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "bannerImages": [
@@ -626,7 +626,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Reporting by branch and delivery channel"
       }
     ],
-    "cardImage": "/images/industries-page/food-delivery-and-grocery.webp",
+    "cardImage": "/images/case-studies/cards/px-004.webp",
     "image": "/images/industry-banners/food-delivery-and-grocery.webp",
     "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
     "bannerImages": [
@@ -828,7 +828,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Appointment calendar across dentists"
       }
     ],
-    "cardImage": "/images/industry-banners/healthcare-and-wellness.webp",
+    "cardImage": "/images/case-studies/cards/px-015.webp",
     "image": "/images/industry-banners/healthcare-and-wellness.webp",
     "gridImage": "/images/industry-banners/healthcare-and-wellness.webp",
     "bannerImages": [
@@ -910,7 +910,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Partner for build and campaigns"
       }
     ],
-    "cardImage": "/images/industry-banners/healthcare-and-wellness.webp",
+    "cardImage": "/images/case-studies/cards/px-016.webp",
     "image": "/images/industry-banners/healthcare-and-wellness.webp",
     "gridImage": "/images/industry-banners/healthcare-and-wellness.webp",
     "bannerImages": [
@@ -989,7 +989,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Content managed by the client team"
       }
     ],
-    "cardImage": "/images/industries-page/pharmaceuticals-and-life-sciences.webp",
+    "cardImage": "/images/case-studies/cards/px-018.webp",
     "image": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
     "gridImage": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
     "bannerImages": [
@@ -1089,7 +1089,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Separate sending domain warmed"
       }
     ],
-    "cardImage": "/images/industries-page/real-estate-and-property-management.webp",
+    "cardImage": "/images/case-studies/cards/px-026.webp",
     "image": "/images/industry-banners/real-estate-and-property.webp",
     "gridImage": "/images/industry-banners/real-estate-and-property.webp",
     "bannerImages": [
@@ -1168,7 +1168,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Post formats"
       }
     ],
-    "cardImage": "/images/industries-page/construction-and-engineering.webp",
+    "cardImage": "/images/case-studies/cards/px-032.webp",
     "image": "/images/industry-banners/construction-and-engineering.webp",
     "gridImage": "/images/industry-banners/construction-and-engineering.webp",
     "bannerImages": [
@@ -2705,7 +2705,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target first reply (design target)"
       }
     ],
-    "cardImage": "/images/industries-page/hospitality-and-tourism.webp",
+    "cardImage": "/images/case-studies/cards/px-001.webp",
     "image": "/images/industry-banners/hospitality-and-tourism.webp",
     "gridImage": "/images/industry-banners/hospitality-and-tourism.webp",
     "bannerImages": [
@@ -2804,7 +2804,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Manual manifest steps (design target)"
       }
     ],
-    "cardImage": "/images/industries-page/hospitality-and-tourism.webp",
+    "cardImage": "/images/case-studies/cards/px-002.webp",
     "image": "/images/industry-banners/hospitality-and-tourism.webp",
     "gridImage": "/images/industry-banners/hospitality-and-tourism.webp",
     "bannerImages": [
@@ -2903,7 +2903,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Call coverage"
       }
     ],
-    "cardImage": "/images/industries-page/food-delivery-and-grocery.webp",
+    "cardImage": "/images/case-studies/cards/px-005.webp",
     "image": "/images/industry-banners/food-delivery-and-grocery.webp",
     "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
     "bannerImages": [
@@ -2984,7 +2984,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Social platforms"
       }
     ],
-    "cardImage": "/images/industries-page/food-delivery-and-grocery.webp",
+    "cardImage": "/images/case-studies/cards/px-006.webp",
     "image": "/images/industry-banners/food-delivery-and-grocery.webp",
     "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
     "bannerImages": [
@@ -3082,7 +3082,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Proposals approved by a planner"
       }
     ],
-    "cardImage": "/images/industries-page/retail-and-e-commerce.webp",
+    "cardImage": "/images/case-studies/cards/px-008.webp",
     "image": "/images/industry-banners/e-commerce-and-retail.webp",
     "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
     "bannerImages": [
@@ -3179,7 +3179,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target stock sync interval"
       }
     ],
-    "cardImage": "/images/industries-page/retail-and-e-commerce.webp",
+    "cardImage": "/images/case-studies/cards/px-009.webp",
     "image": "/images/industry-banners/e-commerce-and-retail.webp",
     "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
     "bannerImages": [
@@ -3277,7 +3277,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Server-side tracking layer"
       }
     ],
-    "cardImage": "/images/industries-page/retail-and-e-commerce.webp",
+    "cardImage": "/images/case-studies/cards/px-010.webp",
     "image": "/images/industry-banners/e-commerce-and-retail.webp",
     "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
     "bannerImages": [
@@ -3375,7 +3375,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target time to result"
       }
     ],
-    "cardImage": "/images/industries-page/fashion-beauty-and-lifestyle.webp",
+    "cardImage": "/images/case-studies/cards/px-011.webp",
     "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "bannerImages": [
@@ -3475,7 +3475,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "User roles"
       }
     ],
-    "cardImage": "/images/industries-page/fashion-beauty-and-lifestyle.webp",
+    "cardImage": "/images/case-studies/cards/px-012.webp",
     "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "bannerImages": [
@@ -3572,7 +3572,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Platforms"
       }
     ],
-    "cardImage": "/images/industries-page/fashion-beauty-and-lifestyle.webp",
+    "cardImage": "/images/case-studies/cards/px-013.webp",
     "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
     "bannerImages": [
@@ -3669,7 +3669,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Data leaving company tenancy"
       }
     ],
-    "cardImage": "/images/industries-page/pharmaceuticals-and-life-sciences.webp",
+    "cardImage": "/images/case-studies/cards/px-017.webp",
     "image": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
     "gridImage": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
     "bannerImages": [
@@ -3768,7 +3768,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target availability"
       }
     ],
-    "cardImage": "/images/industries-page/physiotherapy-and-rehabilitation.webp",
+    "cardImage": "/images/case-studies/cards/px-020.webp",
     "image": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
     "gridImage": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
     "bannerImages": [
@@ -3870,7 +3870,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "SEO reporting cycle"
       }
     ],
-    "cardImage": "/images/industries-page/physiotherapy-and-rehabilitation.webp",
+    "cardImage": "/images/case-studies/cards/px-022.webp",
     "image": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
     "gridImage": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
     "bannerImages": [
@@ -3969,7 +3969,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Region for data residency (Canada)"
       }
     ],
-    "cardImage": "/images/industries-page/mental-health-and-psychology.webp",
+    "cardImage": "/images/case-studies/cards/px-023.webp",
     "image": "/images/industry-banners/mental-health-and-psychology.webp",
     "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
     "bannerImages": [
@@ -4067,7 +4067,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Process maps delivered"
       }
     ],
-    "cardImage": "/images/industries-page/mental-health-and-psychology.webp",
+    "cardImage": "/images/case-studies/cards/px-024.webp",
     "image": "/images/industry-banners/mental-health-and-psychology.webp",
     "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
     "bannerImages": [
@@ -4167,7 +4167,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target check-in time"
       }
     ],
-    "cardImage": "/images/industries-page/mental-health-and-psychology.webp",
+    "cardImage": "/images/case-studies/cards/px-025.webp",
     "image": "/images/industry-banners/mental-health-and-psychology.webp",
     "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
     "bannerImages": [
@@ -4265,7 +4265,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target availability"
       }
     ],
-    "cardImage": "/images/industries-page/real-estate-and-property-management.webp",
+    "cardImage": "/images/case-studies/cards/px-027.webp",
     "image": "/images/industry-banners/real-estate-and-property.webp",
     "gridImage": "/images/industry-banners/real-estate-and-property.webp",
     "bannerImages": [
@@ -4364,7 +4364,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target lead response time"
       }
     ],
-    "cardImage": "/images/industries-page/real-estate-and-property-management.webp",
+    "cardImage": "/images/case-studies/cards/px-028.webp",
     "image": "/images/industry-banners/real-estate-and-property.webp",
     "gridImage": "/images/industry-banners/real-estate-and-property.webp",
     "bannerImages": [
@@ -4463,7 +4463,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Cost report cadence"
       }
     ],
-    "cardImage": "/images/industries-page/architecture-interiors-and-fit-out.webp",
+    "cardImage": "/images/case-studies/cards/px-030.webp",
     "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "bannerImages": [
@@ -4544,7 +4544,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Social platforms"
       }
     ],
-    "cardImage": "/images/industries-page/architecture-interiors-and-fit-out.webp",
+    "cardImage": "/images/case-studies/cards/px-031.webp",
     "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
     "bannerImages": [
@@ -4641,7 +4641,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target diary submission"
       }
     ],
-    "cardImage": "/images/industries-page/construction-and-engineering.webp",
+    "cardImage": "/images/case-studies/cards/px-033.webp",
     "image": "/images/industry-banners/construction-and-engineering.webp",
     "gridImage": "/images/industry-banners/construction-and-engineering.webp",
     "bannerImages": [
@@ -4740,7 +4740,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Jobs tracked against SLA"
       }
     ],
-    "cardImage": "/images/industries-page/facilities-management-and-home-services.webp",
+    "cardImage": "/images/case-studies/cards/px-035.webp",
     "image": "/images/industry-banners/home-services-and-maintenance.webp",
     "gridImage": "/images/industry-banners/home-services-and-maintenance.webp",
     "bannerImages": [
@@ -4839,7 +4839,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target voice response latency"
       }
     ],
-    "cardImage": "/images/industries-page/facilities-management-and-home-services.webp",
+    "cardImage": "/images/case-studies/cards/px-036.webp",
     "image": "/images/industry-banners/home-services-and-maintenance.webp",
     "gridImage": "/images/industry-banners/home-services-and-maintenance.webp",
     "bannerImages": [

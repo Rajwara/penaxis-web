@@ -111,7 +111,9 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
               </div>
               <div className={`nx-proj-list${studies.length === 1 ? " is-single" : ""}`}>
                 {studies.map((s) => {
-                  const img = ("bannerImages" in s && s.bannerImages?.[0]) || s.gridImage || s.image;
+                  // Designer thumbnails (landscape) suit these 16:9 cards best.
+                  const thumb = "cardImage" in s && s.cardImage?.includes("/case-studies/cards/") ? s.cardImage : "";
+                  const img = thumb || ("bannerImages" in s && s.bannerImages?.[0]) || s.gridImage || s.image;
                   return (
                     <Link key={s.slug} href={`/case-studies/${s.slug}`} className="nx-proj-card pd-reveal">
                       <span className="nx-proj-media">
