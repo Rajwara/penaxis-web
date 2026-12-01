@@ -18,8 +18,14 @@ import { INDUSTRY_MENU } from "@/lib/industryMenu";
 // General questions shown on every service page after the service's own.
 // Per-service banner and FAQ images (others fall back to the shared banner /
 // the service's list image).
-const SERVICE_BANNER: Record<string, string> = { "ai-mvp": "/images/services/ai-mvp-banner.webp" };
-const SERVICE_FAQ_IMAGE: Record<string, string> = { "ai-mvp": "/images/services/ai-mvp-faq.webp" };
+const SERVICE_BANNER: Record<string, string> = {
+  "ai-mvp": "/images/services/ai-mvp-banner.webp",
+  "web-crm-software": "/images/services/web-crm-software-banner.webp",
+};
+const SERVICE_FAQ_IMAGE: Record<string, string> = {
+  "ai-mvp": "/images/services/ai-mvp-faq.webp",
+  "web-crm-software": "/images/services/web-crm-software-faq.webp",
+};
 
 const GENERAL_FAQ = ["Who owns the code and IP once the project is done?", "Do you offer support after launch?", "How do you communicate during a project?", "How are payments structured?"];
 
