@@ -484,7 +484,7 @@ export const team = [
   // Row 8
   { name: "Mariam Derbaidze", role: "Business Development Representative - Germany", image: "/images/team/mariam-derbaidze.webp", bio: "Opens conversations that turn into new business in Germany." },
   { name: "Muhammad Saad Salman", role: "CMS Developer", image: "/images/team/muhammad-saad-salman.webp", bio: "Builds and maintains the CMS-powered sites and platforms our clients run on." },
-  { name: "Muazam", role: "", image: "/images/team/muazam.webp", bio: "" }, // role to come
+  { name: "Muzzam Zafar", role: "Junior Graphic Designer", image: "/images/team/muzzam-zafar.webp", bio: "Designs clean, on-brand visuals for our clients and campaigns." },
 ];
 
 export const contact = {
