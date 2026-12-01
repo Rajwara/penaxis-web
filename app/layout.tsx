@@ -6,6 +6,8 @@ import { allowIndexing } from "@/lib/indexing.mjs";
 import ScrollToTop from "@/components/ScrollToTop";
 import QuickQuote from "@/components/QuickQuote";
 import StoreLocator from "@/components/StoreLocator";
+import Chatbot from "@/components/chatbot/Chatbot";
+import { chatbotData } from "@/components/chatbot/data";
 
 export const metadata: Metadata = {
   title: "Penaxis | AI, Software Development & Growth Agency",
@@ -69,6 +71,7 @@ export default function RootLayout({
         <ScrollToTop />
         <QuickQuote />
         <StoreLocator />
+        <Chatbot data={chatbotData()} />
         {/* CookieConsent temporarily disabled per client request — re-enable by uncommenting this and the import above */}
         {/* <CookieConsent /> */}
       </body>
