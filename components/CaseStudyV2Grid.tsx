@@ -8,6 +8,10 @@ import {
   type FilterMode,
 } from "@/lib/caseStudyFilters";
 import { CASE_STUDY_CAPABILITIES, CASE_STUDY_SHORT_TITLES } from "@/lib/caseStudyCards";
+import { pillClass, PillInner } from "@/components/PillButton";
+
+// Cards shown before "Load more case studies".
+const INITIAL_COUNT = 12;
 
 // /case-studies grid: industry filter pills + the homepage case-study card
 // design (dark card, big title + number, description, icon; hovering fades
@@ -36,6 +40,8 @@ export default function CaseStudyV2Grid() {
   const [mode, setMode] = useState<FilterMode>("industry");
   const [active, setActive] = useState<string>("all");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
   const filterScrollRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const options = FILTER_OPTIONS[mode];
@@ -92,6 +98,18 @@ export default function CaseStudyV2Grid() {
     const opt = options.find((o) => o.id === active);
     return opt ? PLACEHOLDER_STUDIES.filter(opt.match) : PLACEHOLDER_STUDIES;
   }, [active, options]);
+
+  // A new filter starts collapsed again.
+  useEffect(() => setExpanded(false), [mode, active]);
+
+  const visible = expanded ? filtered : filtered.slice(0, INITIAL_COUNT);
+  const hiddenCount = filtered.length - INITIAL_COUNT;
+
+  const collapse = () => {
+    setExpanded(false);
+    const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) gridRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
 
   return (
     <section id="browse" className="csv2-grid-section hv2c-wrap" data-nav-theme="dark">
@@ -242,8 +260,8 @@ export default function CaseStudyV2Grid() {
             </button>
           </div>
 
-          <div className="csv2-cardgrid">
-            {filtered.map((study) => {
+          <div className="csv2-cardgrid" id="csv2-cardgrid" ref={gridRef}>
+            {visible.map((study) => {
               const num = String(caseStudies.indexOf(study) + 1).padStart(
                 2,
                 "0",
@@ -330,6 +348,20 @@ export default function CaseStudyV2Grid() {
               );
             })}
           </div>
+
+          {hiddenCount > 0 && (
+            <div className="csv2-more-wrap">
+              {expanded ? (
+                <button type="button" className={pillClass("light", "csv2-more is-up")} onClick={collapse} aria-expanded="true" aria-controls="csv2-cardgrid">
+                  <PillInner label="Show fewer case studies" />
+                </button>
+              ) : (
+                <button type="button" className={pillClass("light", "csv2-more")} onClick={() => setExpanded(true)} aria-expanded="false" aria-controls="csv2-cardgrid">
+                  <PillInner label={`Load more case studies (${hiddenCount})`} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -13508,3 +13508,8 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .nx-st-actions .nx-st-outline:hover { background: #fff; color: #000; border-color: #fff; }
 .nx-st-actions .nx-st-outline:hover .hv2-btn-icon { background: #6A449A; }
 .nx-st-actions .nx-st-outline:hover .hv2-btn-icon svg { color: #fff; }
+
+/* /case-studies: Load more / Show fewer under the grid */
+.csv2-more-wrap { display: flex; justify-content: center; margin-top: 48px; }
+.csv2-more .hv2-btn-icon svg { transform: rotate(135deg); transition: transform .3s ease; }
+.csv2-more.is-up .hv2-btn-icon svg { transform: rotate(-45deg); }
