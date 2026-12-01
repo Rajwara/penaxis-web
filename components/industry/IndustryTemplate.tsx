@@ -203,7 +203,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
                 slug: x.slug,
                 title: x.title,
                 long: x.long,
-                image: ("listImage" in x && x.listImage) || x.heroImage,
+                image: `/images/industry-services/${x.slug}.webp`,
                 pillars: x.pillars.map((p) => ({ title: p.title, copy: p.copy })),
                 engagements: x.engagements ?? [],
               }))}
