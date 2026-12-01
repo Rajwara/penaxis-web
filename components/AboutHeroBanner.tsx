@@ -4,6 +4,7 @@
 // and an intro line on the right. Fonts, sizes and breakpoints match the
 // supplied file. Images: the uploaded banner background and pill image in
 // public/images/who-we-are; replace BG_IMAGE / PILL_IMAGE to change them.
+import AbhFit from "./AbhFit";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 
@@ -29,6 +30,7 @@ export default function AboutHeroBanner({
         <div className="abh-overlay" aria-hidden="true" />
 
         <div className="abh-content">
+          <AbhFit />
           <div className="abh-left">
             <div className="abh-subtitle">
               <span className="abh-dot" />

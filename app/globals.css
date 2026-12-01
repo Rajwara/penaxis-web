@@ -13292,3 +13292,9 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .nx-chal-cta > span { color: #fff; }
 .nx-chal-cta .nx-btn { background: #fff; border-color: #fff; color: #111; }
 .nx-chal-cta .nx-btn:hover { background: #6A449A; border-color: #6A449A; color: #fff; }
+/* Banner: a very long title (marked .is-long by AboutHeroBanner) puts the
+   description under the title on laptops, instead of squeezing it */
+@media (min-width: 992px) {
+  .abh-content.is-long { flex-direction: column; align-items: flex-start; }
+  .abh-content.is-long .abh-text { text-align: left; max-width: 560px; }
+}

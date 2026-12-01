@@ -21,10 +21,12 @@ import { INDUSTRY_MENU } from "@/lib/industryMenu";
 const SERVICE_BANNER: Record<string, string> = {
   "ai-mvp": "/images/services/ai-mvp-banner.webp",
   "web-crm-software": "/images/services/web-crm-software-banner.webp",
+  "digital-transformation": "/images/services/digital-transformation-banner.webp",
 };
 const SERVICE_FAQ_IMAGE: Record<string, string> = {
   "ai-mvp": "/images/services/ai-mvp-faq.webp",
   "web-crm-software": "/images/services/web-crm-software-faq.webp",
+  "digital-transformation": "/images/services/digital-transformation-faq.webp",
 };
 
 const GENERAL_FAQ = ["Who owns the code and IP once the project is done?", "Do you offer support after launch?", "How do you communicate during a project?", "How are payments structured?"];
