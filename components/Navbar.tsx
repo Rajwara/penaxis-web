@@ -12,7 +12,7 @@ import ServicesMegaMenu from "./ServicesMegaMenu";
 import CaseStudiesMegaMenu from "./CaseStudiesMegaMenu";
 
 const LOGO_FULL_LIGHT = "/images/logo/penaxis-logo-purple.png"; // light nav surface
-const LOGO_FULL_DARK = "/images/logo/penaxis-logo-white.png"; // dark nav surface
+const LOGO_FULL_DARK = "/images/logo/penaxis-logo-color-dark.png"; // dark nav surface: colour logo, "axis" in white
 const LOGO_MARK = "/images/logo/penaxis-mark.png"; // compact/scrolled state
 
 const DARK_SECTION_SELECTOR = "[data-nav-theme='dark']";
