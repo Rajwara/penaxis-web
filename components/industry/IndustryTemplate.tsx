@@ -13,6 +13,7 @@ import { industryBannerForPage, industryFaqImageForPage, industryImageForPage } 
 import { GENERAL_FAQS, INDUSTRY_EXTRAS } from "@/lib/industryExtras";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 // Single industry page, built on the supplied "neuro home 4" layout
 // (neuro-home4-layout_1.html): same hero collage + prompt bar, about block,
@@ -33,8 +34,8 @@ const Label = ({ children }: { children: React.ReactNode }) => <span className="
 
 function Btn({ href, children, light }: { href: string; children: React.ReactNode; light?: boolean }) {
   return (
-    <Link href={href} className={`nx-btn${light ? " is-light" : ""}`}>
-      <span className="nx-chev">❯</span> {children}
+    <Link href={href} className={pillClass(light ? "light" : "dark")}>
+      <PillInner label={children} />
     </Link>
   );
 }
@@ -91,7 +92,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
             </div>
             <div className="nx-chal-cta pd-reveal">
               <span>Facing these challenges?</span>
-              <Btn href="#enquiry">Talk to us</Btn>
+              <Btn href="#enquiry" light>Talk to us</Btn>
             </div>
           </div>
         </section>

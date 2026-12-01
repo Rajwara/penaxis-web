@@ -25,6 +25,22 @@ function Arrow() {
   );
 }
 
+// For buttons that need extra attributes (aria-*, tabIndex, onClick on a
+// link…): render <PillInner label=… /> inside an element with pillClass(…).
+export const pillClass = (variant: "dark" | "light" | "outline" = "dark", extra = "") =>
+  `hv2-btn${variant !== "dark" ? ` hv2-btn--${variant}` : ""} ${extra}`.trim();
+
+export function PillInner({ label, back }: { label: ReactNode; back?: boolean }) {
+  return (
+    <>
+      <span className="hv2-btn-label">{label}</span>
+      <span className={`hv2-btn-icon${back ? " is-back" : ""}`}>
+        <Arrow />
+      </span>
+    </>
+  );
+}
+
 export default function PillButton(props: LinkProps | ButtonProps) {
   const { label, variant = "dark", block, className = "" } = props;
   const cls = `hv2-btn${variant !== "dark" ? ` hv2-btn--${variant}` : ""}${block ? " hv2-btn--block" : ""} ${className}`.trim();

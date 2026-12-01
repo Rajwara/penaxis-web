@@ -10,6 +10,7 @@ import {
 } from "@/lib/engagementForms";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 // One reusable 3-step enquiry form for the three engagement models
 // (Project / Hourly / Team as a Service), from the engagement-forms spec,
@@ -258,7 +259,7 @@ export default function EngagementForm({
                   <button type="button" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label={`Remove ${file.name}`}>×</button>
                 </span>
               ) : (
-                <button type="button" className="ef-btn is-ghost is-small" onClick={() => fileRef.current?.click()}>Browse files</button>
+                <button type="button" className={pillClass("outline", "ef-browse")} onClick={() => fileRef.current?.click()}><PillInner label="Browse files" /></button>
               )}
               <input ref={fileRef} type="file" accept={FILE_TYPES} hidden onChange={(e) => { setFile(e.target.files?.[0] ?? null); setErrors({}); }} />
             </div>
@@ -404,7 +405,7 @@ export default function EngagementForm({
             {step === 0 ? (
               <span className="ef-stepnote">Step 1 of 3</span>
             ) : (
-              <button type="button" className="ef-btn is-ghost" onClick={() => go(step - 1)} disabled={sending}>Back</button>
+              <button type="button" className={pillClass("outline", "ef-back")} onClick={() => go(step - 1)} disabled={sending}><PillInner label="Back" back /></button>
             )}
             {step < 2 ? (
               <button type="button" className="hv2-btn" onClick={next}>

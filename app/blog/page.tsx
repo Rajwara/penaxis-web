@@ -10,6 +10,7 @@ import { Avatar, type PostSummary } from "@/components/content/PostCard";
 import { AUTHOR, FEATURED, POSTS, formatDate, type Post } from "@/lib/blog";
 import "./blog.css";
 import "@/components/content/home-v2-theme.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 // /blog: the content-pages blog design (featured post, category filters,
 // paginated grid) with the Penaxis insights from lib/data.ts. The site's
@@ -69,8 +70,8 @@ export default function BlogPage() {
                           <div className="author-date">{f.date}</div>
                         </div>
                       </div>
-                      <Link className="btn am-btn" href={`/blog/${f.slug}`}>
-                        <BtnContent label="Read Blog" />
+                      <Link className={pillClass("dark")} href={`/blog/${f.slug}`}>
+                        <PillInner label="Read Blog" />
                       </Link>
                     </div>
                   </div>

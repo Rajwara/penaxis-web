@@ -6,6 +6,7 @@ import { industries, slugify } from "@/lib/data";
 import { moreIndustries } from "@/lib/industriesMore";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import { industryImageForLabel } from "@/lib/industryImages";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 
 // /industries "showcase" gallery, ported from the supplied
@@ -189,17 +190,13 @@ export default function IndustryShowcase() {
         </div>
 
         <div className="isc-fade" aria-hidden={expanded}>
-          <button type="button" className="isc-btn" onClick={expand} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? -1 : undefined}>
-            <span className="isc-arrow is-left"><Chevron /></span>
-            Load more industries
-            <span className="isc-arrow is-right"><Chevron /></span>
+          <button type="button" className={pillClass("light", "isc-more")} onClick={expand} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? -1 : undefined}>
+            <PillInner label="Load more industries" />
           </button>
         </div>
         <div className="isc-end" aria-hidden={!expanded}>
-          <button type="button" className="isc-btn is-up" onClick={collapse} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? undefined : -1}>
-            <span className="isc-arrow is-left"><Chevron /></span>
-            Show fewer industries
-            <span className="isc-arrow is-right"><Chevron /></span>
+          <button type="button" className={pillClass("light", "isc-more is-up")} onClick={collapse} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? undefined : -1}>
+            <PillInner label="Show fewer industries" />
           </button>
         </div>
       </div>

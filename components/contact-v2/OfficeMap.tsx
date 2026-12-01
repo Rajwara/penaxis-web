@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import type * as Leaflet from "leaflet";
 import { directionsUrl, telHref, typeLabels, type Office } from "./offices";
 import s from "./locator.module.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 /**
  * Map tiles. OpenStreetMap's tiles need no key (shown in greyscale via CSS). For heavy traffic, use a provider
@@ -197,7 +198,7 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
             </ul>
             <div className={s.cardFoot}>
               <span className={s.cardType}>{typeLabels[office.type]}</span>
-              <a className={s.cardBtn} href={directionsUrl(office)} target="_blank" rel="noopener noreferrer">Get directions</a>
+              <a className={pillClass("outline", "map-directions")} href={directionsUrl(office)} target="_blank" rel="noopener noreferrer"><PillInner label="Get directions" /></a>
             </div>
           </div>
         </div>

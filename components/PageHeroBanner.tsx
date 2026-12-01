@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { pressLogos } from "@/lib/data";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import PillButton from "@/components/PillButton";
 
 // Large photo hero, ported as-is from the supplied hero-banner template and
 // used on /case-studies and /industries: zoom-in background, big title
@@ -129,19 +130,7 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
 
             <p className="phb-text">{text}</p>
 
-            <a className="phb-btn" href={cta.href}>
-              <span className="phb-btn-fill" aria-hidden="true" />
-              <span className="phb-btn-clip">
-                <span className="phb-btn-inner">
-                  <span>{cta.label}</span>
-                  <Arrow />
-                </span>
-                <span className="phb-btn-inner is-hover" aria-hidden="true">
-                  <span>{cta.label}</span>
-                  <Arrow />
-                </span>
-              </span>
-            </a>
+            <PillButton href={cta.href} label={cta.label} variant="light" className="phb-cta" />
           </div>
         </div>
 

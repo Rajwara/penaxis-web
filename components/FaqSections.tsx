@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { FaqTopic } from "@/lib/faq";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 // /faqs: one section per FAQ topic, built from the supplied faq-section
 // template: "• label •" eyebrow + rolling "Have a question" link, a big
@@ -62,17 +63,8 @@ function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; in
               </span>
             </span>
           </div>
-          <Link href="/contact-us" className="fq-btn">
-            <span className="fq-btn-clip">
-              <span className="fq-btn-inner">
-                <span>Have a question</span>
-                <Arrow />
-              </span>
-              <span className="fq-btn-inner is-hover" aria-hidden="true">
-                <span>Have a question</span>
-                <Arrow />
-              </span>
-            </span>
+          <Link href="/contact-us" className={pillClass("dark", "fq-cta")}>
+            <PillInner label="Have a question" />
           </Link>
         </div>
 

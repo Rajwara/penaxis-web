@@ -13212,7 +13212,7 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 /* Industries hero: bottom-right tile no longer slides under the two above it, so every tile has the same 16px gap */
 @media (min-width: 801px) { .nx-hero .nx-t6 { margin-top: 0; } }
 /* Industries search: the site's standard pill button (light variant) */
-.nx-prompt button.nx-search-btn { gap: 0.9rem; padding: 0.4rem 0.4rem 0.4rem 1.35rem; border: 0; border-radius: 9999px; background: #fff !important; color: #222 !important; font-family: var(--font-body, inherit); font-size: 0.9rem; font-weight: 500; line-height: 1; }
+.nx-prompt button.nx-search-btn { gap: 0.9rem; padding: 0.4rem 0.4rem 0.4rem 1.35rem; border: 0; border-radius: 9999px; background: #fff !important; color: #222 !important; }
 .nx-prompt button.nx-search-btn:hover { background: #f1ecf8 !important; }
 .nx-prompt button.nx-search-btn .hv2-btn-icon { background: #222; color: #fff; }
 /* Case Studies mega menu: filter shortcuts in the dark intro panel */
@@ -13477,3 +13477,23 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .vb-sound-toggle { right: auto; left: 96px; }
 @media (max-width: 767px) { .vb-sound-toggle { left: 84px; } }
 @media (max-width: 767px) { .pxc-teaser { right: 22px; bottom: 98px; border-radius: 14px 14px 4px 14px; } }
+
+/* ==================================================================
+   One button style site-wide: the homepage pill (.hv2-btn, PillButton).
+   Placement tweaks for the buttons converted from older template styles.
+   ================================================================== */
+/* Same type and purple accents as the homepage buttons everywhere */
+.hv2-btn { font-family: "Big Shoulders Variable", "Big Shoulders", Impact, sans-serif; font-size: 18px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.hv2-btn:not(.hv2-btn--light):not(.hv2-btn--outline) .hv2-btn-icon { color: #6A449A; }
+.hv2-btn:not(.hv2-btn--light):not(.hv2-btn--outline):hover { background: #6A449A; }
+.hv2-btn-icon.is-back svg { transform: rotate(-135deg); }
+.hv2-btn:hover .hv2-btn-icon.is-back { transform: none; }
+.hv2-btn:disabled { opacity: .6; cursor: default; }
+.phb-aside .phb-cta { align-self: flex-end; }
+@media (max-width: 991px) { .phb-aside .phb-cta { align-self: flex-start; } }
+.isc-fade .isc-more, .isc-end .isc-more { pointer-events: auto; }
+.em-card .em-cta { margin-top: auto; }
+.em-card .em-points { margin-bottom: 32px; }
+.ef .ef-back, .ef .ef-browse { background: #fff; }
+.map-directions { padding: 0.25rem 0.25rem 0.25rem 1rem; font-size: 15px; gap: 0.6rem; }
+.map-directions .hv2-btn-icon { width: 28px; height: 28px; }

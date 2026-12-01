@@ -5,6 +5,7 @@ import EngagementModal from "./engagement/EngagementModal";
 import { isEngagementModel, type EngagementModel } from "@/lib/engagementForms";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 // /services: "Engagement models": dark section, label pill, big heading and
 // three cards (Project / Hourly / Team as a Service) from the engagement
@@ -149,9 +150,8 @@ export default function EngagementModels() {
                     </li>
                   ))}
                 </ul>
-                <a href={`/get-started/${m.model}`} className="em-link" onClick={(e) => openModel(e, m.model)}>
-                  {m.cta}
-                  <Arrow />
+                <a href={`/get-started/${m.model}`} className={pillClass("light", "em-cta")} onClick={(e) => openModel(e, m.model)}>
+                  <PillInner label={m.cta} />
                 </a>
               </article>
             ))}

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import BtnContent from "./BtnContent";
 import PostCard, { type PostSummary } from "./PostCard";
+import { PillInner, pillClass } from "@/components/PillButton";
 
 const POSTS_PER_PAGE = 6;
 
@@ -79,11 +79,11 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
         {query ? "No articles match your search." : "No posts in this category yet."}
       </p>
       <div className="pager" hidden={pages < 2}>
-        <button className="btn am-btn am-line am-back" type="button" hidden={current === 0} onClick={() => changePage(-1)}>
-          <BtnContent label="Previous" icon="back" />
+        <button className={pillClass("outline")} type="button" hidden={current === 0} onClick={() => changePage(-1)}>
+          <PillInner label="Previous" back />
         </button>
-        <button className="btn am-btn" type="button" hidden={current >= pages - 1} onClick={() => changePage(1)}>
-          <BtnContent label="Next Blog" />
+        <button className={pillClass("dark")} type="button" hidden={current >= pages - 1} onClick={() => changePage(1)}>
+          <PillInner label="Next Blog" />
         </button>
       </div>
     </>

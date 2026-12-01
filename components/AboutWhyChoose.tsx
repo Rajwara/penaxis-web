@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import PillButton from "@/components/PillButton";
 
 // About page "Why choose us", ported as-is from the supplied
 // why-choose-us-section template: animated eyebrow, scroll-scrubbed title,
@@ -111,19 +112,7 @@ export default function AboutWhyChoose() {
             </h2>
           </div>
 
-          <a href="/careers" className="wc-btn">
-            <span className="wc-btn-fill" />
-            <span className="wc-btn-clip">
-              <span className="wc-btn-inner">
-                <span>Join us now</span>
-                <BtnArrow />
-              </span>
-              <span className="wc-btn-inner is-hover" aria-hidden="true">
-                <span>Join us now</span>
-                <BtnArrow />
-              </span>
-            </span>
-          </a>
+          <PillButton href="/careers" label="Join us now" className="wc-cta" />
         </div>
 
         <div className="wc-grid" data-wc-anim>
