@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import fs from "fs";
+import path from "path";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DetailLayout, { DetailArticle, DetailGallery, DetailH2, DetailList, DetailNav, DetailP } from "@/components/detail/DetailLayout";
@@ -39,7 +41,10 @@ export default function CaseStudySlugPage({ params }: { params: { slug: string }
   const prev = caseStudies[(index - 1 + n) % n];
   const next = caseStudies[(index + 1) % n];
   const imgs = study.bannerImages ?? [];
-  const hero = imgs[0] || study.gridImage || study.image;
+  // Designer hero (public/images/case-studies/hero/px-0xx.webp) when one exists.
+  const heroFile = `/images/case-studies/hero/${study.id.toLowerCase()}.webp`;
+  const hasHero = fs.existsSync(path.join(process.cwd(), "public", heroFile));
+  const hero = hasHero ? heroFile : imgs[0] || study.gridImage || study.image;
   const thumb = (c: (typeof caseStudies)[number]) => c.gridImage || c.image;
   const stack = study.technologies.slice(0, 3);
   const svc = study.services
