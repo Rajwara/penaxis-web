@@ -2,9 +2,10 @@ import { techItem } from "@/lib/techLogos";
 
 // Case-study tech stack as a table: one row per group (Core Stack,
 // Integrations…), tools with a logo as logo tiles, the rest as text chips.
-export default function TechStackTable({ groups }: { groups: { label: string; items: string }[] }) {
+// `label` is the table's accessible name (translated by the caller on /ar).
+export default function TechStackTable({ groups, label = "Tech stack" }: { groups: { label: string; items: string }[]; label?: string }) {
   return (
-    <div className="csx-tech pd-reveal" role="table" aria-label="Tech stack">
+    <div className="csx-tech pd-reveal" role="table" aria-label={label}>
       {groups.map((g) => {
         const items = g.items.split(g.items.includes(" · ") ? " · " : ",").map((s) => techItem(s.trim())).filter((i) => i.name);
         const withLogo = items.filter((i) => i.logos.length);

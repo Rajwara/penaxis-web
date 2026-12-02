@@ -129,7 +129,7 @@ export default function CaseStudyArticle({ slug, lang = "en" }: { slug: string; 
             {study.techStack?.length ? (
               <>
                 <DetailH2>{t("Tech stack")}</DetailH2>
-                <TechStackTable groups={study.techStack.map((g) => ({ ...g, label: t(g.label), items: t(g.items) }))} />
+                <TechStackTable label={t("Tech stack")} groups={study.techStack.map((g) => ({ ...g, label: t(g.label), items: t(g.items) }))} />
               </>
             ) : null}
 

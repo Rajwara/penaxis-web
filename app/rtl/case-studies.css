@@ -1,0 +1,85 @@
+/* Arabic (RTL) fixes: /case-studies page (PageHeroBanner, CaseStudyV2Grid) and
+   single case study pages (CaseStudyArticle, DetailLayout .pd-*). Loaded only
+   on /ar pages. */
+
+/* ---- Banner (PageHeroBanner .phb) ---- */
+
+/* Indented middle line and the round play button sit on the right. */
+html[dir="rtl"] .phb-line.is-indent { padding-left: 0; padding-right: .95em; }
+html[dir="rtl"] .phb-video { left: auto; right: 0; }
+/* Text column is on the left: dark shade and text alignment follow it. */
+html[dir="rtl"] .phb-aside { text-align: left; }
+html[dir="rtl"] .phb-overlay { background-image: linear-gradient(90deg, #000, rgba(0,0,0,0) 70%); }
+html[dir="rtl"] .phb-card:has(.phb-person) .phb-overlay { background-image: linear-gradient(270deg, rgba(0,0,0,.55), rgba(0,0,0,0) 45%), linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,0) 45%); }
+/* Cut-out person: mirrored position (the photo itself is not flipped). */
+html[dir="rtl"] .phb-person { transform: translateX(-62%); }
+/* Spinning badge keeps its Latin text laid out left-to-right on the circle. */
+html[dir="rtl"] .phb-badge-ring text { direction: ltr; unicode-bidi: bidi-override; }
+/* Logo marquee runs rightwards (the track starts at the right edge). */
+html[dir="rtl"] .phb-brands-track { animation-name: phb-marquee-rtl; }
+@keyframes phb-marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+@media (min-width: 1200px) {
+  html[dir="rtl"] .phb-person { left: calc(var(--phb-pad) + var(--phb-aside) + 1rem); transform: translateX(-7.6%); }
+  html[dir="rtl"] .phb-card:not(:has(.phb-person)) .phb-person { left: 50%; }
+}
+@media (max-width: 1199px) {
+  html[dir="rtl"] .phb-person { transform: translateX(-70%); }
+  html[dir="rtl"] .phb-overlay { background-image: linear-gradient(rgba(0,0,0,0) 10%, #000); }
+  html[dir="rtl"] .phb-card:has(.phb-person) .phb-overlay { background-image: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.15) 40%, rgba(0,0,0,.75)); }
+  html[dir="rtl"] .phb-aside { text-align: right; }
+}
+@media (max-width: 991px) {
+  /* globals.css puts the button at the start of the column on tablets */
+  html[dir="rtl"] .phb-aside .phb-cta { align-self: flex-start; }
+}
+@media (max-width: 767px) {
+  html[dir="rtl"] .phb-person { transform: translateX(-80%); }
+  html[dir="rtl"] .phb-overlay { background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)), linear-gradient(rgba(0,0,0,0) 10%, #000); }
+}
+@media (max-width: 479px) {
+  html[dir="rtl"] .phb-line.is-indent { padding-right: 0; }
+  html[dir="rtl"] .phb-video { right: auto; left: -3%; }
+}
+
+/* ---- Grid (CaseStudyV2Grid .csv2-*) ---- */
+
+/* Parent filter: chevron on the left of the label, menu opens from the right. */
+html[dir="rtl"] .csv2-parent-btn { padding: 10px 20px 10px 16px; }
+html[dir="rtl"] .csv2-parent-menu { left: auto; right: 0; }
+html[dir="rtl"] .csv2-parent-menu button { text-align: right; }
+@media (max-width: 640px) {
+  html[dir="rtl"] .csv2-parent-menu { right: auto; left: 0; }
+}
+/* Filter arrows: the first (right-hand) one points right, the last left. */
+html[dir="rtl"] .csv2-filter-arrow svg { transform: scaleX(-1); }
+/* Load more / show fewer keep their down / up arrows (the base RTL rule
+   flips every pill arrow horizontally). */
+html[dir="rtl"] .csv2-more .hv2-btn-icon svg { transform: rotate(135deg); }
+html[dir="rtl"] .csv2-more.is-up .hv2-btn-icon svg { transform: rotate(-45deg); }
+
+/* ---- Single case study (.pd-* layout, .csx-* parts) ---- */
+
+/* Browser mockup: window dots on the left and the URL read left-to-right. */
+html[dir="rtl"] .csx-mockup-bar { direction: ltr; }
+html[dir="rtl"] .csx-mockup-url { direction: ltr; unicode-bidi: isolate; }
+
+/* Stats counter: dividers between the stats, mirrored. */
+html[dir="rtl"] .csx-stat { border-left: 0; border-right: 1px solid rgba(255,255,255,.1); }
+html[dir="rtl"] .csx-stat:first-child { border-right: 0; }
+@media (max-width: 991px) {
+  html[dir="rtl"] .csx-stat:nth-child(3) { border-right: 0; }
+}
+
+/* Two-column dotted lists: bullet on the right. */
+html[dir="rtl"] .pd-features li { padding-left: 0; padding-right: 22px; }
+html[dir="rtl"] .pd-features li::before { left: auto; right: 4px; }
+
+/* Previous / next: "previous" sits on the right, "next" on the left with its
+   text aligned to the outer (left) edge. */
+html[dir="rtl"] .pd-link.is-next { text-align: left; }
+@media (max-width: 640px) {
+  html[dir="rtl"] .pd-link.is-next { text-align: right; }
+}
