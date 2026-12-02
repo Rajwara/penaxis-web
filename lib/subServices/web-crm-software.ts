@@ -82,7 +82,7 @@ const webCrmSoftware: SubServiceContent[] = [
       },
       {
         q: "What kind of CRM and ERP systems have you built?",
-        a: "Our work includes a production tracking ERP for a furniture manufacturer, following each order from work order to delivery, alongside custom CRM and management platforms for healthcare, HR and sales teams. You can see examples in our case studies.",
+        a: "Our work includes a production tracking ERP for a furniture manufacturer, following each order from work order to delivery. You can see examples in our case studies.",
       },
     ],
   },

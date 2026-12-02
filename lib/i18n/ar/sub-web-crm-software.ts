@@ -71,8 +71,8 @@ const sub: Record<string, string> = {
     "نعم. ندمج النظام مع أدوات البريد الإلكتروني والمحاسبة والدفع والتجارة الإلكترونية والتواصل عبر واجهات API، لتنتقل المعلومات بين الأنظمة دون إعادة إدخالها يدويًا.",
   "What kind of CRM and ERP systems have you built?":
     "ما أنواع أنظمة CRM وERP التي بنيتموها؟",
-  "Our work includes a production tracking ERP for a furniture manufacturer, following each order from work order to delivery, alongside custom CRM and management platforms for healthcare, HR and sales teams. You can see examples in our case studies.":
-    "تشمل أعمالنا نظام ERP لتتبّع الإنتاج لدى شركة مصنّعة للأثاث، يتابع كل طلب من أمر العمل حتى التسليم، إلى جانب أنظمة CRM ومنصات إدارة مخصّصة لفرق الرعاية الصحية والموارد البشرية والمبيعات. يمكنك الاطلاع على أمثلة في دراسات الحالة لدينا.",
+  "Our work includes a production tracking ERP for a furniture manufacturer, following each order from work order to delivery. You can see examples in our case studies.":
+    "تشمل أعمالنا نظام ERP لتتبّع الإنتاج لدى شركة مصنّعة للأثاث، يتابع كل طلب من أمر العمل حتى التسليم. يمكنك الاطلاع على أمثلة في دراسات الحالة لدينا.",
   "Custom Software Development":
     "تطوير البرمجيات المخصّصة",
   "Building custom applications, internal platforms, dashboards and workflow tools around your exact processes, connected with the systems you already use and engineered to stay secure and maintainable as your business grows.":
