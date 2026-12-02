@@ -180,7 +180,7 @@ export default function IndustryShowcase() {
                     <span className="isc-num">{it.num}</span>
                     <span className="isc-item-title">{it.title}</span>
                     <span className="isc-item-copy">{it.copy}</span>
-                    <span className="isc-item-more">Explore industry ➚</span>
+                    <span className={pillClass("light", "isc-item-more")} aria-hidden="true"><PillInner label="Explore industry" /></span>
                   </span>
                 </Link>
                 );

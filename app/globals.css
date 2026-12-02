@@ -13562,3 +13562,8 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .csv2-cardgrid .csv2-cardlink { display: flex; height: 100%; }
 .csv2-cardgrid .csv2-cardlink > .hv2c-card { flex: 1; height: auto; min-height: 27rem; }
 .csv2-cardgrid { grid-auto-rows: 1fr; }
+
+/* Industries page cards: homepage pill button instead of the text link */
+.isc-content .isc-item-more.hv2-btn { align-self: flex-start; margin-top: 8px; color: #000; font-size: 16px; padding-top: .3rem; padding-bottom: .3rem; }
+.isc-item:hover .isc-item-more .hv2-btn-icon { transform: rotate(45deg); }
+@media (max-width: 767px) { .isc-content .isc-item-more.hv2-btn { display: inline-flex; font-size: 15px; } }
