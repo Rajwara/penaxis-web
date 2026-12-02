@@ -138,10 +138,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-007.webp",
-    "image": "/images/case-studies/px/px-007-1.webp",
-    "gridImage": "/images/case-studies/px/px-007-grid.webp",
+    "image": "/images/case-studies/hero/px-007.webp",
+    "gridImage": "/images/case-studies/hero/px-007.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-007-1.webp",
+      "/images/case-studies/hero/px-007.webp",
       "/images/case-studies/px/px-007-2.webp",
       "/images/case-studies/px/px-007-3.webp"
     ]
@@ -224,10 +224,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-029.webp",
-    "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
-    "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
+    "image": "/images/case-studies/hero/px-029.webp",
+    "gridImage": "/images/case-studies/hero/px-029.webp",
     "bannerImages": [
-      "/images/industry-banners/architecture-interiors-and-fit-out.webp"
+      "/images/case-studies/hero/px-029.webp"
     ]
   },
   {
@@ -323,10 +323,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-041.webp",
-    "image": "/images/case-studies/px/px-041-1.webp",
-    "gridImage": "/images/case-studies/px/px-041-grid.webp",
+    "image": "/images/case-studies/hero/px-041.webp",
+    "gridImage": "/images/case-studies/hero/px-041.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-041-1.webp",
+      "/images/case-studies/hero/px-041.webp",
       "/images/case-studies/px/px-041-2.webp",
       "/images/case-studies/px/px-041-3.webp"
     ]
@@ -425,10 +425,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-045.webp",
-    "image": "/images/industry-banners/manufacturing-and-industrial.webp",
-    "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
+    "image": "/images/case-studies/hero/px-045.webp",
+    "gridImage": "/images/case-studies/hero/px-045.webp",
     "bannerImages": [
-      "/images/industry-banners/manufacturing-and-industrial.webp"
+      "/images/case-studies/hero/px-045.webp"
     ]
   },
   {
@@ -525,10 +525,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-003.webp",
-    "image": "/images/case-studies/px/px-003-1.webp",
-    "gridImage": "/images/case-studies/px/px-003-grid.webp",
+    "image": "/images/case-studies/hero/px-003.webp",
+    "gridImage": "/images/case-studies/hero/px-003.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-003-1.webp",
+      "/images/case-studies/hero/px-003.webp",
       "/images/case-studies/px/px-003-2.webp",
       "/images/case-studies/px/px-003-3.webp"
     ]
@@ -627,10 +627,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-004.webp",
-    "image": "/images/industry-banners/food-delivery-and-grocery.webp",
-    "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
+    "image": "/images/case-studies/hero/px-004.webp",
+    "gridImage": "/images/case-studies/hero/px-004.webp",
     "bannerImages": [
-      "/images/industry-banners/food-delivery-and-grocery.webp"
+      "/images/case-studies/hero/px-004.webp"
     ]
   },
   {
@@ -727,10 +727,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-014.webp",
-    "image": "/images/case-studies/px/px-014-1.webp",
-    "gridImage": "/images/case-studies/px/px-014-grid.webp",
+    "image": "/images/case-studies/hero/px-014.webp",
+    "gridImage": "/images/case-studies/hero/px-014.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-014-1.webp",
+      "/images/case-studies/hero/px-014.webp",
       "/images/case-studies/px/px-014-2.webp",
       "/images/case-studies/px/px-014-3.webp"
     ]
@@ -829,10 +829,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-015.webp",
-    "image": "/images/industry-banners/healthcare-and-wellness.webp",
-    "gridImage": "/images/industry-banners/healthcare-and-wellness.webp",
+    "image": "/images/case-studies/hero/px-015.webp",
+    "gridImage": "/images/case-studies/hero/px-015.webp",
     "bannerImages": [
-      "/images/industry-banners/healthcare-and-wellness.webp"
+      "/images/case-studies/hero/px-015.webp"
     ]
   },
   {
@@ -911,10 +911,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-016.webp",
-    "image": "/images/industry-banners/healthcare-and-wellness.webp",
-    "gridImage": "/images/industry-banners/healthcare-and-wellness.webp",
+    "image": "/images/case-studies/hero/px-016.webp",
+    "gridImage": "/images/case-studies/hero/px-016.webp",
     "bannerImages": [
-      "/images/industry-banners/healthcare-and-wellness.webp"
+      "/images/case-studies/hero/px-016.webp"
     ]
   },
   {
@@ -990,10 +990,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-018.webp",
-    "image": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
-    "gridImage": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
+    "image": "/images/case-studies/hero/px-018.webp",
+    "gridImage": "/images/case-studies/hero/px-018.webp",
     "bannerImages": [
-      "/images/industry-banners/pharmaceuticals-and-life-sciences.webp"
+      "/images/case-studies/hero/px-018.webp"
     ]
   },
   {
@@ -1090,10 +1090,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-026.webp",
-    "image": "/images/industry-banners/real-estate-and-property.webp",
-    "gridImage": "/images/industry-banners/real-estate-and-property.webp",
+    "image": "/images/case-studies/hero/px-026.webp",
+    "gridImage": "/images/case-studies/hero/px-026.webp",
     "bannerImages": [
-      "/images/industry-banners/real-estate-and-property.webp"
+      "/images/case-studies/hero/px-026.webp"
     ]
   },
   {
@@ -1169,10 +1169,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-032.webp",
-    "image": "/images/industry-banners/construction-and-engineering.webp",
-    "gridImage": "/images/industry-banners/construction-and-engineering.webp",
+    "image": "/images/case-studies/hero/px-032.webp",
+    "gridImage": "/images/case-studies/hero/px-032.webp",
     "bannerImages": [
-      "/images/industry-banners/construction-and-engineering.webp"
+      "/images/case-studies/hero/px-032.webp"
     ]
   },
   {
@@ -1248,10 +1248,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-039.webp",
-    "image": "/images/case-studies/px/px-039-1.webp",
-    "gridImage": "/images/case-studies/px/px-039-grid.webp",
+    "image": "/images/case-studies/hero/px-039.webp",
+    "gridImage": "/images/case-studies/hero/px-039.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-039-1.webp",
+      "/images/case-studies/hero/px-039.webp",
       "/images/case-studies/px/px-039-2.webp",
       "/images/case-studies/px/px-039-3.webp"
     ]
@@ -1332,10 +1332,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-046.webp",
-    "image": "/images/industry-banners/manufacturing-and-industrial.webp",
-    "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
+    "image": "/images/case-studies/hero/px-046.webp",
+    "gridImage": "/images/case-studies/hero/px-046.webp",
     "bannerImages": [
-      "/images/industry-banners/manufacturing-and-industrial.webp"
+      "/images/case-studies/hero/px-046.webp"
     ]
   },
   {
@@ -1412,10 +1412,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-049.webp",
-    "image": "/images/industry-banners/wholesale-and-distribution.webp",
-    "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
+    "image": "/images/case-studies/hero/px-049.webp",
+    "gridImage": "/images/case-studies/hero/px-049.webp",
     "bannerImages": [
-      "/images/industry-banners/wholesale-and-distribution.webp"
+      "/images/case-studies/hero/px-049.webp"
     ]
   },
   {
@@ -1513,10 +1513,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-053.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-053.webp",
+    "gridImage": "/images/case-studies/hero/px-053.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-053.webp"
     ]
   },
   {
@@ -1613,10 +1613,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-058.webp",
-    "image": "/images/case-studies/px/px-058-1.webp",
-    "gridImage": "/images/case-studies/px/px-058-grid.webp",
+    "image": "/images/case-studies/hero/px-058.webp",
+    "gridImage": "/images/case-studies/hero/px-058.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-058-1.webp",
+      "/images/case-studies/hero/px-058.webp",
       "/images/case-studies/px/px-058-2.webp",
       "/images/case-studies/px/px-058-3.webp"
     ]
@@ -1714,10 +1714,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-063.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-063.webp",
+    "gridImage": "/images/case-studies/hero/px-063.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-063.webp"
     ]
   },
   {
@@ -1816,10 +1816,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-064.webp",
-    "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
-    "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
+    "image": "/images/case-studies/hero/px-064.webp",
+    "gridImage": "/images/case-studies/hero/px-064.webp",
     "bannerImages": [
-      "/images/industry-banners/consulting-staffing-and-immigration.webp"
+      "/images/case-studies/hero/px-064.webp"
     ]
   },
   {
@@ -1898,10 +1898,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-067.webp",
-    "image": "/images/case-studies/px/px-067-1.webp",
-    "gridImage": "/images/case-studies/px/px-067-grid.webp",
+    "image": "/images/case-studies/hero/px-067.webp",
+    "gridImage": "/images/case-studies/hero/px-067.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-067-1.webp",
+      "/images/case-studies/hero/px-067.webp",
       "/images/case-studies/px/px-067-2.webp",
       "/images/case-studies/px/px-067-3.webp"
     ]
@@ -2001,10 +2001,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-070.webp",
-    "image": "/images/industry-banners/personal-brands-and-professionals.webp",
-    "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
+    "image": "/images/case-studies/hero/px-070.webp",
+    "gridImage": "/images/case-studies/hero/px-070.webp",
     "bannerImages": [
-      "/images/industry-banners/personal-brands-and-professionals.webp"
+      "/images/case-studies/hero/px-070.webp"
     ]
   },
   {
@@ -2098,10 +2098,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-072.webp",
-    "image": "/images/industry-banners/personal-brands-and-professionals.webp",
-    "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
+    "image": "/images/case-studies/hero/px-072.webp",
+    "gridImage": "/images/case-studies/hero/px-072.webp",
     "bannerImages": [
-      "/images/industry-banners/personal-brands-and-professionals.webp"
+      "/images/case-studies/hero/px-072.webp"
     ]
   },
   {
@@ -2181,10 +2181,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-073.webp",
-    "image": "/images/industry-banners/sports-and-fitness.webp",
-    "gridImage": "/images/industry-banners/sports-and-fitness.webp",
+    "image": "/images/case-studies/hero/px-073.webp",
+    "gridImage": "/images/case-studies/hero/px-073.webp",
     "bannerImages": [
-      "/images/industry-banners/sports-and-fitness.webp"
+      "/images/case-studies/hero/px-073.webp"
     ]
   },
   {
@@ -2260,10 +2260,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-074.webp",
-    "image": "/images/case-studies/px/px-074-grid.webp",
-    "gridImage": "/images/case-studies/px/px-074-grid.webp",
+    "image": "/images/case-studies/hero/px-074.webp",
+    "gridImage": "/images/case-studies/hero/px-074.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-074-grid.webp"
+      "/images/case-studies/hero/px-074.webp"
     ]
   },
   {
@@ -2342,10 +2342,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-037.webp",
-    "image": "/images/case-studies/px/px-037-1.webp",
-    "gridImage": "/images/case-studies/px/px-037-grid.webp",
+    "image": "/images/case-studies/hero/px-037.webp",
+    "gridImage": "/images/case-studies/hero/px-037.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-037-1.webp",
+      "/images/case-studies/hero/px-037.webp",
       "/images/case-studies/px/px-037-2.webp",
       "/images/case-studies/px/px-037-3.webp"
     ]
@@ -2426,10 +2426,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-062.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-062.webp",
+    "gridImage": "/images/case-studies/hero/px-062.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-062.webp"
     ]
   },
   {
@@ -2525,10 +2525,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-068.webp",
-    "image": "/images/case-studies/px/px-068-1.webp",
-    "gridImage": "/images/case-studies/px/px-068-grid.webp",
+    "image": "/images/case-studies/hero/px-068.webp",
+    "gridImage": "/images/case-studies/hero/px-068.webp",
     "bannerImages": [
-      "/images/case-studies/px/px-068-1.webp",
+      "/images/case-studies/hero/px-068.webp",
       "/images/case-studies/px/px-068-2.webp",
       "/images/case-studies/px/px-068-3.webp"
     ]
@@ -2606,10 +2606,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-047.webp",
-    "image": "/images/industry-banners/manufacturing-and-industrial.webp",
-    "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
+    "image": "/images/case-studies/hero/px-047.webp",
+    "gridImage": "/images/case-studies/hero/px-047.webp",
     "bannerImages": [
-      "/images/industry-banners/manufacturing-and-industrial.webp"
+      "/images/case-studies/hero/px-047.webp"
     ]
   },
   {
@@ -2706,10 +2706,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-001.webp",
-    "image": "/images/industry-banners/hospitality-and-tourism.webp",
-    "gridImage": "/images/industry-banners/hospitality-and-tourism.webp",
+    "image": "/images/case-studies/hero/px-001.webp",
+    "gridImage": "/images/case-studies/hero/px-001.webp",
     "bannerImages": [
-      "/images/industry-banners/hospitality-and-tourism.webp"
+      "/images/case-studies/hero/px-001.webp"
     ]
   },
   {
@@ -2805,10 +2805,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-002.webp",
-    "image": "/images/industry-banners/hospitality-and-tourism.webp",
-    "gridImage": "/images/industry-banners/hospitality-and-tourism.webp",
+    "image": "/images/case-studies/hero/px-002.webp",
+    "gridImage": "/images/case-studies/hero/px-002.webp",
     "bannerImages": [
-      "/images/industry-banners/hospitality-and-tourism.webp"
+      "/images/case-studies/hero/px-002.webp"
     ]
   },
   {
@@ -2904,10 +2904,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-005.webp",
-    "image": "/images/industry-banners/food-delivery-and-grocery.webp",
-    "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
+    "image": "/images/case-studies/hero/px-005.webp",
+    "gridImage": "/images/case-studies/hero/px-005.webp",
     "bannerImages": [
-      "/images/industry-banners/food-delivery-and-grocery.webp"
+      "/images/case-studies/hero/px-005.webp"
     ]
   },
   {
@@ -2985,10 +2985,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-006.webp",
-    "image": "/images/industry-banners/food-delivery-and-grocery.webp",
-    "gridImage": "/images/industry-banners/food-delivery-and-grocery.webp",
+    "image": "/images/case-studies/hero/px-006.webp",
+    "gridImage": "/images/case-studies/hero/px-006.webp",
     "bannerImages": [
-      "/images/industry-banners/food-delivery-and-grocery.webp"
+      "/images/case-studies/hero/px-006.webp"
     ]
   },
   {
@@ -3083,10 +3083,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-008.webp",
-    "image": "/images/industry-banners/e-commerce-and-retail.webp",
-    "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
+    "image": "/images/case-studies/hero/px-008.webp",
+    "gridImage": "/images/case-studies/hero/px-008.webp",
     "bannerImages": [
-      "/images/industry-banners/e-commerce-and-retail.webp"
+      "/images/case-studies/hero/px-008.webp"
     ]
   },
   {
@@ -3180,10 +3180,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-009.webp",
-    "image": "/images/industry-banners/e-commerce-and-retail.webp",
-    "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
+    "image": "/images/case-studies/hero/px-009.webp",
+    "gridImage": "/images/case-studies/hero/px-009.webp",
     "bannerImages": [
-      "/images/industry-banners/e-commerce-and-retail.webp"
+      "/images/case-studies/hero/px-009.webp"
     ]
   },
   {
@@ -3278,10 +3278,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-010.webp",
-    "image": "/images/industry-banners/e-commerce-and-retail.webp",
-    "gridImage": "/images/industry-banners/e-commerce-and-retail.webp",
+    "image": "/images/case-studies/hero/px-010.webp",
+    "gridImage": "/images/case-studies/hero/px-010.webp",
     "bannerImages": [
-      "/images/industry-banners/e-commerce-and-retail.webp"
+      "/images/case-studies/hero/px-010.webp"
     ]
   },
   {
@@ -3376,10 +3376,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-011.webp",
-    "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
-    "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
+    "image": "/images/case-studies/hero/px-011.webp",
+    "gridImage": "/images/case-studies/hero/px-011.webp",
     "bannerImages": [
-      "/images/industry-banners/fashion-beauty-and-lifestyle.webp"
+      "/images/case-studies/hero/px-011.webp"
     ]
   },
   {
@@ -3476,10 +3476,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-012.webp",
-    "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
-    "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
+    "image": "/images/case-studies/hero/px-012.webp",
+    "gridImage": "/images/case-studies/hero/px-012.webp",
     "bannerImages": [
-      "/images/industry-banners/fashion-beauty-and-lifestyle.webp"
+      "/images/case-studies/hero/px-012.webp"
     ]
   },
   {
@@ -3573,10 +3573,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-013.webp",
-    "image": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
-    "gridImage": "/images/industry-banners/fashion-beauty-and-lifestyle.webp",
+    "image": "/images/case-studies/hero/px-013.webp",
+    "gridImage": "/images/case-studies/hero/px-013.webp",
     "bannerImages": [
-      "/images/industry-banners/fashion-beauty-and-lifestyle.webp"
+      "/images/case-studies/hero/px-013.webp"
     ]
   },
   {
@@ -3670,10 +3670,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-017.webp",
-    "image": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
-    "gridImage": "/images/industry-banners/pharmaceuticals-and-life-sciences.webp",
+    "image": "/images/case-studies/hero/px-017.webp",
+    "gridImage": "/images/case-studies/hero/px-017.webp",
     "bannerImages": [
-      "/images/industry-banners/pharmaceuticals-and-life-sciences.webp"
+      "/images/case-studies/hero/px-017.webp"
     ]
   },
   {
@@ -3769,10 +3769,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-020.webp",
-    "image": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
-    "gridImage": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
+    "image": "/images/case-studies/hero/px-020.webp",
+    "gridImage": "/images/case-studies/hero/px-020.webp",
     "bannerImages": [
-      "/images/industry-banners/physiotherapy-and-rehabilitation.webp"
+      "/images/case-studies/hero/px-020.webp"
     ]
   },
   {
@@ -3871,10 +3871,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-022.webp",
-    "image": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
-    "gridImage": "/images/industry-banners/physiotherapy-and-rehabilitation.webp",
+    "image": "/images/case-studies/hero/px-022.webp",
+    "gridImage": "/images/case-studies/hero/px-022.webp",
     "bannerImages": [
-      "/images/industry-banners/physiotherapy-and-rehabilitation.webp"
+      "/images/case-studies/hero/px-022.webp"
     ]
   },
   {
@@ -3970,10 +3970,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-023.webp",
-    "image": "/images/industry-banners/mental-health-and-psychology.webp",
-    "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
+    "image": "/images/case-studies/hero/px-023.webp",
+    "gridImage": "/images/case-studies/hero/px-023.webp",
     "bannerImages": [
-      "/images/industry-banners/mental-health-and-psychology.webp"
+      "/images/case-studies/hero/px-023.webp"
     ]
   },
   {
@@ -4068,10 +4068,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-024.webp",
-    "image": "/images/industry-banners/mental-health-and-psychology.webp",
-    "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
+    "image": "/images/case-studies/hero/px-024.webp",
+    "gridImage": "/images/case-studies/hero/px-024.webp",
     "bannerImages": [
-      "/images/industry-banners/mental-health-and-psychology.webp"
+      "/images/case-studies/hero/px-024.webp"
     ]
   },
   {
@@ -4168,10 +4168,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-025.webp",
-    "image": "/images/industry-banners/mental-health-and-psychology.webp",
-    "gridImage": "/images/industry-banners/mental-health-and-psychology.webp",
+    "image": "/images/case-studies/hero/px-025.webp",
+    "gridImage": "/images/case-studies/hero/px-025.webp",
     "bannerImages": [
-      "/images/industry-banners/mental-health-and-psychology.webp"
+      "/images/case-studies/hero/px-025.webp"
     ]
   },
   {
@@ -4266,10 +4266,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-027.webp",
-    "image": "/images/industry-banners/real-estate-and-property.webp",
-    "gridImage": "/images/industry-banners/real-estate-and-property.webp",
+    "image": "/images/case-studies/hero/px-027.webp",
+    "gridImage": "/images/case-studies/hero/px-027.webp",
     "bannerImages": [
-      "/images/industry-banners/real-estate-and-property.webp"
+      "/images/case-studies/hero/px-027.webp"
     ]
   },
   {
@@ -4365,10 +4365,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-028.webp",
-    "image": "/images/industry-banners/real-estate-and-property.webp",
-    "gridImage": "/images/industry-banners/real-estate-and-property.webp",
+    "image": "/images/case-studies/hero/px-028.webp",
+    "gridImage": "/images/case-studies/hero/px-028.webp",
     "bannerImages": [
-      "/images/industry-banners/real-estate-and-property.webp"
+      "/images/case-studies/hero/px-028.webp"
     ]
   },
   {
@@ -4464,10 +4464,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-030.webp",
-    "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
-    "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
+    "image": "/images/case-studies/hero/px-030.webp",
+    "gridImage": "/images/case-studies/hero/px-030.webp",
     "bannerImages": [
-      "/images/industry-banners/architecture-interiors-and-fit-out.webp"
+      "/images/case-studies/hero/px-030.webp"
     ]
   },
   {
@@ -4545,10 +4545,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-031.webp",
-    "image": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
-    "gridImage": "/images/industry-banners/architecture-interiors-and-fit-out.webp",
+    "image": "/images/case-studies/hero/px-031.webp",
+    "gridImage": "/images/case-studies/hero/px-031.webp",
     "bannerImages": [
-      "/images/industry-banners/architecture-interiors-and-fit-out.webp"
+      "/images/case-studies/hero/px-031.webp"
     ]
   },
   {
@@ -4642,10 +4642,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-033.webp",
-    "image": "/images/industry-banners/construction-and-engineering.webp",
-    "gridImage": "/images/industry-banners/construction-and-engineering.webp",
+    "image": "/images/case-studies/hero/px-033.webp",
+    "gridImage": "/images/case-studies/hero/px-033.webp",
     "bannerImages": [
-      "/images/industry-banners/construction-and-engineering.webp"
+      "/images/case-studies/hero/px-033.webp"
     ]
   },
   {
@@ -4741,10 +4741,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-035.webp",
-    "image": "/images/industry-banners/home-services-and-maintenance.webp",
-    "gridImage": "/images/industry-banners/home-services-and-maintenance.webp",
+    "image": "/images/case-studies/hero/px-035.webp",
+    "gridImage": "/images/case-studies/hero/px-035.webp",
     "bannerImages": [
-      "/images/industry-banners/home-services-and-maintenance.webp"
+      "/images/case-studies/hero/px-035.webp"
     ]
   },
   {
@@ -4840,10 +4840,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-036.webp",
-    "image": "/images/industry-banners/home-services-and-maintenance.webp",
-    "gridImage": "/images/industry-banners/home-services-and-maintenance.webp",
+    "image": "/images/case-studies/hero/px-036.webp",
+    "gridImage": "/images/case-studies/hero/px-036.webp",
     "bannerImages": [
-      "/images/industry-banners/home-services-and-maintenance.webp"
+      "/images/case-studies/hero/px-036.webp"
     ]
   },
   {
@@ -4941,10 +4941,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-038.webp",
-    "image": "/images/industry-banners/automotive-and-auto-care.webp",
-    "gridImage": "/images/industry-banners/automotive-and-auto-care.webp",
+    "image": "/images/case-studies/hero/px-038.webp",
+    "gridImage": "/images/case-studies/hero/px-038.webp",
     "bannerImages": [
-      "/images/industry-banners/automotive-and-auto-care.webp"
+      "/images/case-studies/hero/px-038.webp"
     ]
   },
   {
@@ -5042,10 +5042,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-042.webp",
-    "image": "/images/industry-banners/logistics-and-transportation.webp",
-    "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
+    "image": "/images/case-studies/hero/px-042.webp",
+    "gridImage": "/images/case-studies/hero/px-042.webp",
     "bannerImages": [
-      "/images/industry-banners/logistics-and-transportation.webp"
+      "/images/case-studies/hero/px-042.webp"
     ]
   },
   {
@@ -5141,10 +5141,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-043.webp",
-    "image": "/images/industry-banners/logistics-and-transportation.webp",
-    "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
+    "image": "/images/case-studies/hero/px-043.webp",
+    "gridImage": "/images/case-studies/hero/px-043.webp",
     "bannerImages": [
-      "/images/industry-banners/logistics-and-transportation.webp"
+      "/images/case-studies/hero/px-043.webp"
     ]
   },
   {
@@ -5238,10 +5238,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-044.webp",
-    "image": "/images/industry-banners/logistics-and-transportation.webp",
-    "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
+    "image": "/images/case-studies/hero/px-044.webp",
+    "gridImage": "/images/case-studies/hero/px-044.webp",
     "bannerImages": [
-      "/images/industry-banners/logistics-and-transportation.webp"
+      "/images/case-studies/hero/px-044.webp"
     ]
   },
   {
@@ -5337,10 +5337,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-048.webp",
-    "image": "/images/industry-banners/wholesale-and-distribution.webp",
-    "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
+    "image": "/images/case-studies/hero/px-048.webp",
+    "gridImage": "/images/case-studies/hero/px-048.webp",
     "bannerImages": [
-      "/images/industry-banners/wholesale-and-distribution.webp"
+      "/images/case-studies/hero/px-048.webp"
     ]
   },
   {
@@ -5436,10 +5436,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-050.webp",
-    "image": "/images/industry-banners/wholesale-and-distribution.webp",
-    "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
+    "image": "/images/case-studies/hero/px-050.webp",
+    "gridImage": "/images/case-studies/hero/px-050.webp",
     "bannerImages": [
-      "/images/industry-banners/wholesale-and-distribution.webp"
+      "/images/case-studies/hero/px-050.webp"
     ]
   },
   {
@@ -5534,10 +5534,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-051.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-051.webp",
+    "gridImage": "/images/case-studies/hero/px-051.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-051.webp"
     ]
   },
   {
@@ -5616,10 +5616,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-052.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-052.webp",
+    "gridImage": "/images/case-studies/hero/px-052.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-052.webp"
     ]
   },
   {
@@ -5712,10 +5712,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-054.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-054.webp",
+    "gridImage": "/images/case-studies/hero/px-054.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-054.webp"
     ]
   },
   {
@@ -5811,10 +5811,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-055.webp",
-    "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
-    "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
+    "image": "/images/case-studies/hero/px-055.webp",
+    "gridImage": "/images/case-studies/hero/px-055.webp",
     "bannerImages": [
-      "/images/industry-banners/cybersecurity-and-information-security.webp"
+      "/images/case-studies/hero/px-055.webp"
     ]
   },
   {
@@ -5909,10 +5909,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-056.webp",
-    "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
-    "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
+    "image": "/images/case-studies/hero/px-056.webp",
+    "gridImage": "/images/case-studies/hero/px-056.webp",
     "bannerImages": [
-      "/images/industry-banners/cybersecurity-and-information-security.webp"
+      "/images/case-studies/hero/px-056.webp"
     ]
   },
   {
@@ -6008,10 +6008,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-057.webp",
-    "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
-    "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
+    "image": "/images/case-studies/hero/px-057.webp",
+    "gridImage": "/images/case-studies/hero/px-057.webp",
     "bannerImages": [
-      "/images/industry-banners/cybersecurity-and-information-security.webp"
+      "/images/case-studies/hero/px-057.webp"
     ]
   },
   {
@@ -6107,10 +6107,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-059.webp",
-    "image": "/images/industry-banners/education-and-edtech.webp",
-    "gridImage": "/images/industry-banners/education-and-edtech.webp",
+    "image": "/images/case-studies/hero/px-059.webp",
+    "gridImage": "/images/case-studies/hero/px-059.webp",
     "bannerImages": [
-      "/images/industry-banners/education-and-edtech.webp"
+      "/images/case-studies/hero/px-059.webp"
     ]
   },
   {
@@ -6207,10 +6207,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-060.webp",
-    "image": "/images/industry-banners/education-and-edtech.webp",
-    "gridImage": "/images/industry-banners/education-and-edtech.webp",
+    "image": "/images/case-studies/hero/px-060.webp",
+    "gridImage": "/images/case-studies/hero/px-060.webp",
     "bannerImages": [
-      "/images/industry-banners/education-and-edtech.webp"
+      "/images/case-studies/hero/px-060.webp"
     ]
   },
   {
@@ -6306,10 +6306,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-061.webp",
-    "image": "/images/industry-banners/software-it-and-saas.webp",
-    "gridImage": "/images/industry-banners/software-it-and-saas.webp",
+    "image": "/images/case-studies/hero/px-061.webp",
+    "gridImage": "/images/case-studies/hero/px-061.webp",
     "bannerImages": [
-      "/images/industry-banners/software-it-and-saas.webp"
+      "/images/case-studies/hero/px-061.webp"
     ]
   },
   {
@@ -6404,10 +6404,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-065.webp",
-    "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
-    "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
+    "image": "/images/case-studies/hero/px-065.webp",
+    "gridImage": "/images/case-studies/hero/px-065.webp",
     "bannerImages": [
-      "/images/industry-banners/consulting-staffing-and-immigration.webp"
+      "/images/case-studies/hero/px-065.webp"
     ]
   },
   {
@@ -6503,10 +6503,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-069.webp",
-    "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
-    "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
+    "image": "/images/case-studies/hero/px-069.webp",
+    "gridImage": "/images/case-studies/hero/px-069.webp",
     "bannerImages": [
-      "/images/industry-banners/consulting-staffing-and-immigration.webp"
+      "/images/case-studies/hero/px-069.webp"
     ]
   },
   {
@@ -6599,10 +6599,10 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
       }
     ],
     "cardImage": "/images/case-studies/cards/px-071.webp",
-    "image": "/images/industry-banners/personal-brands-and-professionals.webp",
-    "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
+    "image": "/images/case-studies/hero/px-071.webp",
+    "gridImage": "/images/case-studies/hero/px-071.webp",
     "bannerImages": [
-      "/images/industry-banners/personal-brands-and-professionals.webp"
+      "/images/case-studies/hero/px-071.webp"
     ]
   }
 ];
