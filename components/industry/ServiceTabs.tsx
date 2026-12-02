@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { SERVICE_TAGS, subServiceHref } from "@/lib/serviceTags";
 import { pillClass, PillInner } from "@/components/PillButton";
-import { useHref, useT } from "@/components/i18n/LocaleProvider";
+import { useHref, useLang, useT } from "@/components/i18n/LocaleProvider";
 
 // "Relevant services" tabs on single industry pages: one tab per service
 // that fits the industry (most relevant first). Accessible tablist:
@@ -24,14 +24,18 @@ export type TabService = {
 export default function ServiceTabs({ industry, items }: { industry: string; items: TabService[] }) {
   const t = useT();
   const loc = useHref();
+  const rtl = useLang() === "ar";
   const [active, setActive] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const s = items[active];
 
   const onKey = (e: React.KeyboardEvent) => {
     let n = active;
-    if (e.key === "ArrowRight") n = (active + 1) % items.length;
-    else if (e.key === "ArrowLeft") n = (active - 1 + items.length) % items.length;
+    // Right-to-left: the next tab is on the left.
+    const next = rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = rtl ? "ArrowRight" : "ArrowLeft";
+    if (e.key === next) n = (active + 1) % items.length;
+    else if (e.key === prev) n = (active - 1 + items.length) % items.length;
     else if (e.key === "Home") n = 0;
     else if (e.key === "End") n = items.length - 1;
     else return;

@@ -9,6 +9,7 @@
 @import "./rtl/case-studies.css";
 @import "./rtl/careers.css";
 @import "./rtl/policies.css";
+@import "./rtl/industry-pages.css";
 
 /* Arabic site (/ar): fonts and right-to-left fixes. Loaded only by
    app/(ar)/ar/layout.tsx, so nothing here touches the English site.
