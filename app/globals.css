@@ -13586,3 +13586,22 @@ html.vb-hero .sl-tab,
 html.vb-hero .pxc-page-roamer,
 html.vb-hero .pxc-teaser { opacity: 0 !important; visibility: hidden; translate: 0 18px; pointer-events: none !important; }
 @media (prefers-reduced-motion: reduce) { .sl-tab, .pxc-page-roamer, .pxc-teaser { translate: none !important; } }
+
+/* Header "Contact Us" button (desktop + phone menu), designer's recipe:
+   lighter purple base (#8d33ff) with the darker purple (#400c75) on top,
+   wiped out from the middle with a radial gradient. On hover the light
+   centre opens out a little. */
+.nav-cta-desktop.btn-grad, .nav-cta-mobile.btn-grad {
+  background-color: #8d33ff;
+  background-image: radial-gradient(ellipse 62% 95% at 50% 50%, rgba(64, 12, 117, 0) 0%, rgba(64, 12, 117, 0.35) 45%, #400c75 100%);
+  background-size: 100% 100%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 25px -8px rgba(64, 12, 117, 0.55), inset 0 0 0 1px rgba(141, 51, 255, 0.35);
+  transition: background-size 0.5s cubic-bezier(0.22, 0.9, 0.26, 1), transform 0.2s ease, box-shadow 0.2s ease;
+}
+.nav-cta-desktop.btn-grad:hover, .nav-cta-mobile.btn-grad:hover {
+  background-size: 170% 170%;
+  background-position: 50% 50%;
+  box-shadow: 0 14px 30px -8px rgba(141, 51, 255, 0.55), inset 0 0 0 1px rgba(141, 51, 255, 0.5);
+}

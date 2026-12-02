@@ -488,7 +488,7 @@ export default function Navbar() {
           <a
             href={loc(navCta.href)}
             onClick={() => setMobileOpen(false)}
-            className="btn-grad mt-8 text-base px-6 py-4"
+            className="nav-cta-mobile btn-grad mt-8 text-base px-6 py-4"
           >
             {t(navCta.label)}
           </a>
