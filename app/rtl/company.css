@@ -13,7 +13,7 @@ html[dir="rtl"] .cs-js .cs-img-wrap { transform: translateX(-160px); }
 html[dir="rtl"] .cs-js .cs-row.in .cs-img-wrap { transform: none; }
 
 /* ---- Who we are: logo marquee (keyframes move left, so lay the track out LTR) ---- */
-html[dir="rtl"] .cz-track { direction: ltr; }
+html[dir="rtl"] .cz-marquee, html[dir="rtl"] .cz-track { direction: ltr; }
 
 /* Video pill: play button sits on the left and slides right on hover, as in English */
 html[dir="rtl"] .cz-video-pill { direction: ltr; }
