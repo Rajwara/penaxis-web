@@ -9,6 +9,7 @@ import {
 } from "@/lib/caseStudyFilters";
 import { CASE_STUDY_CAPABILITIES, CASE_STUDY_SHORT_TITLES } from "@/lib/caseStudyCards";
 import { pillClass, PillInner } from "@/components/PillButton";
+import { useHref, useLang, useT } from "@/components/i18n/LocaleProvider";
 
 // Cards shown before "Load more case studies".
 const INITIAL_COUNT = 12;
@@ -19,6 +20,8 @@ const INITIAL_COUNT = 12;
 // homepage's .hv2c-card rules; the section wears .hv2c-wrap for its
 // variables. A parent filter (by industry / service / tools & technology)
 // decides which options appear in the pill bar (lib/caseStudyFilters.ts).
+// Arabic (/ar): labels go through t() at render; filter ids and the
+// ?by=&filter= search params stay English.
 
 const PLACEHOLDER_STUDIES = caseStudies;
 
@@ -37,6 +40,11 @@ const findIndustry = (title: string) =>
   industries.find((i) => i.title === title);
 
 export default function CaseStudyV2Grid() {
+  const t = useT();
+  const loc = useHref();
+  // Right-to-left (Arabic): the first arrow sits on the right and scrolls
+  // back towards the start, which is the positive scroll direction there.
+  const rtl = useLang() === "ar";
   const [mode, setMode] = useState<FilterMode>("industry");
   const [active, setActive] = useState<string>("all");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -106,7 +114,7 @@ export default function CaseStudyV2Grid() {
   };
 
   const scrollFilters = (dir: 1 | -1) => {
-    filterScrollRef.current?.scrollBy({ left: dir * 260, behavior: "smooth" });
+    filterScrollRef.current?.scrollBy({ left: dir * (rtl ? -1 : 1) * 260, behavior: "smooth" });
   };
 
   const filtered = useMemo(() => {
@@ -135,22 +143,22 @@ export default function CaseStudyV2Grid() {
               <span className="hv2c-dot is-start" />
               <span className="hv2c-sub-mask">
                 <span className="hv2c-sub-track">
-                  <span>Our case studies</span>
+                  <span>{t("Our case studies")}</span>
                   <span className="hv2c-dot is-end" />
                 </span>
               </span>
             </div>
-            <h2 className="csv2-title">Browse our work</h2>
+            <h2 className="csv2-title">{t("Browse our work")}</h2>
             <p className="csv2-lead">
-              Projects for clients across industries, services, technologies
-              and regions. Choose how you&apos;d like to explore our work, then
-              narrow it down.
+              {t(
+                "Projects for clients across industries, services, technologies and regions. Choose how you'd like to explore our work, then narrow it down.",
+              )}
             </p>
           </div>
 
           <div className="csv2-parent" ref={menuRef}>
             <span className="csv2-parent-label" id="csv2-parent-label">
-              Explore case studies
+              {t("Explore case studies")}
             </span>
             <div className="csv2-parent-pick">
               <button
@@ -162,7 +170,7 @@ export default function CaseStudyV2Grid() {
                 id="csv2-parent-btn"
                 onClick={() => setMenuOpen((o) => !o)}
               >
-                {modeLabel}
+                {t(modeLabel)}
                 <svg
                   viewBox="0 0 24 24"
                   width="18"
@@ -190,7 +198,7 @@ export default function CaseStudyV2Grid() {
                         className={m.id === mode ? "is-active" : ""}
                         onClick={() => chooseMode(m.id)}
                       >
-                        {m.label}
+                        {t(m.label)}
                         {m.id === mode && (
                           <svg
                             viewBox="0 0 24 24"
@@ -219,7 +227,7 @@ export default function CaseStudyV2Grid() {
               type="button"
               onClick={() => scrollFilters(-1)}
               className="csv2-filter-arrow"
-              aria-label="Scroll filters left"
+              aria-label={t(rtl ? "Scroll filters right" : "Scroll filters left")}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -236,14 +244,14 @@ export default function CaseStudyV2Grid() {
               ref={filterScrollRef}
               className="csv2-filters"
               role="tablist"
-              aria-label={`Filter case studies ${modeLabel.toLowerCase()}`}
+              aria-label={t("Filter case studies {mode}", { mode: t(modeLabel).toLowerCase() })}
             >
               <button
                 type="button"
                 onClick={() => setActive("all")}
                 className={`csv2-filter ${active === "all" ? "is-active" : ""}`}
               >
-                See all
+                {t("See all")}
               </button>
               {options.map((o) => (
                 <button
@@ -252,7 +260,7 @@ export default function CaseStudyV2Grid() {
                   onClick={() => setActive(o.id)}
                   className={`csv2-filter ${active === o.id ? "is-active" : ""}`}
                 >
-                  {o.label}
+                  {t(o.label)}
                 </button>
               ))}
             </div>
@@ -260,7 +268,7 @@ export default function CaseStudyV2Grid() {
               type="button"
               onClick={() => scrollFilters(1)}
               className="csv2-filter-arrow"
-              aria-label="Scroll filters right"
+              aria-label={t(rtl ? "Scroll filters left" : "Scroll filters right")}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -289,9 +297,9 @@ export default function CaseStudyV2Grid() {
               return (
                 <a
                   key={study.slug}
-                  href={`/case-studies/${study.slug}`}
+                  href={loc(`/case-studies/${study.slug}`)}
                   className="csv2-cardlink"
-                  aria-label={study.title}
+                  aria-label={t(study.title)}
                 >
                   <div className="hv2c-card">
                     <div className="hv2c-card-icon">
@@ -312,7 +320,7 @@ export default function CaseStudyV2Grid() {
                           className="hv2-btn hv2-btn--light"
                           aria-hidden="true"
                         >
-                          <span className="hv2-btn-label">View more</span>
+                          <span className="hv2-btn-label">{t("View more")}</span>
                           <span className="hv2-btn-icon">
                             <svg
                               viewBox="0 0 24 24"
@@ -333,26 +341,26 @@ export default function CaseStudyV2Grid() {
                     <div className="hv2c-card-content">
                       <div className="hv2c-card-head">
                         <h3 className="hv2c-card-title">
-                          {CASE_STUDY_SHORT_TITLES[study.slug] ?? study.title}
+                          {t(CASE_STUDY_SHORT_TITLES[study.slug] ?? study.title)}
                         </h3>
                         <div className="hv2c-card-num">{num}</div>
                       </div>
-                      <p className="hv2c-card-desc">{study.blurb}</p>
+                      <p className="hv2c-card-desc">{t(study.blurb)}</p>
                       <div className="csv2-card-tags">
-                        {study.draftStatus === "illustrative" && <span className="csv2-tag is-draft">Illustrative</span>}
-                        {study.draftStatus === "proposal" && <span className="csv2-tag is-draft">Proposal stage</span>}
+                        {study.draftStatus === "illustrative" && <span className="csv2-tag is-draft">{t("Illustrative")}</span>}
+                        {study.draftStatus === "proposal" && <span className="csv2-tag is-draft">{t("Proposal stage")}</span>}
                         {study.tags.map((tag) => (
                           <span
                             key={tag}
                             className="csv2-tag"
-                            title={findIndustry(tag)?.copy}
+                            title={findIndustry(tag)?.copy && t(findIndustry(tag)?.copy)}
                           >
-                            {tag}
+                            {t(tag)}
                           </span>
                         ))}
                         {(CASE_STUDY_CAPABILITIES[study.slug] ?? []).map((cap) => (
                           <span key={cap} className="csv2-tag is-cap">
-                            {cap}
+                            {t(cap)}
                           </span>
                         ))}
                       </div>
@@ -372,7 +380,7 @@ export default function CaseStudyV2Grid() {
                 </button>
               ) : (
                 <button type="button" className={pillClass("light", "csv2-more")} onClick={() => setExpanded(true)} aria-expanded="false" aria-controls="csv2-cardgrid">
-                  <PillInner label={`Load more case studies (${hiddenCount})`} />
+                  <PillInner label={t("Load more case studies ({count})", { count: hiddenCount })} />
                 </button>
               )}
             </div>

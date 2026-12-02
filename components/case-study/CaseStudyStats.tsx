@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
 
 // Project-overview stats bar on single case study pages. Numbers count up
 // once when the bar scrolls into view; any prefix/suffix (≤, %, "-Second")
@@ -21,8 +22,12 @@ function fmt(n: number, dec: number, comma: boolean) {
 }
 
 function Stat({ m, run }: { m: Metric; run: boolean }) {
-  const p = parse(m.value);
-  const [shown, setShown] = useState(p ? fmt(0, p.dec, p.comma) : m.value);
+  const t = useT();
+  const ar = useLang() === "ar";
+  // Values with words ("Weekly", "<5 min") have Arabic entries; digits stay Western.
+  const value = t(m.value);
+  const p = parse(value);
+  const [shown, setShown] = useState(p ? fmt(0, p.dec, p.comma) : value);
   useEffect(() => {
     if (!p || !run) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setShown(fmt(p.num, p.dec, p.comma));
@@ -41,10 +46,11 @@ function Stat({ m, run }: { m: Metric; run: boolean }) {
   }, [run]);
   return (
     <div className="csx-stat">
-      <div className="csx-stat-value" aria-label={m.value}>
-        <span aria-hidden="true">{p ? `${p.pre}${shown}${p.post}` : m.value}</span>
+      <div className="csx-stat-value" aria-label={value}>
+        {/* Arabic: dir="auto" keeps Latin values such as "<2 s" left-to-right */}
+        <span aria-hidden="true" dir={ar ? "auto" : undefined}>{p ? `${p.pre}${shown}${p.post}` : value}</span>
       </div>
-      <div className="csx-stat-label">{m.label}</div>
+      <div className="csx-stat-label">{t(m.label)}</div>
     </div>
   );
 }

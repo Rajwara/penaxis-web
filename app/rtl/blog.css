@@ -1,0 +1,37 @@
+/* Arabic (RTL) fixes: blog index (/ar/blog) and the content-page buttons and
+   cards it uses. Loaded only on /ar pages. Grids and flex rows (featured card,
+   filter row, search box, pager) mirror on their own; these rules flip the
+   physical left/right positions and paddings. */
+
+/* ---- Featured post: "Featured article" badge in the image's top-right ---- */
+html[dir="rtl"] .fwb .bl .featured-badge { left: auto; right: 20px; padding: 7px 14px 7px 16px; }
+
+/* ---- Post cards: category chip top-right, read time bottom-left ---- */
+html[dir="rtl"] .fwb .pc-chip--cat { left: auto; right: 12px; }
+html[dir="rtl"] .fwb .pc-chip--time { right: auto; left: 12px; }
+html[dir="rtl"] .fwb .bl .post-tag { left: auto; right: 14px; }
+
+/* ---- Article extras (blockquote, bullet list, author card) ---- */
+html[dir="rtl"] .fwb .bl .article blockquote { padding: 4px 30px 4px 0; border-left: 0; border-right: 2px solid var(--fw-accent, #000); }
+html[dir="rtl"] .fwb .bl .article li { padding-left: 0; padding-right: 25px; }
+html[dir="rtl"] .fwb .bl .article li::before { left: auto; right: 7px; }
+html[dir="rtl"] .fwb .bl .author-card-stats { margin: 0 auto 0 0; }
+@media (max-width: 991px) {
+  html[dir="rtl"] .fwb .bl .author-card-stats { margin-right: 0; }
+}
+@media (max-width: 639px) {
+  html[dir="rtl"] .fwb .bl .article blockquote { padding-left: 0; padding-right: 20px; }
+}
+
+/* ---- Content-page button (BtnContent / .am-btn): icon at the left end,
+   arrows point left and turn the mirrored way on hover ---- */
+html[dir="rtl"] .fwb .am-btn.am-btn.am-btn { padding: 8px 22px 8px 8px; }
+html[dir="rtl"] .fwb .am-btn.am-btn.am-back { padding: 8px 8px 8px 22px; }
+html[dir="rtl"] .fwb .am-btn.am-btn.am-sm { padding: 5px 16px 5px 5px; }
+html[dir="rtl"] .fwb .am-btn .am-roll > span::after { left: auto; right: 0; }
+html[dir="rtl"] .fwb .am-btn .am-ico:not(.am-ico-still) svg { transform: scaleX(-1); }
+html[dir="rtl"] .fwb .am-btn:hover .am-ico:not(.am-ico-still) { transform: rotate(45deg); }
+html[dir="rtl"] .fwb .am-btn.am-back:hover .am-ico:not(.am-ico-still) { transform: rotate(-45deg); }
+@media (max-width: 480px) {
+  html[dir="rtl"] .fwb .am-btn.am-btn.am-btn { text-align: right; }
+}
