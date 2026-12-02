@@ -176,6 +176,8 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
           <div className={s.cardImg}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={office.image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            {/* Purple brand overlay on the office photo */}
+            <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(106, 68, 154, 0.38) 0%, rgba(58, 24, 98, 0.5) 100%)", mixBlendMode: "multiply", pointerEvents: "none" }} />
             <button type="button" className={s.cardClose} aria-label="Close" onClick={() => onSelect(null)}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
             </button>
