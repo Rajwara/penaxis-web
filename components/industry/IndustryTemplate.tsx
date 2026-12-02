@@ -14,6 +14,8 @@ import { GENERAL_FAQS, INDUSTRY_EXTRAS } from "@/lib/industryExtras";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { serverI18n } from "@/lib/i18n/server";
+import type { Lang } from "@/lib/i18n";
 
 // Single industry page, built on the supplied "neuro home 4" layout
 // (neuro-home4-layout_1.html): same hero collage + prompt bar, about block,
@@ -41,7 +43,13 @@ function Btn({ href, children, light }: { href: string; children: React.ReactNod
 }
 
 
-export default function IndustryTemplate({ industry }: { industry: Industry }) {
+export default function IndustryTemplate({ industry, lang = "en" }: { industry: Industry; lang?: Lang }) {
+  // Text is translated on the server (lib/i18n/ar/content/industryPages.ts);
+  // client children get already-translated strings, so the long copy is
+  // never sent to the browser as a dictionary. English renders unchanged.
+  const { t, loc } = serverI18n(lang);
+  const ar = lang === "ar";
+  const title = t(industry.title);
   const extra = INDUSTRY_EXTRAS[industry.title];
   // Projects for this industry: case studies tagged with it (real ones
   // first), max 2. No match -> the section is hidden.
@@ -58,22 +66,27 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
   const faqs = [...(extra?.faqs ?? []), ...GENERAL_FAQS];
   const challenges = INDUSTRY_CHALLENGES[industry.title] ?? [];
   const frameworks = frameworksFor(industry.title);
-  // Split the title over the banner's two lines ("Healthcare &" / "Wellness").
+  // Split the title over the banner's two lines ("Healthcare &" / "Wellness";
+  // Arabic: before the last "و" conjunction, "الرعاية الصحية" / "والعافية").
   const amp = industry.title.lastIndexOf(" & ");
-  const titleLines: [string, string] =
-    amp > 0 ? [industry.title.slice(0, amp + 2), industry.title.slice(amp + 3)] : [industry.title, "Solutions"];
+  const arSplit = title.lastIndexOf(" و");
+  const titleLines: [string, string] = ar
+    ? arSplit > 0 ? [title.slice(0, arSplit), title.slice(arSplit + 1)] : [title, t("Solutions")]
+    : amp > 0 ? [industry.title.slice(0, amp + 2), industry.title.slice(amp + 3)] : [industry.title, "Solutions"];
+  // Industry name inside sentences (lower case in English).
+  const inText = ar ? title : industry.title.toLowerCase();
 
   return (
     <DetailReveal>
       <div className="nx">
         {/* 01 Hero: same banner as the About page (AboutHeroBanner), as-is */}
         <AboutHeroBanner
-          label="Industry"
+          label={t("Industry")}
           bg={industryBannerForPage(industry.title)}
           line1={titleLines[0]}
           line2={titleLines[1]}
           pill={false}
-          text={`${industry.copy} We design, build and grow the technology that helps businesses like yours succeed.`}
+          text={t("{copy} We design, build and grow the technology that helps businesses like yours succeed.", { copy: t(industry.copy) })}
         />
 
         {/* 02 Industry challenges */}
@@ -81,23 +94,23 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
           <div className="nx-container">
             <div className="nx-chal-head">
               <div className="pd-reveal">
-                <span className="nx-label">industry challenges</span>
-                <h2 id="nx-chal-title" className="nx-h2">What makes {industry.title.split(" & ")[0].toLowerCase()} hard to get right</h2>
+                <span className="nx-label">{t("industry challenges")}</span>
+                <h2 id="nx-chal-title" className="nx-h2">{t("What makes {industry} hard to get right", { industry: ar ? title : industry.title.split(" & ")[0].toLowerCase() })}</h2>
               </div>
-              <p className="nx-chal-intro pd-reveal">{industry.challenge}</p>
+              <p className="nx-chal-intro pd-reveal">{t(industry.challenge)}</p>
             </div>
             <div className="nx-chal-grid">
               {challenges.map((c, i) => (
                 <article key={c.title} className="nx-chal-card pd-reveal">
                   <span className="nx-chal-num">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{c.title}</h3>
-                  <p>{c.text}</p>
+                  <h3>{t(c.title)}</h3>
+                  <p>{t(c.text)}</p>
                 </article>
               ))}
             </div>
             <div className="nx-chal-cta pd-reveal">
-              <span>Facing these challenges?</span>
-              <Btn href="#enquiry" light>Talk to us</Btn>
+              <span>{t("Facing these challenges?")}</span>
+              <Btn href="#enquiry" light>{t("Talk to us")}</Btn>
             </div>
           </div>
         </section>
@@ -108,36 +121,36 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
             <div className="nx-container">
               <div className="nx-proj-head pd-reveal">
                 <div>
-                  <Label>case studies</Label>
-                  <h2 id="nx-proj-title" className="nx-h2">{studies.some((s) => s.status !== "illustrative") ? "Projects in this industry" : "Example projects in this industry"}</h2>
+                  <Label>{t("case studies")}</Label>
+                  <h2 id="nx-proj-title" className="nx-h2">{t(studies.some((s) => s.status !== "illustrative") ? "Projects in this industry" : "Example projects in this industry")}</h2>
                 </div>
-                <Btn href="/case-studies">All case studies</Btn>
+                <Btn href={loc("/case-studies")}>{t("All case studies")}</Btn>
               </div>
               <div className={`nx-proj-list${studies.length === 1 ? " is-single" : ""}`}>
                 {studies.map((s) => {
                   const img = ("bannerImages" in s && s.bannerImages?.[0]) || s.gridImage || s.image;
                   return (
-                    <Link key={s.slug} href={`/case-studies/${s.slug}`} className="nx-proj-card pd-reveal">
+                    <Link key={s.slug} href={loc(`/case-studies/${s.slug}`)} className="nx-proj-card pd-reveal">
                       <span className="nx-proj-media">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img} alt="" loading="lazy" />
-                        <span className="nx-proj-status">{s.status === "delivered" ? "Delivered" : s.status === "concept" ? "Proposal" : "Illustrative"}</span>
+                        <span className="nx-proj-status">{t(s.status === "delivered" ? "Delivered" : s.status === "concept" ? "Proposal" : "Illustrative")}</span>
                       </span>
                       <span className="nx-proj-body">
                         <span className="nx-proj-tags">
-                          {s.tags.map((t) => <span key={t}>{t}</span>)}
-                          <span className="is-region">{s.region}</span>
+                          {s.tags.map((tag) => <span key={tag}>{t(tag)}</span>)}
+                          <span className="is-region">{t(s.region)}</span>
                         </span>
-                        <span className="nx-proj-title">{CASE_STUDY_SHORT_TITLES[s.slug] ?? s.title}</span>
-                        <span className="nx-proj-text">{s.blurb}</span>
+                        <span className="nx-proj-title">{t(CASE_STUDY_SHORT_TITLES[s.slug] ?? s.title)}</span>
+                        <span className="nx-proj-text">{t(s.blurb)}</span>
                         {s.metrics?.length ? (
                           <span className="nx-proj-metrics">
                             {s.metrics.slice(0, 2).map((m) => (
-                              <span key={m.label}><b>{m.value}</b>{m.label}</span>
+                              <span key={m.label}><b>{t(m.value)}</b>{t(m.label)}</span>
                             ))}
                           </span>
                         ) : null}
-                        <span className="nx-proj-link">View case study ➚</span>
+                        <span className="nx-proj-link">{t("View case study ➚")}</span>
                       </span>
                     </Link>
                   );
@@ -152,12 +165,11 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
           <div className="nx-container">
             <div className="nx-cf-head">
               <div className="pd-reveal">
-                <Label>compliance</Label>
-                <h2 id="nx-cf-title" className="nx-h2">What we deliver against each framework</h2>
+                <Label>{t("compliance")}</Label>
+                <h2 id="nx-cf-title" className="nx-h2">{t("What we deliver against each framework")}</h2>
               </div>
               <p className="nx-cf-intro pd-reveal">
-                Every build follows secure-by-design practice. For {industry.title.toLowerCase()}, these are the frameworks we
-                design around and the concrete features we deliver to support your compliance.
+                {t("Every build follows secure-by-design practice. For {industry}, these are the frameworks we design around and the concrete features we deliver to support your compliance.", { industry: inText })}
               </p>
             </div>
             <div className="nx-cf-list">
@@ -166,15 +178,15 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
                   <div className="nx-cf-name">
                     <span className="nx-cf-num">{String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <h3>{f.name}</h3>
-                      <p>{f.scope}</p>
+                      <h3>{t(f.name)}</h3>
+                      <p>{t(f.scope)}</p>
                     </div>
                   </div>
                   <ul className="nx-cf-deliver">
                     {f.deliver.map((d) => (
                       <li key={d}>
                         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M6 10.2l2.6 2.6L14 7.6" /></svg>
-                        {d}
+                        {t(d)}
                       </li>
                     ))}
                   </ul>
@@ -182,8 +194,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
               ))}
             </div>
             <p className="nx-cf-note pd-reveal">
-              We build software that supports your compliance programme. Certification and regulatory responsibility remain with your
-              organisation, and we&apos;re happy to work alongside your legal, security and audit teams.
+              {t("We build software that supports your compliance programme. Certification and regulatory responsibility remain with your organisation, and we're happy to work alongside your legal, security and audit teams.")}
             </p>
           </div>
         </section>
@@ -194,22 +205,22 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
           <div className="nx-container">
             <div className="nx-cf-head pd-reveal">
               <div>
-                <Label>relevant services</Label>
-                <h2 id="nx-svc-title" className="nx-h2">Services that power {industry.title}</h2>
+                <Label>{t("relevant services")}</Label>
+                <h2 id="nx-svc-title" className="nx-h2">{t("Services that power {industry}", { industry: title })}</h2>
               </div>
               <p className="nx-cf-intro">
-                The services most relevant to {industry.title.toLowerCase()}, ordered by fit. Pick one to see what we deliver and how we can work together.
+                {t("The services most relevant to {industry}, ordered by fit. Pick one to see what we deliver and how we can work together.", { industry: inText })}
               </p>
             </div>
             <ServiceTabs
-              industry={industry.title}
+              industry={title}
               items={svc.map((x) => ({
                 slug: x.slug,
-                title: x.title,
-                long: x.long,
+                title: t(x.title),
+                long: t(x.long),
                 image: `/images/industry-services/${x.slug}.webp`,
-                pillars: x.pillars.map((p) => ({ title: p.title, copy: p.copy })),
-                engagements: x.engagements ?? [],
+                pillars: x.pillars.map((p) => ({ title: t(p.title), copy: t(p.copy) })),
+                engagements: (x.engagements ?? []).map((e) => t(e)),
               }))}
             />
           </div>
@@ -224,7 +235,7 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
           numbered
           heading="Everything you need to know."
           image={industryFaqImageForPage(industry.title) ?? industryImageForPage(industry.title)?.src ?? industry.image}
-          topics={[{ id: "industry-faq", title: `${industry.title} FAQs`, items: faqs.map((f) => ({ ...f, image: "" })) }]}
+          topics={[{ id: "industry-faq", title: `${industry.title} FAQs`, items: faqs.map((f) => ({ q: t(f.q), a: t(f.a), image: "" })) }]}
         />
       </div>
 

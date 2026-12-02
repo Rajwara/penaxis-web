@@ -21,7 +21,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: `${industry.title} - Penaxis`,
     description: industry.copy,
-    alternates: { canonical: `/industries/${slugify(industry.title)}` },
+    alternates: {
+      canonical: `/industries/${slugify(industry.title)}`,
+      languages: { en: `/industries/${slugify(industry.title)}`, ar: `/ar/industries/${slugify(industry.title)}` },
+    },
   };
 }
 

@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { SERVICE_TAGS, subServiceHref } from "@/lib/serviceTags";
 import { pillClass, PillInner } from "@/components/PillButton";
+import { useHref, useT } from "@/components/i18n/LocaleProvider";
 
 // "Relevant services" tabs on single industry pages: one tab per service
 // that fits the industry (most relevant first). Accessible tablist:
 // click or Left/Right/Home/End to switch; the panel fades in.
+// Service text arrives already translated (IndustryTemplate translates it on
+// the server); the labels and sub-service tags are translated here.
 
 export type TabService = {
   slug: string;
@@ -19,6 +22,8 @@ export type TabService = {
 };
 
 export default function ServiceTabs({ industry, items }: { industry: string; items: TabService[] }) {
+  const t = useT();
+  const loc = useHref();
   const [active, setActive] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const s = items[active];
@@ -38,7 +43,7 @@ export default function ServiceTabs({ industry, items }: { industry: string; ite
   if (!s) return null;
   return (
     <div className="nx-st">
-      <div className="nx-st-tabs" role="tablist" aria-label="Relevant services" onKeyDown={onKey}>
+      <div className="nx-st-tabs" role="tablist" aria-label={t("Relevant services")} onKeyDown={onKey}>
         {items.map((it, i) => (
           <button
             key={it.slug}
@@ -64,15 +69,15 @@ export default function ServiceTabs({ industry, items }: { industry: string; ite
           <img src={s.image} alt="" />
         </div>
         <div className="nx-st-body">
-          <span className="nx-st-for">For {industry}</span>
+          <span className="nx-st-for">{t("For {industry}", { industry })}</span>
           <h3 className="nx-st-title">{s.title}</h3>
           <p className="nx-st-long">{s.long}</p>
           {SERVICE_TAGS[s.slug]?.length ? (
             <ul className="nx-st-tags">
-              {SERVICE_TAGS[s.slug].map((t) => (
-                <li key={t}>
-                  <Link href={subServiceHref(s.slug, t)} className="svc-tag">
-                    {t}
+              {SERVICE_TAGS[s.slug].map((tag) => (
+                <li key={tag}>
+                  <Link href={loc(subServiceHref(s.slug, tag))} className="svc-tag">
+                    {t(tag)}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                   </Link>
                 </li>
@@ -89,16 +94,16 @@ export default function ServiceTabs({ industry, items }: { industry: string; ite
           </ul>
           {s.engagements.length > 0 && (
             <div className="nx-st-eng">
-              <span>Ways to engage:</span>
+              <span>{t("Ways to engage:")}</span>
               {s.engagements.map((e) => <em key={e}>{e}</em>)}
             </div>
           )}
           <div className="nx-st-actions">
-            <Link href={`/services/${s.slug}`} className={pillClass("light")}>
-              <PillInner label="Explore service" />
+            <Link href={loc(`/services/${s.slug}`)} className={pillClass("light")}>
+              <PillInner label={t("Explore service")} />
             </Link>
             <a href="#enquiry" className={pillClass("outline", "nx-st-outline")}>
-              <PillInner label="Discuss your project" />
+              <PillInner label={t("Discuss your project")} />
             </a>
           </div>
         </div>
