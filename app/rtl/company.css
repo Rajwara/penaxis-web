@@ -1,1 +1,72 @@
 /* Arabic (RTL) fixes: Who We Are, Game Changers and Contact Us. Loaded only on /ar pages. */
+
+/* ---- Shared "• label •" eyebrows: the label slides in from the right ---- */
+html[dir="rtl"] .cs-js .cs-sub-track,
+html[dir="rtl"] .wc-js .wc-sub-track,
+html[dir="rtl"] .cb-js .cb-sub-track { transform: translateX(101%); }
+html[dir="rtl"] .cs-js .cs-sub.in .cs-sub-track,
+html[dir="rtl"] .wc-sub.in .wc-sub-track,
+html[dir="rtl"] .cb-js.is-loaded .cb-sub-track { transform: none; }
+
+/* ---- Who we are: mission rows (image column is on the left in RTL) ---- */
+html[dir="rtl"] .cs-js .cs-img-wrap { transform: translateX(-160px); }
+html[dir="rtl"] .cs-js .cs-row.in .cs-img-wrap { transform: none; }
+
+/* ---- Who we are: logo marquee (keyframes move left, so lay the track out LTR) ---- */
+html[dir="rtl"] .cz-track { direction: ltr; }
+
+/* Video pill: play button sits on the left and slides right on hover, as in English */
+html[dir="rtl"] .cz-video-pill { direction: ltr; }
+html[dir="rtl"] .cz-modal-close { right: auto; left: 24px; }
+
+/* Journey showcase: tabs on the right, milestone text on the left */
+html[dir="rtl"] .cz-arrow svg { transform: scaleX(-1); }
+html[dir="rtl"] .cz-js .cz-service { transform: translateX(40%); }
+html[dir="rtl"] .cz-js .cz-services.in .cz-service { transform: none; }
+html[dir="rtl"] .cz-contact,
+html[dir="rtl"] .cz-mo-title { text-align: left; }
+html[dir="rtl"] .cz-js .cz-contact > * { transform: translateX(-80px); }
+html[dir="rtl"] .cz-js .cz-contact.in > * { transform: none; }
+/* Darken the left side (where the text now sits) instead of the right */
+html[dir="rtl"] .cz-show-bg::after { background: linear-gradient(90deg, rgba(12,6,24,.72) 0%, rgba(12,6,24,.4) 26%, rgba(12,6,24,0) 48%); }
+/* Big sliding words: JS moves them with translateX from the left edge */
+html[dir="rtl"] .cz-big { direction: ltr; }
+@media (max-width: 767px) {
+  html[dir="rtl"] .cz-contact,
+  html[dir="rtl"] .cz-mo-title { text-align: right; }
+  html[dir="rtl"] .cz-show-bg::after { background: linear-gradient(180deg, rgba(12,6,24,.2), rgba(12,6,24,.65)); }
+}
+
+/* ---- Who we are: why choose us (stats on the right, image on the left) ---- */
+html[dir="rtl"] .wc-js .wc-stat { transform: translateX(160px); }
+html[dir="rtl"] .wc-js .wc-media { transform: translateX(-160px); }
+html[dir="rtl"] .wc-grid.in .wc-stat,
+html[dir="rtl"] .wc-grid.in .wc-media { transform: none; }
+/* Badge ring: lay the Arabic text along the circle path left to right */
+html[dir="rtl"] .wc-badge-ring text { direction: ltr; }
+@media (prefers-reduced-motion: reduce) {
+  html[dir="rtl"] .wc-js .wc-stat, html[dir="rtl"] .wc-js .wc-media,
+  html[dir="rtl"] .wc-js .wc-sub-track, html[dir="rtl"] .cs-js .cs-sub-track,
+  html[dir="rtl"] .cs-js .cs-img-wrap, html[dir="rtl"] .cz-js .cz-service,
+  html[dir="rtl"] .cz-js .cz-contact > * { transform: none !important; }
+}
+
+/* ---- Who we are: team strip. JS scrolls the track left by translateX, so
+   keep the scroller LTR and the card text RTL. ---- */
+html[dir="rtl"] .ts-viewport { direction: ltr; }
+html[dir="rtl"] .ts-card { direction: rtl; }
+
+/* ---- Game changers: cards slide in from the side they sit on ---- */
+html[dir="rtl"] .tm-js .tm-reveal.from-left { transform: translateX(60px); }
+html[dir="rtl"] .tm-js .tm-reveal.from-right { transform: translateX(-60px); }
+html[dir="rtl"] .tm-js .tm-reveal.in { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[dir="rtl"] .tm-js .tm-reveal.from-left, html[dir="rtl"] .tm-js .tm-reveal.from-right { transform: none; }
+}
+
+/* ---- Contact: office locator map. Leaflet positions everything from the
+   top-left, so its own containers must stay LTR; the office card (a sibling
+   of the map) stays RTL. ---- */
+html[dir="rtl"] .cv2-locator .leaflet-container { direction: ltr; }
+/* Street addresses are written in Latin script */
+html[dir="rtl"] .cv2-info-grid p { unicode-bidi: plaintext; text-align: right; }
