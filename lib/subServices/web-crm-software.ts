@@ -56,7 +56,7 @@ const webCrmSoftware: SubServiceContent[] = [
       },
       {
         title: "Shaped around your processes",
-        text: "Stages, fields, approvals and user roles that mirror how your business runs, so your team adopts the system rather than working around it.",
+        text: "Stages, fields, approvals and roles that mirror how your business runs, so your team adopts the system rather than working around it.",
       },
       {
         title: "A clear view of performance",
@@ -140,7 +140,7 @@ const webCrmSoftware: SubServiceContent[] = [
       },
       {
         title: "Designed for mobile use",
-        text: "Interfaces built for small screens, quick tasks and use on the move, so customers and staff can get things done in a few taps.",
+        text: "Interfaces built for small screens and quick tasks on the move, so customers and staff get things done in a few taps.",
       },
       {
         title: "Ready for real conditions",
@@ -148,7 +148,7 @@ const webCrmSoftware: SubServiceContent[] = [
       },
       {
         title: "Backed by a proper system",
-        text: "Apps connected to admin panels, dashboards and your existing systems, so what happens in the app is visible and manageable from the office.",
+        text: "Apps linked to admin panels, dashboards and existing systems, so activity in the app is visible and manageable from the office.",
       },
     ],
     faqs: [
