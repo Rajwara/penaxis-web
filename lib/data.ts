@@ -518,7 +518,7 @@ export const insights = [
     title: "How to Validate a Startup Idea With a 5-Day MVP Sprint",
     excerpt:
       "Most founders don't need six months and a six-figure budget to find out if an idea works. Here's how a tightly scoped MVP sprint gets you a real answer in days, not quarters.",
-    image: "/images/services/ai-mvp-about.webp",
+    image: "/images/insights/5-day-mvp-sprint-startup-validation.webp",
     date: "2026-11-18",
     readTime: "6 min read",
     body: [
