@@ -137,7 +137,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Room visualisation from a customer photo"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-007-card.webp",
+    "cardImage": "/images/case-studies/cards/px-007.webp",
     "image": "/images/case-studies/px/px-007-1.webp",
     "gridImage": "/images/case-studies/px/px-007-grid.webp",
     "bannerImages": [
@@ -322,7 +322,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Platform availability"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-041-card.webp",
+    "cardImage": "/images/case-studies/cards/px-041.webp",
     "image": "/images/case-studies/px/px-041-1.webp",
     "gridImage": "/images/case-studies/px/px-041-grid.webp",
     "bannerImages": [
@@ -424,7 +424,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Floor-screen languages (English, Urdu)"
       }
     ],
-    "cardImage": "/images/industries-page/manufacturing-and-industrial.webp",
+    "cardImage": "/images/case-studies/cards/px-045.webp",
     "image": "/images/industry-banners/manufacturing-and-industrial.webp",
     "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
     "bannerImages": [
@@ -524,7 +524,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Direct booking availability"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-003-card.webp",
+    "cardImage": "/images/case-studies/cards/px-003.webp",
     "image": "/images/case-studies/px/px-003-1.webp",
     "gridImage": "/images/case-studies/px/px-003-grid.webp",
     "bannerImages": [
@@ -726,7 +726,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Delivery phases planned"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-014-card.webp",
+    "cardImage": "/images/case-studies/cards/px-014.webp",
     "image": "/images/case-studies/px/px-014-1.webp",
     "gridImage": "/images/case-studies/px/px-014-grid.webp",
     "bannerImages": [
@@ -1247,7 +1247,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Stock list managed by the dealer"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-039-card.webp",
+    "cardImage": "/images/case-studies/cards/px-039.webp",
     "image": "/images/case-studies/px/px-039-1.webp",
     "gridImage": "/images/case-studies/px/px-039-grid.webp",
     "bannerImages": [
@@ -1331,7 +1331,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Live view of where each order stands"
       }
     ],
-    "cardImage": "/images/industries-page/manufacturing-and-industrial.webp",
+    "cardImage": "/images/case-studies/cards/px-046.webp",
     "image": "/images/industry-banners/manufacturing-and-industrial.webp",
     "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
     "bannerImages": [
@@ -1411,7 +1411,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Trading hub the portal represents"
       }
     ],
-    "cardImage": "/images/industries-page/wholesale-and-distribution.webp",
+    "cardImage": "/images/case-studies/cards/px-049.webp",
     "image": "/images/industry-banners/wholesale-and-distribution.webp",
     "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
     "bannerImages": [
@@ -1512,7 +1512,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Platform for posting, applying and paying"
       }
     ],
-    "cardImage": "/images/industries-page/technology-saas-and-startups.webp",
+    "cardImage": "/images/case-studies/cards/px-053.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -1612,7 +1612,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Visitor log"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-058-card.webp",
+    "cardImage": "/images/case-studies/cards/px-058.webp",
     "image": "/images/case-studies/px/px-058-1.webp",
     "gridImage": "/images/case-studies/px/px-058-grid.webp",
     "bannerImages": [
@@ -1713,7 +1713,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target response time"
       }
     ],
-    "cardImage": "/images/industries-page/it-and-managed-services.webp",
+    "cardImage": "/images/case-studies/cards/px-063.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -1815,7 +1815,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Messages approved by a person before sending"
       }
     ],
-    "cardImage": "/images/industries-page/professional-and-business-services.webp",
+    "cardImage": "/images/case-studies/cards/px-064.webp",
     "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "bannerImages": [
@@ -1897,7 +1897,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Record per employee"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-067-card.webp",
+    "cardImage": "/images/case-studies/cards/px-067.webp",
     "image": "/images/case-studies/px/px-067-1.webp",
     "gridImage": "/images/case-studies/px/px-067-grid.webp",
     "bannerImages": [
@@ -2000,7 +2000,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Output formats (lesson, short promo)"
       }
     ],
-    "cardImage": "/images/industries-page/personal-brands-and-professionals.webp",
+    "cardImage": "/images/case-studies/cards/px-070.webp",
     "image": "/images/industry-banners/personal-brands-and-professionals.webp",
     "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
     "bannerImages": [
@@ -2097,7 +2097,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Apps or plug-ins to install"
       }
     ],
-    "cardImage": "/images/industries-page/personal-brands-and-professionals.webp",
+    "cardImage": "/images/case-studies/cards/px-072.webp",
     "image": "/images/industry-banners/personal-brands-and-professionals.webp",
     "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
     "bannerImages": [
@@ -2180,7 +2180,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Product photos sorted and classified"
       }
     ],
-    "cardImage": "/images/industries-page/sports-fitness-and-wellness.webp",
+    "cardImage": "/images/case-studies/cards/px-073.webp",
     "image": "/images/industry-banners/sports-and-fitness.webp",
     "gridImage": "/images/industry-banners/sports-and-fitness.webp",
     "bannerImages": [
@@ -2259,7 +2259,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Sponsor enquiry path"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-074-card.webp",
+    "cardImage": "/images/case-studies/cards/px-074.webp",
     "image": "/images/case-studies/px/px-074-grid.webp",
     "gridImage": "/images/case-studies/px/px-074-grid.webp",
     "bannerImages": [
@@ -2341,7 +2341,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Order status steps"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-037-card.webp",
+    "cardImage": "/images/case-studies/cards/px-037.webp",
     "image": "/images/case-studies/px/px-037-1.webp",
     "gridImage": "/images/case-studies/px/px-037-grid.webp",
     "bannerImages": [
@@ -2425,7 +2425,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Enquiry form steps"
       }
     ],
-    "cardImage": "/images/industries-page/it-and-managed-services.webp",
+    "cardImage": "/images/case-studies/cards/px-062.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -2524,7 +2524,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target search response"
       }
     ],
-    "cardImage": "/images/case-studies/px/px-068-card.webp",
+    "cardImage": "/images/case-studies/cards/px-068.webp",
     "image": "/images/case-studies/px/px-068-1.webp",
     "gridImage": "/images/case-studies/px/px-068-grid.webp",
     "bannerImages": [
@@ -2605,7 +2605,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Reporting cadence"
       }
     ],
-    "cardImage": "/images/industries-page/manufacturing-and-industrial.webp",
+    "cardImage": "/images/case-studies/cards/px-047.webp",
     "image": "/images/industry-banners/manufacturing-and-industrial.webp",
     "gridImage": "/images/industry-banners/manufacturing-and-industrial.webp",
     "bannerImages": [
@@ -4940,7 +4940,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target first contact"
       }
     ],
-    "cardImage": "/images/industries-page/automotive-and-mobility.webp",
+    "cardImage": "/images/case-studies/cards/px-038.webp",
     "image": "/images/industry-banners/automotive-and-auto-care.webp",
     "gridImage": "/images/industry-banners/automotive-and-auto-care.webp",
     "bannerImages": [
@@ -5041,7 +5041,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target field-level extraction accuracy"
       }
     ],
-    "cardImage": "/images/industries-page/logistics-and-transportation.webp",
+    "cardImage": "/images/case-studies/cards/px-042.webp",
     "image": "/images/industry-banners/logistics-and-transportation.webp",
     "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
     "bannerImages": [
@@ -5140,7 +5140,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target route-planning run per hub"
       }
     ],
-    "cardImage": "/images/industries-page/logistics-and-transportation.webp",
+    "cardImage": "/images/case-studies/cards/px-043.webp",
     "image": "/images/industry-banners/logistics-and-transportation.webp",
     "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
     "bannerImages": [
@@ -5237,7 +5237,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Fleet KPIs defined"
       }
     ],
-    "cardImage": "/images/industries-page/logistics-and-transportation.webp",
+    "cardImage": "/images/case-studies/cards/px-044.webp",
     "image": "/images/industry-banners/logistics-and-transportation.webp",
     "gridImage": "/images/industry-banners/logistics-and-transportation.webp",
     "bannerImages": [
@@ -5336,7 +5336,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target page response"
       }
     ],
-    "cardImage": "/images/industries-page/wholesale-and-distribution.webp",
+    "cardImage": "/images/case-studies/cards/px-048.webp",
     "image": "/images/industry-banners/wholesale-and-distribution.webp",
     "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
     "bannerImages": [
@@ -5435,7 +5435,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target line-match rate without edits"
       }
     ],
-    "cardImage": "/images/industries-page/wholesale-and-distribution.webp",
+    "cardImage": "/images/case-studies/cards/px-050.webp",
     "image": "/images/industry-banners/wholesale-and-distribution.webp",
     "gridImage": "/images/industry-banners/wholesale-and-distribution.webp",
     "bannerImages": [
@@ -5533,7 +5533,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target draft latency"
       }
     ],
-    "cardImage": "/images/industries-page/technology-saas-and-startups.webp",
+    "cardImage": "/images/case-studies/cards/px-051.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -5615,7 +5615,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Shared codebase after migration"
       }
     ],
-    "cardImage": "/images/industries-page/technology-saas-and-startups.webp",
+    "cardImage": "/images/case-studies/cards/px-052.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -5711,7 +5711,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Reporting cycle"
       }
     ],
-    "cardImage": "/images/industries-page/technology-saas-and-startups.webp",
+    "cardImage": "/images/case-studies/cards/px-054.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -5810,7 +5810,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target availability"
       }
     ],
-    "cardImage": "/images/industries-page/cybersecurity-and-information-security.webp",
+    "cardImage": "/images/case-studies/cards/px-055.webp",
     "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "bannerImages": [
@@ -5908,7 +5908,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "MVP build window"
       }
     ],
-    "cardImage": "/images/industries-page/cybersecurity-and-information-security.webp",
+    "cardImage": "/images/case-studies/cards/px-056.webp",
     "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "bannerImages": [
@@ -6007,7 +6007,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target first-draft turnaround"
       }
     ],
-    "cardImage": "/images/industries-page/cybersecurity-and-information-security.webp",
+    "cardImage": "/images/case-studies/cards/px-057.webp",
     "image": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "gridImage": "/images/industry-banners/cybersecurity-and-information-security.webp",
     "bannerImages": [
@@ -6106,7 +6106,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Evidence capture mode supported"
       }
     ],
-    "cardImage": "/images/industries-page/education-and-edtech.webp",
+    "cardImage": "/images/case-studies/cards/px-059.webp",
     "image": "/images/industry-banners/education-and-edtech.webp",
     "gridImage": "/images/industry-banners/education-and-edtech.webp",
     "bannerImages": [
@@ -6206,7 +6206,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "App for all campuses"
       }
     ],
-    "cardImage": "/images/industries-page/education-and-edtech.webp",
+    "cardImage": "/images/case-studies/cards/px-060.webp",
     "image": "/images/industry-banners/education-and-edtech.webp",
     "gridImage": "/images/industry-banners/education-and-edtech.webp",
     "bannerImages": [
@@ -6305,7 +6305,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Target time to assign"
       }
     ],
-    "cardImage": "/images/industries-page/it-and-managed-services.webp",
+    "cardImage": "/images/case-studies/cards/px-061.webp",
     "image": "/images/industry-banners/software-it-and-saas.webp",
     "gridImage": "/images/industry-banners/software-it-and-saas.webp",
     "bannerImages": [
@@ -6403,7 +6403,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Manual filing steps (design target)"
       }
     ],
-    "cardImage": "/images/industries-page/professional-and-business-services.webp",
+    "cardImage": "/images/case-studies/cards/px-065.webp",
     "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "bannerImages": [
@@ -6502,7 +6502,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Shifts claimable with expired credentials"
       }
     ],
-    "cardImage": "/images/industries-page/recruitment-and-human-resources.webp",
+    "cardImage": "/images/case-studies/cards/px-069.webp",
     "image": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "gridImage": "/images/industry-banners/consulting-staffing-and-immigration.webp",
     "bannerImages": [
@@ -6598,7 +6598,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
         "label": "Newsletter"
       }
     ],
-    "cardImage": "/images/industries-page/personal-brands-and-professionals.webp",
+    "cardImage": "/images/case-studies/cards/px-071.webp",
     "image": "/images/industry-banners/personal-brands-and-professionals.webp",
     "gridImage": "/images/industry-banners/personal-brands-and-professionals.webp",
     "bannerImages": [

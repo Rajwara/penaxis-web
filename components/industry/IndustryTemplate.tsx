@@ -1,4 +1,6 @@
 import Link from "next/link";
+import fs from "fs";
+import path from "path";
 import DetailReveal from "@/components/detail/DetailReveal";
 import HomeV2Cta from "@/components/HomeV2Cta";
 import FaqSections from "@/components/FaqSections";
@@ -112,7 +114,8 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
               <div className={`nx-proj-list${studies.length === 1 ? " is-single" : ""}`}>
                 {studies.map((s) => {
                   // Designer thumbnails (landscape) suit these 16:9 cards best.
-                  const thumb = "cardImage" in s && s.cardImage?.includes("/case-studies/cards/") ? s.cardImage : "";
+                  const wide = `/images/case-studies/cards-wide/${s.id.toLowerCase()}.webp`;
+                  const thumb = fs.existsSync(path.join(process.cwd(), "public", wide)) ? wide : "";
                   const img = thumb || ("bannerImages" in s && s.bannerImages?.[0]) || s.gridImage || s.image;
                   return (
                     <Link key={s.slug} href={`/case-studies/${s.slug}`} className="nx-proj-card pd-reveal">
