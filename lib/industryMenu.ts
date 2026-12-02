@@ -65,7 +65,7 @@ export const INDUSTRY_MENU: MenuIndustryGroup[] = [
     icon: "briefcase",
     items: [
       { label: "Professional & Business Services", href: page("consulting-staffing-and-immigration") },
-      { label: "Recruitment & Human Resources", href: page("consulting-staffing-and-immigration") },
+      { label: "Recruitment & Human Resources", href: page(slugify("Recruitment & Human Resources")) },
       { label: "Personal Brands & Professionals", href: page(slugify("Personal Brands & Professionals")) },
       { label: "Sports, Fitness & Wellness", href: page("sports-and-fitness") },
     ],

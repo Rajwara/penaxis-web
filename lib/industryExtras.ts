@@ -12,6 +12,7 @@ export type IndustryExtra = {
   compliance: { title: string; text: string }[];
   services: string[]; // service slugs, most relevant first
   faqs: { q: string; a: string }[];
+  caseStudies?: string[]; // case study ids to show instead of matching by industry tag
 };
 
 // Security practices that apply to every build (section 05 base list).
@@ -119,6 +120,24 @@ export const INDUSTRY_EXTRAS: Record<string, IndustryExtra> = {
       { q: "Can you build driver and customer apps together?", a: "Yes. We've delivered connected customer, driver and dispatch apps that share one backend and live tracking." },
       { q: "Do you integrate with mapping and GPS providers?", a: "Yes. We regularly integrate Google Maps, routing APIs and vehicle GPS data." },
     ],
+  },
+  "Recruitment & Human Resources": {
+    ai: [
+      { title: "CV parsing & matching", text: "CVs turned into structured profiles and matched to open roles, with reasons recruiters can check." },
+      { title: "Shortlist assistant", text: "Ranked shortlists that recruiters review and adjust before anything reaches a client." },
+      { title: "HR self-service", text: "An assistant that answers routine policy and leave questions from your own HR documents." },
+    ],
+    compliance: [
+      { title: "GDPR-ready candidate data", text: "Consent, retention periods and deletion built into the recruitment workflow." },
+      { title: "Fair, reviewable matching", text: "Protected characteristics kept out of ranking inputs, with human review of every shortlist." },
+      { title: "Role-based access", text: "Recruiters, managers and HR see only the candidates and employee records they need." },
+    ],
+    services: ["web-crm-software", "ai-mvp", "digital-transformation"],
+    faqs: [
+      { q: "Can you build an applicant tracking system for our agency?", a: "Yes. We've delivered an applicant tracking system with AI-assisted candidate matching for a recruitment agency, built around how its recruiters already work." },
+      { q: "Can it connect to job boards and our existing tools?", a: "Yes. We integrate job boards, email, calendars and existing CRMs or HR systems through their APIs, so data isn't re-entered by hand." },
+    ],
+    caseStudies: ["PX-068", "PX-067", "PX-069"],
   },
   "Consulting, Staffing & Immigration": {
     ai: [

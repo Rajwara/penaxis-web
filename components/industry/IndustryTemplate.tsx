@@ -45,7 +45,11 @@ export default function IndustryTemplate({ industry }: { industry: Industry }) {
   const extra = INDUSTRY_EXTRAS[industry.title];
   // Projects for this industry: case studies tagged with it (real ones
   // first), max 2. No match -> the section is hidden.
-  const own = caseStudies.filter((s) => s.tags.includes(industry.title));
+  // An industry can list its case studies by id (e.g. a page that shares
+  // its projects' industry tag with another page).
+  const own = extra?.caseStudies
+    ? extra.caseStudies.map((id) => caseStudies.find((s) => s.id === id)).filter((s): s is (typeof caseStudies)[number] => !!s)
+    : caseStudies.filter((s) => s.tags.includes(industry.title));
   // already ordered real projects first (confirmed -> stated -> illustrative)
   const studies = own.slice(0, 2);
   const svc = (extra?.services ?? services.map((s) => s.slug))

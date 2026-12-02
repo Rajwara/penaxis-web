@@ -1,4 +1,4 @@
-// The 11 industries from the navbar menu that had no page of their own.
+// The industries from the navbar menu that had no page of their own.
 // Same shape as `industries` in lib/data.ts so the single industry template
 // renders them. Kept separate so the /industries grid ("All 13") and other
 // lists that use `industries` are unchanged.
@@ -177,6 +177,23 @@ export const moreIndustries = [
       "Client portals for reports, findings and remediation tracking",
       "Internal tools for SOC, assessments and ticket workflows",
       "Websites and HR platforms for growing security firms",
+    ],
+  },
+  {
+    title: "Recruitment & Human Resources",
+    copy: "Applicant tracking, staffing platforms and HR systems for recruiters, agencies and people teams.",
+    challenge:
+      "Recruiters and HR teams handle a constant flow of CVs, candidates, interviews and employee records, often spread across inboxes, job boards and spreadsheets. Without one system that structures and searches that information, good candidates slip through, placements slow down and people data becomes hard to keep accurate and secure.",
+    outcomes: [
+      "One searchable candidate pipeline instead of scattered CVs and threads",
+      "Faster shortlists with matching that recruiters can review",
+      "Employee records, leave and approvals managed in one place",
+    ],
+    image: IMG("consulting-staffing-and-immigration"),
+    solutions: [
+      "Applicant tracking systems and recruitment CRMs with AI-assisted candidate matching",
+      "Staffing and shift-booking platforms that connect workers, clients and coordinators",
+      "HR management systems for employee records, leave, onboarding and approvals",
     ],
   },
   {

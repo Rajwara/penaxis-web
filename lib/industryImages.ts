@@ -54,9 +54,7 @@ export function industryImageForPage(pageTitle: string): IndustryImage | undefin
 export const INDUSTRIES_FAQ_IMAGE = DIR + "faq.webp";
 
 // Banner background for each single industry page (public/images/industry-banners/<page slug>.webp).
-// Two menu industries share a page, so their extra uploads are kept but unused:
-// it-and-managed-services (page: software-it-and-saas) and
-// recruitment-and-human-resources (page: consulting-staffing-and-immigration).
+// it-and-managed-services shares the software-it-and-saas page, so its upload is kept but unused.
 const BANNERS = new Set([
   "architecture-interiors-and-fit-out", "automotive-and-auto-care", "construction-and-engineering",
   "consulting-staffing-and-immigration", "cybersecurity-and-information-security", "e-commerce-and-retail",
@@ -64,7 +62,7 @@ const BANNERS = new Set([
   "home-services-and-maintenance", "hospitality-and-tourism", "logistics-and-transportation",
   "manufacturing-and-industrial", "mental-health-and-psychology", "personal-brands-and-professionals",
   "pharmaceuticals-and-life-sciences", "physiotherapy-and-rehabilitation", "real-estate-and-property",
-  "software-it-and-saas", "sports-and-fitness", "wholesale-and-distribution",
+  "recruitment-and-human-resources", "software-it-and-saas", "sports-and-fitness", "wholesale-and-distribution",
 ]);
 
 export function industryBannerForPage(pageTitle: string): string | undefined {
@@ -73,15 +71,14 @@ export function industryBannerForPage(pageTitle: string): string | undefined {
 }
 
 // FAQ image for each single industry page (public/images/industry-faq/<page slug>.webp).
-// it-and-managed-services and recruitment-and-human-resources are spare
-// uploads for pages that share one (Software, IT & SaaS; Consulting, Staffing & Immigration).
+// it-and-managed-services is a spare upload (it shares the Software, IT & SaaS page).
 const FAQ_IMAGES = new Set([
   "hospitality-and-tourism", "food-delivery-and-grocery", "e-commerce-and-retail", "fashion-beauty-and-lifestyle",
   "healthcare-and-wellness", "pharmaceuticals-and-life-sciences", "physiotherapy-and-rehabilitation", "mental-health-and-psychology",
   "real-estate-and-property", "architecture-interiors-and-fit-out", "construction-and-engineering", "home-services-and-maintenance",
   "automotive-and-auto-care", "logistics-and-transportation", "manufacturing-and-industrial", "wholesale-and-distribution",
   "software-it-and-saas", "cybersecurity-and-information-security", "education-and-edtech", "consulting-staffing-and-immigration",
-  "personal-brands-and-professionals", "sports-and-fitness",
+  "personal-brands-and-professionals", "recruitment-and-human-resources", "sports-and-fitness",
 ]);
 
 export function industryFaqImageForPage(pageTitle: string): string | undefined {

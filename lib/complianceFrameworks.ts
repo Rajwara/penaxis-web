@@ -86,6 +86,7 @@ export const INDUSTRY_FRAMEWORKS: Record<string, string[]> = {
   "Home Services & Maintenance": [...BASE, "pci", "pdpl"],
   "Logistics & Transportation": [...BASE, "pdpl", "iso27001"],
   "Consulting, Staffing & Immigration": [...BASE, "pdpl", "iso27001"],
+  "Recruitment & Human Resources": [...BASE, "pdpl", "iso27001"],
   "E-Commerce & Retail": [...BASE, "pci", "wcag"],
   "Sports & Fitness": [...BASE, "pci", "wcag"],
   "Food Delivery & Grocery": [...BASE, "pci", "pdpl"],

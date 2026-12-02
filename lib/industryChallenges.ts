@@ -30,6 +30,11 @@ export const INDUSTRY_CHALLENGES: Record<string, Challenge[]> = {
     { title: "Manual coordination", text: "Calls, spreadsheets and messaging apps slow down every job assignment." },
     { title: "Proof and accountability", text: "Missing proof of delivery leads to disputes and delayed payments." },
   ],
+  "Recruitment & Human Resources": [
+    { title: "CV overload", text: "Applications arrive faster than recruiters can read, sort and shortlist them." },
+    { title: "Scattered candidate data", text: "Profiles, notes and interview feedback sit across inboxes, job boards and sheets." },
+    { title: "Sensitive people data", text: "CVs and employee records need secure storage, consent and controlled access." },
+  ],
   "Consulting, Staffing & Immigration": [
     { title: "Spreadsheet-driven workflows", text: "Clients, candidates and cases are tracked across sheets and inboxes." },
     { title: "Sensitive documents", text: "Passports and personal files need secure storage and controlled access." },
