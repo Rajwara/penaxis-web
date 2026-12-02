@@ -13541,3 +13541,11 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
   .hv2c-card:hover .ics-tags, .hv2c-card:hover .ics-metrics,
   .csv2-cardlink:focus-visible .hv2c-card-desc, .csv2-cardlink:focus-visible .csv2-card-tags { opacity: 0; }
 }
+
+/* Case study cards: on hover the title shrinks and widens so more of the
+   case study name is readable */
+.csv2-cardgrid .hv2c-card-title, .ics-card .hv2c-card-title { transition: font-size .35s ease, max-width .35s ease; }
+@media (hover: hover) {
+  .csv2-cardgrid .hv2c-card:hover .hv2c-card-title,
+  .ics-card .hv2c-card:hover .hv2c-card-title { font-size: clamp(20px, 1.45vw, 24px); line-height: 1.08; max-width: 85%; -webkit-line-clamp: 5; }
+}
