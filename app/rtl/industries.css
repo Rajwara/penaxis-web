@@ -53,3 +53,16 @@ html[dir="rtl"] .fq-js .fq-top.in .fq-sub-track { transform: none; }
 /* whole-word reveal: give joined Arabic letters room inside the clipped word */
 html[dir="rtl"] .fq-word { padding-bottom: .08em; }
 html[dir="rtl"] .isc .isc-title { line-height: 1.25; }
+
+/* ---- Arabic headings need more line height than the tight Latin display
+   type (these rules set line-height 1 with higher specificity than the
+   site-wide Arabic heading rule). ---- */
+html[dir="rtl"] .nx .nx-h1 { line-height: 1.25; }
+html[dir="rtl"] .nx .nx-h2,
+html[dir="rtl"] .nx-cap h5,
+html[dir="rtl"] .nx-feat h5 { line-height: 1.3; }
+html[dir="rtl"] .ics .ics-title { line-height: 1.25 !important; }
+html[dir="rtl"] .geo .geo-title { line-height: 1.25; }
+html[dir="rtl"] .geo-name { line-height: 1.3; }
+html[dir="rtl"] .isc-item-title { line-height: 1.3 !important; }
+html[dir="rtl"] .nx-suggest-label { line-height: 1.4; }

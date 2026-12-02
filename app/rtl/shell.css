@@ -32,7 +32,7 @@ html[lang="ar"] :is(.mm-title, .im-title, .mm-svc-title, .im-group-title, .mm-wo
 /* ---- Footer ---- */
 html[dir="rtl"] .ft-social + .ft-social { border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.12); }
 html[dir="rtl"] .ft-social > svg { transform: scaleX(-1); }
-@media (max-width: 1023px) {
+@media (max-width: 991px) {
   html[dir="rtl"] .ft-social:nth-child(3) { border-right: 0; }
 }
 
@@ -46,7 +46,7 @@ html[dir="rtl"] .hv2q-slide.is-right { transform: translate3d(-160px, 0, 0); }
 html[dir="rtl"] .hv2q-slide.in-view { transform: translate3d(0, 0, 0); }
 html[dir="rtl"] .hv2q-avatar { margin-right: 0; margin-left: -0.75rem; }
 html[dir="rtl"] .hv2q-avatar.is-logo { margin-right: 0; margin-left: 0.25rem; }
-html[dir="rtl"] .hv2q-input.is-select { padding-right: 1.5rem; padding-left: 44px; background-position: left 18px center; }
+html[dir="rtl"] .hv2q-input.is-select { padding-right: 1.875rem; padding-left: 44px; background-position: left 18px center; }
 html[dir="rtl"] .hv2q-input[type="email"],
 html[dir="rtl"] .hv2q-input[type="tel"] { text-align: right; }
 

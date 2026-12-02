@@ -1,1 +1,69 @@
 /* Arabic (RTL) fixes: Services page and the 4 service pages. Loaded only on /ar pages. */
+
+/* ---- Banner (AboutHeroBanner): the intro text sits on the left in RTL, so
+   it aligns to that edge; when it drops under the title it aligns right. */
+html[dir="rtl"] .abh-text { text-align: left; }
+@media (max-width: 991px) {
+  html[dir="rtl"] .abh-text { text-align: right; }
+}
+@media (min-width: 992px) {
+  html[dir="rtl"] .abh-content.is-long .abh-text { text-align: right; }
+}
+
+/* ---- Services list (HomeV2Services, also on the homepage) ---- */
+html[dir="rtl"] .hv2s-top-line { transform-origin: right center; }
+html[dir="rtl"] .hv2s-js .hv2s-sub .hv2s-sub-track { transform: translateX(101%); }
+html[dir="rtl"] .hv2s-js .hv2s-sub.in-view .hv2s-sub-track { transform: translateX(0); }
+html[dir="rtl"] .hv2s-media { margin-right: 0; margin-left: 0; transition: width 0.6s var(--ease), margin-left 0.6s var(--ease); }
+html[dir="rtl"] .hv2s-row.is-active .hv2s-media { margin-right: 0; margin-left: 2.5rem; }
+html[dir="rtl"] .hv2s-arrow-icon { transform: scaleX(-1); }
+@media (max-width: 991px) {
+  html[dir="rtl"] .hv2s-media,
+  html[dir="rtl"] .hv2s-row.is-active .hv2s-media { margin-right: 0; margin-left: 1.5rem; transition: none; }
+}
+@media (max-width: 767px) {
+  html[dir="rtl"] .hv2s-media,
+  html[dir="rtl"] .hv2s-row.is-active .hv2s-media { margin-right: 0; margin-left: 1rem; }
+}
+
+/* ---- Pinned card sliders: industries slider on /services and the case
+   studies slider on service pages. The JS moves the track with a negative
+   translateX, so the track stays left-to-right; card content is RTL. ---- */
+html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .ics-track,
+html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .ics-track { direction: ltr; }
+html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .ics-card,
+html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .ics-card { direction: rtl; }
+html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-icon,
+html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-btn,
+html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-icon,
+html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-btn { left: auto; right: 2.5rem; }
+@media (max-width: 991px) {
+  html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-icon,
+  html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-btn,
+  html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-icon,
+  html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-btn { right: 1.75rem; }
+}
+@media (max-width: 479px) {
+  html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-icon,
+  html[dir="rtl"] .ics[aria-labelledby="ics-svc-title"] .hv2c-card-btn,
+  html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-icon,
+  html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .hv2c-card-btn { right: 1rem; }
+}
+/* Metric values ("50+", "3x"): keep numbers and symbols in reading order */
+html[dir="rtl"] .ics[aria-labelledby="svc-cases-title"] .ics-metric-value { unicode-bidi: plaintext; text-align: right; }
+
+/* ---- Service page: Why us ---- */
+html[dir="rtl"] .swu-num { right: auto; left: 24px; }
+html[dir="rtl"] .swu-stat-value { unicode-bidi: plaintext; text-align: right; }
+
+/* ---- Service page: Our process (line draws from the first step, on the right) ---- */
+html[dir="rtl"] .spr-line span { transform-origin: right; }
+@media (max-width: 900px) {
+  html[dir="rtl"] .spr-steps { padding-left: 0; padding-right: 8px; }
+  html[dir="rtl"] .spr-line { left: auto; right: 39px; }
+  html[dir="rtl"] .spr-line span { transform-origin: top; }
+  html[dir="rtl"] .spr-step { text-align: right; }
+}
+
+/* ---- Service page: Key benefits ---- */
+html[dir="rtl"] .sbn-num { right: auto; left: 26px; }
