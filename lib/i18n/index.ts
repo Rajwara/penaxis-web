@@ -33,10 +33,10 @@ export function translateWith(dict: Dict | null | undefined, text: string | unde
 }
 
 // Pages that exist in Arabic. Links from Arabic pages to these go to /ar/...;
-// links to anything else (case studies, blog, careers, policies, single
-// industry pages for now) keep the English URL.
-const AR_EXACT = new Set(["/", "/services", "/industries", "/who-we-are", "/game-changers", "/contact-us", "/faqs"]);
-const AR_PREFIXES = ["/services/"];
+// links to anything else (careers, policies, single industry pages for now)
+// keep the English URL.
+const AR_EXACT = new Set(["/", "/services", "/industries", "/who-we-are", "/game-changers", "/contact-us", "/faqs", "/case-studies", "/blog"]);
+const AR_PREFIXES = ["/services/", "/case-studies/", "/blog/"];
 
 const splitHref = (href: string) => {
   const m = href.match(/^([^?#]*)(.*)$/);

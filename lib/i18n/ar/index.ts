@@ -10,6 +10,8 @@ import industries from "./industries";
 import company from "./company";
 import chatbot from "./chatbot";
 import caseCards from "./caseCards";
+import caseStudiesUi from "./caseStudiesUi";
+import blogUi from "./blogUi";
 
 // Later spreads win on duplicate keys: the area that owns a term goes last
 // (industry names: industries; service names and tags: services).
@@ -17,6 +19,8 @@ export const AR: Record<string, string> = {
   ...common,
   ...chatbot,
   ...caseCards,
+  ...caseStudiesUi,
+  ...blogUi,
   ...home,
   ...company,
   ...shell,

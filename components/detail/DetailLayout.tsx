@@ -3,6 +3,8 @@ import Link from "next/link";
 import DetailReveal from "./DetailReveal";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
+import { serverI18n } from "@/lib/i18n/server";
+import type { Lang } from "@/lib/i18n";
 
 // Shared single-page layout for case studies, blog posts and industries,
 // built from the supplied portfolio-single template: centred "• eyebrow •"
@@ -78,14 +80,15 @@ export function DetailList({ items }: { items: string[] }) {
   );
 }
 
-export function DetailNav({ prev, next }: { prev: NavLink; next: NavLink }) {
+export function DetailNav({ prev, next, lang = "en" }: { prev: NavLink; next: NavLink; lang?: Lang }) {
+  const { t } = serverI18n(lang);
   return (
-    <nav className="pd-nav pd-reveal" aria-label="More">
+    <nav className="pd-nav pd-reveal" aria-label={t("More")}>
       <Link className="pd-link" href={prev.href}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="pd-thumb" src={prev.image} alt="" />
         <div>
-          <div className="pd-dir">‹ Previous</div>
+          <div className="pd-dir">{t("‹ Previous")}</div>
           <div className="pd-title">{prev.title}</div>
         </div>
       </Link>
@@ -93,7 +96,7 @@ export function DetailNav({ prev, next }: { prev: NavLink; next: NavLink }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="pd-thumb" src={next.image} alt="" />
         <div>
-          <div className="pd-dir">Next ›</div>
+          <div className="pd-dir">{t("Next ›")}</div>
           <div className="pd-title">{next.title}</div>
         </div>
       </Link>

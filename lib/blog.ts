@@ -24,7 +24,7 @@ export const FEATURED = POSTS[0];
 /** Categories in order of first appearance (newest post first). */
 export const CATEGORIES = Array.from(new Set(POSTS.map((p) => p.category)));
 
-export const formatDate = (iso: string) =>
-  new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const formatDate = (iso: string, lang: "en" | "ar" = "en") =>
+  new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
