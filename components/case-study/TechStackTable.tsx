@@ -3,11 +3,20 @@ import { techItem } from "@/lib/techLogos";
 // Case-study tech stack as a table: one row per group (Core Stack,
 // Integrations…), tools with a logo as logo tiles, the rest as text chips.
 // `label` is the table's accessible name (translated by the caller on /ar).
-export default function TechStackTable({ groups, label = "Tech stack" }: { groups: { label: string; items: string }[]; label?: string }) {
+// `display` (optional, per group) is the translated items string: logos are
+// still found from the English names, and each piece shows its translation
+// when both strings split into the same number of pieces.
+export default function TechStackTable({ groups, label = "Tech stack" }: { groups: { label: string; items: string; display?: string }[]; label?: string }) {
   return (
     <div className="csx-tech pd-reveal" role="table" aria-label={label}>
       {groups.map((g) => {
-        const items = g.items.split(g.items.includes(" · ") ? " · " : ",").map((s) => techItem(s.trim())).filter((i) => i.name);
+        const sep = g.items.includes(" · ") ? " · " : ",";
+        const en = g.items.split(sep);
+        const shown = g.display ? g.display.split(sep) : en;
+        const same = shown.length === en.length;
+        const items = en
+          .map((s, k) => ({ ...techItem(s.trim()), shown: (same ? shown[k] : s).trim() }))
+          .filter((i) => i.name);
         const withLogo = items.filter((i) => i.logos.length);
         const text = items.filter((i) => !i.logos.length);
         return (
@@ -17,14 +26,14 @@ export default function TechStackTable({ groups, label = "Tech stack" }: { group
               {withLogo.length > 0 && (
                 <ul className="csx-tech-logos">
                   {withLogo.map((i) => (
-                    <li key={i.name} className="csx-tech-tile" title={i.name}>
+                    <li key={i.name} className="csx-tech-tile" title={i.shown}>
                       <span className="csx-tech-imgs">
                         {i.logos.map((src) => (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img key={src} src={src} alt="" loading="lazy" />
                         ))}
                       </span>
-                      <span className="csx-tech-name">{i.name}</span>
+                      <span className="csx-tech-name">{i.shown}</span>
                     </li>
                   ))}
                 </ul>
@@ -32,7 +41,7 @@ export default function TechStackTable({ groups, label = "Tech stack" }: { group
               {text.length > 0 && (
                 <ul className="csx-tech-chips">
                   {text.map((i) => (
-                    <li key={i.name}>{i.name}</li>
+                    <li key={i.name}>{i.shown}</li>
                   ))}
                 </ul>
               )}

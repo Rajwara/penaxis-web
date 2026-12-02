@@ -6,6 +6,7 @@
 @import "./rtl/chatbot.css";
 @import "./rtl/case-cards.css";
 @import "./rtl/blog.css";
+@import "./rtl/case-studies.css";
 
 /* Arabic site (/ar): fonts and right-to-left fixes. Loaded only by
    app/(ar)/ar/layout.tsx, so nothing here touches the English site.
