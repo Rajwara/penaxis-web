@@ -13608,3 +13608,16 @@ html.vb-hero .pxc-teaser { opacity: 0 !important; visibility: hidden; translate:
 
 /* Map pin (office locator) hidden on phones */
 @media (max-width: 767px) { .sl-tab { display: none !important; } }
+
+/* Phones: back-to-top button sits at the bottom-left corner, level with the
+   chat button on the right (the map pin above it is hidden on phones). */
+@media (max-width: 767px) {
+  .stt-btn, .stt-btn.cc-cleared { left: 16px; bottom: 33px; }
+}
+
+/* Desktop: map pin in the bottom-left corner with the back-to-top button
+   stacked just above it. */
+@media (min-width: 768px) {
+  .sl-tab, .sl-tab.cc-cleared { left: 24px; bottom: 28px; }
+  .stt-btn, .stt-btn.cc-cleared { left: 26px; bottom: 90px; }
+}
