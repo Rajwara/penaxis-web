@@ -77,12 +77,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "Customers needed to understand craftsmanship, proportions and finish, and to see how a piece would sit in their own interior before committing to a significant purchase.",
     "solutionIntro": "Penaxis delivered a premium, mobile-responsive Shopify storefront featuring:",
     "solutionPoints": [
-      "",
+      "Curated collections with rich craftsmanship, material, dimension and finish information",
       "Interactive 360-degree product exploration",
       "AI-powered \"View in Your Room\": room-image upload, realistic placement and rotation",
       "Saved visualisations connected to checkout, plus bespoke-product and white-glove delivery enquiries"
     ],
-    "solutionNote": "Curated collections with rich craftsmanship, material, dimension and finish information The result turns product browsing into a personalised interior-design experience that leads directly to purchase.",
+    "solutionNote": "The result turns product browsing into a personalised interior-design experience that leads directly to purchase.",
     "ai": {
       "kind": "built",
       "intro": "Computer vision and image processing power the room visualisation.",
@@ -113,12 +113,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Customers can inspect products from every angle, preview them at home and buy from the same journey.",
     "impactPoints": [
-      "",
+      "Craftsmanship communicated more effectively than photography alone",
       "Greater buyer confidence on high-value pieces",
       "A clear difference from conventional furniture stores",
       "Bespoke and delivery enquiries captured in context"
     ],
-    "impactNote": "Craftsmanship communicated more effectively than photography alone",
+    "impactNote": "",
     "metrics": [
       {
         "value": "360°",
@@ -1029,12 +1029,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The principals wanted to revive the database carefully and to be seen as the authority on their local market, not just another agent's mailing.",
     "solutionIntro": "Penaxis set up the infrastructure and runs the programme in stages:",
     "solutionPoints": [
-      "",
+      "List verification, de-duplication and segmentation by relationship and recency",
       "Secondary sending domain with authentication records and a gradual warm-up",
       "Sequenced outreach built around market insight, with replies routed to agents",
       "Supporting carousel and email content positioning the principals as market authorities"
     ],
-    "solutionNote": "List verification, de-duplication and segmentation by relationship and recency Unsubscribes and bounces are synced back so the database stays clean.",
+    "solutionNote": "Unsubscribes and bounces are synced back so the database stays clean.",
     "ai": {
       "kind": "built",
       "intro": "AI helps personalise at volume and sort replies.",
@@ -1065,12 +1065,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The brokerage can now contact its own database safely and with something worth reading.",
     "impactPoints": [
-      "",
+      "Main domain protected by separate sending infrastructure",
       "Contacts segmented so messages fit the relationship",
       "Replies handled by agents with context",
       "A repeatable routine instead of a one-off blast"
     ],
-    "impactNote": "Main domain protected by separate sending infrastructure",
+    "impactNote": "",
     "metrics": [
       {
         "value": "30,000+",
@@ -1452,12 +1452,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The founders wanted a SaaS platform for service providers and service receivers: providers register and apply for jobs, customers choose who to hire, and payment is held safely until the work is done.",
     "solutionIntro": "Penaxis built the marketplace end to end:",
     "solutionPoints": [
-      "",
+      "Provider registration, profiles and job applications across service categories",
       "Job posting and applicant selection for customers",
       "Wallet for top-ups and payouts, with escrow holding funds until a job is completed",
       "Admin console for users, jobs, disputes and transactions"
     ],
-    "solutionNote": "Provider registration, profiles and job applications across service categories Images and documents are stored and optimised through a cloud media service, and the platform runs on a virtual private server.",
+    "solutionNote": "Images and documents are stored and optimised through a cloud media service, and the platform runs on a virtual private server.",
     "ai": {
       "kind": "next",
       "intro": "The platform runs on matching rules, a wallet and escrow rather than AI. With transaction data in place, AI can add:",
@@ -1488,12 +1488,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Providers and customers find each other and transact on one platform.",
     "impactPoints": [
-      "",
+      "Providers find and apply for work in one place",
       "Customers compare applicants before hiring",
       "Payment protected by escrow until the work is complete",
       "A wallet history both sides can check"
     ],
-    "impactNote": "Providers find and apply for work in one place",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -1552,12 +1552,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The school wanted a kiosk that could speak with visitors, register them properly and call a member of staff when needed.",
     "solutionIntro": "Penaxis designed and built the kiosk software:",
     "solutionPoints": [
-      "",
+      "Voice and touch assistant answering questions from school-approved content",
       "Visitor registration with host notification and badge printing",
       "Wayfinding and admissions information",
       "Staff console for content, visitor records and reports"
     ],
-    "solutionNote": "Voice and touch assistant answering questions from school-approved content The assistant hands over to reception whenever a request falls outside its approved content.",
+    "solutionNote": "The assistant hands over to reception whenever a request falls outside its approved content.",
     "ai": {
       "kind": "built",
       "intro": "Speech and language models are tuned for a noisy lobby and a young audience.",
@@ -1588,12 +1588,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The kiosk is designed to take routine greeting, questions and sign-in off the reception desk.",
     "impactPoints": [
-      "",
+      "Visitors welcomed in their own language",
       "A digital visitor record with host notification",
       "Consistent answers to common questions",
       "Reception staff available for people who need them"
     ],
-    "impactNote": "Visitors welcomed in their own language",
+    "impactNote": "",
     "metrics": [
       {
         "value": "43-inch",
@@ -1653,12 +1653,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The company wanted a chatbot that answers from its own approved content, shows where each answer came from, and passes anything uncertain to a person.",
     "solutionIntro": "Penaxis built a retrieval-based chatbot:",
     "solutionPoints": [
-      "",
+      "Ingestion of documents and pages into a searchable knowledge base",
       "Chat interface with cited answers and feedback buttons",
       "Hand-over to a person with the conversation attached",
       "Admin console for sources, access and unanswered questions"
     ],
-    "solutionNote": "Ingestion of documents and pages into a searchable knowledge base Access rules are applied before retrieval, so the chatbot only draws on content the person asking is allowed to see. Document syncing runs on scheduled n8n workflows. The chatbot flow is built in Dify so the client's team can adjust prompts and sources.",
+    "solutionNote": "Access rules are applied before retrieval, so the chatbot only draws on content the person asking is allowed to see. Document syncing runs on scheduled n8n workflows. The chatbot flow is built in Dify so the client's team can adjust prompts and sources.",
     "ai": {
       "kind": "built",
       "intro": "A retrieval-grounded chatbot answers from the company's own documents and says when it does not know.",
@@ -1689,12 +1689,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Routine questions are answered at once from approved content.",
     "impactPoints": [
-      "",
+      "Consistent answers with sources shown",
       "Staff time released from repeat questions",
       "Gaps in documentation made visible",
       "A clear route to a person when needed"
     ],
-    "impactNote": "Consistent answers with sources shown",
+    "impactNote": "",
     "metrics": [
       {
         "value": "1",
@@ -1940,12 +1940,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The client wanted a digital version of themselves that could present new lessons from approved scripts, with their own voice, and a repeatable route from outline to published course.",
     "solutionIntro": "Penaxis created the avatar and the production pipeline around it:",
     "solutionPoints": [
-      "",
+      "Studio capture session and avatar and voice set-up with recorded consent",
       "Script workflow from outline to reviewed lesson script with slide cues",
       "Automated rendering, captioning and brand-templated video assembly",
       "Publishing to the course platform with notes and quizzes"
     ],
-    "solutionNote": "Studio capture session and avatar and voice set-up with recorded consent The client approves every script and final video; the avatar is used only for their own courses.",
+    "solutionNote": "The client approves every script and final video; the avatar is used only for their own courses.",
     "ai": {
       "kind": "built",
       "intro": "Several specialised models are chained, each doing one job.",
@@ -1976,12 +1976,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "New lessons are produced from a script rather than a filming day.",
     "impactPoints": [
-      "",
+      "Course updates made by editing text",
       "Consistent on-screen presentation across lessons",
       "Short promotional clips produced from the same assets",
       "The expert's time moved from recording to content"
     ],
-    "impactNote": "Course updates made by editing text",
+    "impactNote": "",
     "metrics": [
       {
         "value": "1",
@@ -2037,12 +2037,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The owner wanted a virtual museum: an interactive 3D gallery anyone could walk through online, with every item catalogued and its story told.",
     "solutionIntro": "Penaxis built the virtual museum:",
     "solutionPoints": [
-      "",
+      "3D gallery rooms that visitors move through in the browser",
       "Item pages with images or 3D views, captions and the story behind each piece",
       "Searchable catalogue with filters by era, type and team",
       "Content management so new items and stories can be added over time"
     ],
-    "solutionNote": "3D gallery rooms that visitors move through in the browser Images and models are compressed and loaded progressively so the gallery stays usable on mid-range phones.",
+    "solutionNote": "Images and models are compressed and loaded progressively so the gallery stays usable on mid-range phones.",
     "ai": {
       "kind": "built",
       "intro": "AI helped catalogue a collection too large to describe by hand.",
@@ -2073,12 +2073,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "A private collection becomes a museum anyone can visit.",
     "impactPoints": [
-      "",
+      "The whole collection open to visitors anywhere",
       "Each piece recorded with its story",
       "A catalogue that can be searched and extended",
       "A lasting digital record of the collection"
     ],
-    "impactNote": "The whole collection open to visitors anywhere",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2,000+",
@@ -2464,12 +2464,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The directors wanted the database to work harder: semantic search, explained matches, and data-protection housekeeping built in.",
     "solutionIntro": "Penaxis built a modern ATS around the agency's process:",
     "solutionPoints": [
-      "",
+      "CV parsing, de-duplication and profile enrichment from notes",
       "Semantic and filter search across candidates and jobs",
       "Match ranking with explanations and consultant feedback",
       "Client and job pipeline, submissions, consent and retention management"
     ],
-    "solutionNote": "CV parsing, de-duplication and profile enrichment from notes Protected characteristics are excluded from ranking inputs, and consultants can see why any candidate appears.",
+    "solutionNote": "Protected characteristics are excluded from ranking inputs, and consultants can see why any candidate appears.",
     "ai": {
       "kind": "built",
       "intro": "Search and ranking combine embeddings with structured rules.",
@@ -2500,12 +2500,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Consultants find suitable people in their own database before looking elsewhere.",
     "impactPoints": [
-      "",
+      "Relevant candidates surfaced regardless of wording",
       "Shortlists explained, not just scored",
       "Consent and retention handled systematically",
       "Feedback improving results over time"
     ],
-    "impactNote": "Relevant candidates surfaced regardless of wording",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -2843,12 +2843,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The operator wanted calls answered at once, in English or Spanish, with the order confirmed aloud and sent to the kitchen exactly as spoken.",
     "solutionIntro": "Penaxis built a telephony agent around the chain's real menu logic:",
     "solutionPoints": [
-      "",
+      "Streaming speech pipeline with interruption handling and number and address capture",
       "Menu engine for sizes, halves, combos and store-specific prices pulled from the POS",
       "Order read-back, payment-link text and POS ticket creation",
       "Transfer to staff with the order so far when the caller asks or confidence drops"
     ],
-    "solutionNote": "Streaming speech pipeline with interruption handling and number and address capture Store managers edit specials and upsell prompts themselves; changes reach every store's agent within minutes. Vapi orchestrates each call, and an n8n workflow sends every store manager a daily call summary.",
+    "solutionNote": "Store managers edit specials and upsell prompts themselves; changes reach every store's agent within minutes. Vapi orchestrates each call, and an n8n workflow sends every store manager a daily call summary.",
     "ai": {
       "kind": "built",
       "intro": "Three models work in sequence on each call, each chosen for its job.",
@@ -2879,12 +2879,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The phone line became an ordering channel that does not depend on who is free to answer.",
     "impactPoints": [
-      "",
+      "Every call answered, including after closing for next-day orders",
       "Orders confirmed aloud before they reach the kitchen",
       "Staff kept on the line and counter at peak",
       "Call and order data available per store"
     ],
-    "impactNote": "Every call answered, including after closing for next-day orders",
+    "impactNote": "",
     "metrics": [
       {
         "value": "22",
@@ -3022,12 +3022,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The supply-chain lead wanted forecasts at store and SKU level, order proposals that respected supplier minimums and pack sizes, and a clear way for planners to overrule the system.",
     "solutionIntro": "The system reads from the ERP and tills and writes approved orders back:",
     "solutionPoints": [
-      "",
+      "Nightly pipeline of sales, stock, open orders and promotions",
       "Store-SKU forecasts with seasonality, events and stock-out correction",
       "Order and transfer proposals under supplier, budget and shelf-capacity rules",
       "Planner workbench with overrides, reasons and a full audit trail"
     ],
-    "solutionNote": "Nightly pipeline of sales, stock, open orders and promotions Approved proposals become purchase and transfer orders in the ERP without rekeying.",
+    "solutionNote": "Approved proposals become purchase and transfer orders in the ERP without rekeying.",
     "ai": {
       "kind": "built",
       "intro": "Machine learning drives the forecasts; rules and people control the orders.",
@@ -3058,12 +3058,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Buying decisions now start from a forecast and a proposal instead of a blank spreadsheet.",
     "impactPoints": [
-      "",
+      "Shortages and overstock visible before they happen",
       "Stock moved between stores rather than reordered",
       "Supplier rules applied consistently",
       "Planner judgement recorded and measurable"
     ],
-    "impactNote": "Shortages and overstock visible before they happen",
+    "impactNote": "",
     "metrics": [
       {
         "value": "30",
@@ -3119,12 +3119,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The directors wanted stock to fall everywhere when an item sold anywhere, labels printed without copying addresses, and marketplace settlements posted to the accounts correctly.",
     "solutionIntro": "Penaxis built a hub rather than a chain of point-to-point links:",
     "solutionPoints": [
-      "",
+      "Central order and stock ledger with channel connectors",
       "Shipping workflow that chooses service by weight and postcode and returns tracking",
       "Settlement importer that splits payouts into sales, fees, refunds and VAT",
       "Error queue with alerts and one-click replay"
     ],
-    "solutionNote": "Central order and stock ledger with channel connectors Workflows run on self-hosted n8n so the team can adjust rules without a developer. One marketplace with no API is covered by a UiPath robot that downloads its orders on a schedule.",
+    "solutionNote": "Workflows run on self-hosted n8n so the team can adjust rules without a developer. One marketplace with no API is covered by a UiPath robot that downloads its orders on a schedule.",
     "ai": {
       "kind": "built",
       "intro": "AI handles the exceptions that fixed rules cannot.",
@@ -3155,12 +3155,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "One stock figure and one set of books replaced four partial views.",
     "impactPoints": [
-      "",
+      "Overselling risk reduced by a shared stock ledger",
       "Labels generated from order data",
       "Payouts reconciled line by line",
       "Failures visible and replayable"
     ],
-    "impactNote": "Overselling risk reduced by a shared stock ledger",
+    "impactNote": "",
     "metrics": [
       {
         "value": "4",
@@ -3217,12 +3217,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The team wanted marketing to publish pages unaided, a faster storefront, and ad measurement they could trust before the peak season.",
     "solutionIntro": "The engagement joined engineering and growth:",
     "solutionPoints": [
-      "",
+      "Hydrogen storefront with bundles, regional pricing and Shopify checkout",
       "Headless CMS for landing pages, lookbooks and navigation",
       "Server-side event tracking with conversion APIs",
       "Campaign restructuring across Meta, Google and Pinterest with weekly creative tests"
     ],
-    "solutionNote": "Hydrogen storefront with bundles, regional pricing and Shopify checkout Old URLs were mapped and redirected before launch to protect search traffic. Campaign calendars and creative approvals are tracked on Monday.com, and Zapier passes order and lead events into reporting.",
+    "solutionNote": "Old URLs were mapped and redirected before launch to protect search traffic. Campaign calendars and creative approvals are tracked on Monday.com, and Zapier passes order and lead events into reporting.",
     "ai": {
       "kind": "built",
       "intro": "A shopping assistant on the storefront answers product and order questions.",
@@ -3253,12 +3253,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Marketing now ships pages and tests without waiting on development.",
     "impactPoints": [
-      "",
+      "Campaign pages built by the content team",
       "Ad platforms fed with complete purchase events",
       "Storefront performance protected from app sprawl",
       "Spend steered by new-customer revenue, not clicks"
     ],
-    "impactNote": "Campaign pages built by the content team",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -3415,12 +3415,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The owners wanted guests to book and pay themselves, memberships with clear rules, and one diary across branches.",
     "solutionIntro": "The platform has a guest app and an operations console:",
     "solutionPoints": [
-      "",
+      "Booking by service, therapist and branch with deposits and reminders",
       "Packages and memberships with credits, freeze and family sharing",
       "Shared diary with room and therapist constraints",
       "Commission, tips and utilisation reporting"
     ],
-    "solutionNote": "Booking by service, therapist and branch with deposits and reminders Guests who prefer WhatsApp receive a booking link that opens the same flow. Appointment reminders and rebooking prompts on WhatsApp are driven by n8n workflows.",
+    "solutionNote": "Guests who prefer WhatsApp receive a booking link that opens the same flow. Appointment reminders and rebooking prompts on WhatsApp are driven by n8n workflows.",
     "ai": {
       "kind": "built",
       "intro": "A WhatsApp assistant books and reschedules appointments in Arabic and English.",
@@ -3451,12 +3451,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Bookings and prepaid balances are now held in one system.",
     "impactPoints": [
-      "",
+      "Guests book at any hour without calling",
       "Therapist conflicts prevented by the shared diary",
       "Package balances visible to guest and staff",
       "Branch performance comparable on the same measures"
     ],
-    "impactNote": "Guests book at any hour without calling",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -3512,12 +3512,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The founders wanted a consistent look, a launch routine they could repeat each season, and advertising measured on orders including cash on delivery.",
     "solutionIntro": "Penaxis runs content and media together:",
     "solutionPoints": [
-      "",
+      "Visual guidelines, shoot briefs and a monthly calendar",
       "Reels, carousels and stories produced and scheduled in-house",
       "Prospecting, retargeting and catalogue campaigns with weekly creative rotation",
       "Order tracking that reconciles ad data with delivered cash-on-delivery orders"
     ],
-    "solutionNote": "Visual guidelines, shoot briefs and a monthly calendar Comment and message replies follow a response guide agreed with the client's customer-service team. Shoots, creatives and approvals are tracked on a Monday.com board, and Make pulls courier cash-on-delivery reports into the weekly sales sheet.",
+    "solutionNote": "Comment and message replies follow a response guide agreed with the client's customer-service team. Shoots, creatives and approvals are tracked on a Monday.com board, and Make pulls courier cash-on-delivery reports into the weekly sales sheet.",
     "ai": {
       "kind": "built",
       "intro": "AI speeds up the routine parts of content and community work; people make the creative calls.",
@@ -3548,12 +3548,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Launches now follow a repeatable plan with a clear read on what sold.",
     "impactPoints": [
-      "",
+      "Consistent brand presentation between launches",
       "Creative decisions based on purchase data",
       "Advertising judged on delivered orders",
       "Customer messages answered to a standard"
     ],
-    "impactNote": "Consistent brand presentation between launches",
+    "impactNote": "",
     "metrics": [
       {
         "value": "20",
@@ -3609,12 +3609,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The company wanted fast, cited answers limited to effective documents, respecting who may see what, and hosted inside its own environment.",
     "solutionIntro": "Penaxis built the assistant as a controlled system:",
     "solutionPoints": [
-      "",
+      "Ingestion that preserves section hierarchy, tables, versions and effective dates",
       "Hybrid retrieval with reranking, restricted by the user's permissions",
       "Answering with paragraph-level citations and a clear \"not found\" response",
       "Feedback capture, test question sets and change logs for validation"
     ],
-    "solutionNote": "Ingestion that preserves section hierarchy, tables, versions and effective dates Only effective document versions are searchable; superseded ones are excluded automatically.",
+    "solutionNote": "Only effective document versions are searchable; superseded ones are excluded automatically.",
     "ai": {
       "kind": "built",
       "intro": "The models were chosen for European hosting and bilingual performance.",
@@ -3645,12 +3645,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Staff get the governing paragraph and its version instead of a search results page.",
     "impactPoints": [
-      "",
+      "Faster answers to routine quality questions",
       "Citations that stand up in review",
       "Access rules carried through from the source system",
       "A test record to support computerised-system validation"
     ],
-    "impactNote": "Faster answers to routine quality questions",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -3708,12 +3708,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The provider wanted patients guided by video at home and therapists able to see adherence and pain before the next appointment.",
     "solutionIntro": "The product pairs a simple patient app with a clinician tool:",
     "solutionPoints": [
-      "",
+      "Programme builder with a filmed exercise library and templates by condition",
       "Daily plan, reminders, video guidance and offline playback",
       "Pain, difficulty and completion logging after each session",
       "Clinician dashboard with adherence alerts and secure messaging"
     ],
-    "solutionNote": "Programme builder with a filmed exercise library and templates by condition Patient data is stored in UK data centres and the app meets NHS digital accessibility guidance.",
+    "solutionNote": "Patient data is stored in UK data centres and the app meets NHS digital accessibility guidance.",
     "ai": {
       "kind": "built",
       "intro": "AI helps clinicians read patient feedback quickly; it does not give clinical advice.",
@@ -3744,12 +3744,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Therapists arrive at each session knowing what happened since the last one.",
     "impactPoints": [
-      "",
+      "Exercise technique shown on video",
       "Adherence visible per patient",
       "Pain trends captured between visits",
       "Programmes reused through templates"
     ],
-    "impactNote": "Exercise technique shown on video",
+    "impactNote": "",
     "metrics": [
       {
         "value": "300+",
@@ -3810,12 +3810,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The owners wanted online booking tied to their practice system, clear information for accident-claim patients, and each clinic visible in its own area.",
     "solutionIntro": "Penaxis rebuilt the site and manages search:",
     "solutionPoints": [
-      "",
+      "WordPress build with clinic, practitioner and condition templates",
       "Embedded booking connected to the practice management system",
       "Listing optimisation and review requests per clinic",
       "Ongoing content on injuries, ACC cover and recovery timelines"
     ],
-    "solutionNote": "WordPress build with clinic, practitioner and condition templates Staff update practitioner profiles and opening hours themselves. After each appointment a Make scenario sends a review request, and content tasks are tracked on Monday.com.",
+    "solutionNote": "Staff update practitioner profiles and opening hours themselves. After each appointment a Make scenario sends a review request, and content tasks are tracked on Monday.com.",
     "ai": {
       "kind": "built",
       "intro": "A website assistant answers common questions and guides visitors to the right booking.",
@@ -3846,12 +3846,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Patients can find the nearest clinic and book in the same visit.",
     "impactPoints": [
-      "",
+      "Bookings made online at any hour",
       "Each clinic visible for its suburb and services",
       "Accident-claim patients given clear next steps",
       "Enquiries reported by clinic"
     ],
-    "impactNote": "Bookings made online at any hour",
+    "impactNote": "",
     "metrics": [
       {
         "value": "6",
@@ -4007,12 +4007,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The practice manager wanted the routine steps automated without replacing the clinical system, and clinicians kept out of the admin loop.",
     "solutionIntro": "Penaxis mapped the process first, then automated it:",
     "solutionPoints": [
-      "",
+      "Enquiry form that creates the client record and requests referral and consent",
       "Reminder sequences for missing documents and upcoming sessions",
       "Waitlist offers when a slot opens",
       "Invoice, rebate-claim and overdue follow-up routines"
     ],
-    "solutionNote": "Enquiry form that creates the client record and requests referral and consent Automations move only administrative data; clinical notes stay inside the practice system. Each new enquiry becomes an item on a Monday.com board that staff work through.",
+    "solutionNote": "Automations move only administrative data; clinical notes stay inside the practice system. Each new enquiry becomes an item on a Monday.com board that staff work through.",
     "ai": {
       "kind": "built",
       "intro": "AI handles two reading tasks, on a model the practice hosts itself so client information stays in its own environment.",
@@ -4043,12 +4043,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Intake staff work from a board of exceptions instead of an inbox.",
     "impactPoints": [
-      "",
+      "New clients onboarded with complete paperwork",
       "Cancelled slots offered to the waitlist automatically",
       "Billing follow-up run on schedule",
       "Clinicians freed from administrative messages"
     ],
-    "impactNote": "New clients onboarded with complete paperwork",
+    "impactNote": "",
     "metrics": [
       {
         "value": "9",
@@ -4107,12 +4107,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The provider wanted a light weekly pulse employees would trust, and reporting that showed employers trends without exposing any individual.",
     "solutionIntro": "The product has an employee app and an employer view:",
     "solutionPoints": [
-      "",
+      "Weekly check-in with optional notes and reminders",
       "Personal history and matched self-help content",
       "Aggregated dashboards with minimum-group thresholds and suppression",
       "Employer admin for departments, campaigns and exports"
     ],
-    "solutionNote": "Weekly check-in with optional notes and reminders The privacy model was documented in plain language and shown to employees at onboarding.",
+    "solutionNote": "The privacy model was documented in plain language and shown to employees at onboarding.",
     "ai": {
       "kind": "built",
       "intro": "AI reads optional free-text comments so themes can be reported without exposing individuals.",
@@ -4143,12 +4143,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Employers see how teams are doing this month rather than last year.",
     "impactPoints": [
-      "",
+      "Regular signal with little effort from employees",
       "Anonymity enforced by design, not policy",
       "Content matched to what people report",
       "Programme effect visible over time"
     ],
-    "impactNote": "Regular signal with little effort from employees",
+    "impactNote": "",
     "metrics": [
       {
         "value": "5",
@@ -4205,12 +4205,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The company wanted tenants to serve themselves, contractors to work from clear job tickets, and owners to see their units without calling.",
     "solutionIntro": "The platform connects the three parties:",
     "solutionPoints": [
-      "",
+      "Tenant app for payments, documents, renewals and maintenance requests",
       "Ticketing with categories, contractor assignment, photos and sign-off",
       "Lease register with renewal workflow and Ejari document tracking",
       "Owner statements and portfolio dashboards"
     ],
-    "solutionNote": "Tenant app for payments, documents, renewals and maintenance requests Payments post to the accounting system automatically, including post-dated cheque schedules. Maintenance updates and rent reminders are sent through n8n workflows.",
+    "solutionNote": "Payments post to the accounting system automatically, including post-dated cheque schedules. Maintenance updates and rent reminders are sent through n8n workflows.",
     "ai": {
       "kind": "built",
       "intro": "A WhatsApp assistant takes maintenance requests in Arabic and English.",
@@ -4241,12 +4241,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Requests, payments and documents now have one home.",
     "impactPoints": [
-      "",
+      "Maintenance tracked from report to sign-off",
       "Renewals started before leases lapse",
       "Owners informed without manual reports",
       "Fewer calls to the office for status"
     ],
-    "impactNote": "Maintenance tracked from report to sign-off",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -4304,12 +4304,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The commercial director wanted one inventory, clear lead ownership, and a broker channel that scaled for each new launch.",
     "solutionIntro": "Penaxis configured and extended the CRM around the sales process:",
     "solutionPoints": [
-      "",
+      "Lead capture from web, portals, social forms and call centre with assignment rules",
       "Unit inventory with holds, reservations, payment plans and approval steps",
       "Broker portal for client registration, protection periods and commission statements",
       "Buyer communications on milestones and payment schedules"
     ],
-    "solutionNote": "Lead capture from web, portals, social forms and call centre with assignment rules Process workshops with sales, finance and legal fixed the rules before configuration began.",
+    "solutionNote": "Process workshops with sales, finance and legal fixed the rules before configuration began.",
     "ai": {
       "kind": "built",
       "intro": "AI helps the sales team prioritise and prepare, inside the CRM.",
@@ -4340,12 +4340,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Sales, brokers and finance now work from the same record of who is buying what.",
     "impactPoints": [
-      "",
+      "No double-selling of units",
       "Broker introductions time-stamped and protected",
       "Campaigns linked to reservations",
       "Launches opened to brokers on day one"
     ],
-    "impactNote": "No double-selling of units",
+    "impactNote": "",
     "metrics": [
       {
         "value": "4",
@@ -4403,12 +4403,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The directors wanted estimates built the same way every time and live cost against budget on each project, including variations.",
     "solutionIntro": "Penaxis reviewed the tender-to-handover process and built around it:",
     "solutionPoints": [
-      "",
+      "Estimating with a rate library, BOQ import and revision history",
       "Budget creation from the awarded estimate",
       "Purchase requests, orders and subcontract packages tied to BOQ lines",
       "Variations, progress claims and cost-to-complete reporting"
     ],
-    "solutionNote": "Estimating with a rate library, BOQ import and revision history The system exchanges invoices and payments with the firm's accounting package.",
+    "solutionNote": "The system exchanges invoices and payments with the firm's accounting package.",
     "ai": {
       "kind": "built",
       "intro": "AI takes the retyping out of estimating.",
@@ -4439,12 +4439,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Commercial position on a job is visible while it can still be changed.",
     "impactPoints": [
-      "",
+      "Estimates produced from shared rates",
       "Purchasing checked against budget lines",
       "Variations tracked to approval and billing",
       "Margin reported per project each week"
     ],
-    "impactNote": "Estimates produced from shared rates",
+    "impactNote": "",
     "metrics": [
       {
         "value": "6",
@@ -4581,12 +4581,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The contracts director wanted same-day records from every site, including those with no coverage, and a defensible history for claims.",
     "solutionIntro": "The app was designed with site engineers and foremen:",
     "solutionPoints": [
-      "",
+      "Daily diary with labour, plant, weather, deliveries and delays",
       "Inspections and snags pinned to drawings with photo markup",
       "Local storage with background sync and conflict resolution",
       "Office portal with PDF reports, search and exports"
     ],
-    "solutionNote": "Daily diary with labour, plant, weather, deliveries and delays Records are time-stamped and location-tagged at capture and cannot be edited after sign-off. Submitted reports are filed to SharePoint and routed for sign-off by Power Automate flows.",
+    "solutionNote": "Records are time-stamped and location-tagged at capture and cannot be edited after sign-off. Submitted reports are filed to SharePoint and routed for sign-off by Power Automate flows.",
     "ai": {
       "kind": "built",
       "intro": "Voice notes become structured diary entries, so engineers record more with less typing.",
@@ -4617,12 +4617,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The office sees what happened on site the same day.",
     "impactPoints": [
-      "",
+      "Records captured regardless of signal",
       "Photos stored with the project, not on personal phones",
       "Snags assigned and tracked to close-out",
       "Contemporaneous evidence for delay and variation claims"
     ],
-    "impactNote": "Records captured regardless of signal",
+    "impactNote": "",
     "metrics": [
       {
         "value": "5",
@@ -4680,12 +4680,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "Management wanted every job tracked against its service level, technicians guided by checklists, and clients able to see performance themselves.",
     "solutionIntro": "Penaxis mapped helpdesk and field processes, then built:",
     "solutionPoints": [
-      "",
+      "Asset register with QR tags, locations and maintenance history",
       "Reactive work orders with SLA timers, assignment and escalation",
       "Planned maintenance schedules with checklists by asset type",
       "Technician app with offline mode, parts, photos and sign-off"
     ],
-    "solutionNote": "Asset register with QR tags, locations and maintenance history Clients receive a portal with live status and automated monthly reports. Approvals and escalation emails run on Power Automate.",
+    "solutionNote": "Clients receive a portal with live status and automated monthly reports. Approvals and escalation emails run on Power Automate.",
     "ai": {
       "kind": "built",
       "intro": "AI sorts incoming requests so the help desk starts with a complete work order.",
@@ -4716,12 +4716,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Maintenance work is planned, timed and reported from one system.",
     "impactPoints": [
-      "",
+      "Planned tasks scheduled and evidenced",
       "Response and completion measured per contract",
       "Technicians working from asset history",
       "Client reports produced automatically"
     ],
-    "impactNote": "Planned tasks scheduled and evidenced",
+    "impactNote": "",
     "metrics": [
       {
         "value": "4",
@@ -4779,12 +4779,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The owner wanted every call answered, real emergencies sent to the on-call technician, and routine jobs booked into open slots without office staff.",
     "solutionIntro": "Penaxis configured and integrated the agent:",
     "solutionPoints": [
-      "",
+      "Call flows for no-cooling, leaks, maintenance and existing-job questions",
       "Live capacity check and booking through the dispatch system's API",
       "Warm transfer to the on-call technician for emergencies",
       "Text confirmations, call summaries and next-morning hand-over notes"
     ],
-    "solutionNote": "Call flows for no-cooling, leaks, maintenance and existing-job questions The agent quotes only the diagnostic and after-hours fees; repair pricing is left to the technician. After each call an n8n workflow creates the job, alerts the on-call technician and sends the customer a confirmation.",
+    "solutionNote": "The agent quotes only the diagnostic and after-hours fees; repair pricing is left to the technician. After each call an n8n workflow creates the job, alerts the on-call technician and sends the customer a confirmation.",
     "ai": {
       "kind": "built",
       "intro": "The agent uses a managed voice platform with the company's own rules and data behind it.",
@@ -4815,12 +4815,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Night and overflow calls now end in a booked job or a live transfer.",
     "impactPoints": [
-      "",
+      "No caller sent to voicemail",
       "Emergencies reaching a technician within minutes",
       "Office staff starting the day with booked work",
       "Call reasons visible for staffing decisions"
     ],
-    "impactNote": "No caller sent to voicemail",
+    "impactNote": "",
     "metrics": [
       {
         "value": "24/7",
@@ -5080,12 +5080,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The operations head wanted planned routes each morning, proof of every attempt, and cash accounted for by rider and merchant.",
     "solutionIntro": "Penaxis built planning, execution and settlement:",
     "solutionPoints": [
-      "",
+      "Parcel intake by scan with address geocoding and zone assignment",
       "Route optimiser balancing capacity, time windows and rider areas",
       "Rider app with navigation, OTP or photo proof and attempt reasons",
       "COD ledger with rider deposits and merchant settlements"
     ],
-    "solutionNote": "Parcel intake by scan with address geocoding and zone assignment The rider app stores the day's run locally and syncs when coverage returns.",
+    "solutionNote": "The rider app stores the day's run locally and syncs when coverage returns.",
     "ai": {
       "kind": "built",
       "intro": "Routing and address handling use optimisation and language models together.",
@@ -5116,12 +5116,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Riders start with a planned run and finish with a reconciled cash position.",
     "impactPoints": [
-      "",
+      "Routes produced in minutes rather than by hand",
       "Every delivery attempt evidenced",
       "Cash differences visible the same evening",
       "Merchants given tracking links and settlement statements"
     ],
-    "impactNote": "Routes produced in minutes rather than by hand",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -5177,12 +5177,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The general manager wanted cost per kilometre by vehicle and route, early warning of fuel anomalies, and data to support fatigue and compliance reviews.",
     "solutionIntro": "Penaxis built the data foundation and reports:",
     "solutionPoints": [
-      "",
+      "Scheduled ingestion from the telematics API, fuel-card files and the transport system",
       "Conformed vehicle, driver, trip and job tables",
       "Dashboards for utilisation, fuel, idling and maintenance",
       "Exception rules matching fuel transactions to vehicle position"
     ],
-    "solutionNote": "Scheduled ingestion from the telematics API, fuel-card files and the transport system Depot managers receive a weekly emailed summary of their own vehicles. Power Automate sends exception alerts to depot managers in Teams.",
+    "solutionNote": "Depot managers receive a weekly emailed summary of their own vehicles. Power Automate sends exception alerts to depot managers in Teams.",
     "ai": {
       "kind": "built",
       "intro": "Machine learning highlights what a manager should look at first.",
@@ -5213,12 +5213,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Cost and behaviour are visible per vehicle, route and depot.",
     "impactPoints": [
-      "",
+      "Fuel anomalies flagged within a day",
       "Idling tracked against a reduction goal",
       "Under-used assets identified",
       "One data set for operations and compliance reviews"
     ],
-    "impactNote": "Fuel anomalies flagged within a day",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -5276,12 +5276,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The distributor wanted chefs to order themselves before the cut-off, seeing their own prices and delivery days, without changing the ERP.",
     "solutionIntro": "Penaxis built the portal on top of the existing ERP:",
     "solutionPoints": [
-      "",
+      "Customer-specific catalogue, prices and promotions",
       "Repeat orders, favourites, standing orders and substitutions",
       "Delivery-day and cut-off rules by route",
       "Rep tools for assisted ordering and account review"
     ],
-    "solutionNote": "Customer-specific catalogue, prices and promotions Orders are validated against credit limits and stock before they are accepted.",
+    "solutionNote": "Orders are validated against credit limits and stock before they are accepted.",
     "ai": {
       "kind": "built",
       "intro": "AI makes repeat ordering faster for chefs.",
@@ -5312,12 +5312,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Customers place accurate orders themselves and telesales handles exceptions.",
     "impactPoints": [
-      "",
+      "Orders taken at any hour up to cut-off",
       "Contract pricing shown to each account",
       "Fewer keying errors and credit notes",
       "Reps focused on accounts that have not ordered"
     ],
-    "impactNote": "Orders taken at any hour up to cut-off",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -5375,12 +5375,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The company wanted orders drafted automatically in the ERP, with staff approving them and handling only the unclear ones.",
     "solutionIntro": "Penaxis built the agent around the order desk's existing mailbox:",
     "solutionPoints": [
-      "",
+      "Mailbox monitoring and classification of orders versus other mail",
       "Extraction of lines, quantities, units, ship-to and requested dates",
       "Customer and SKU matching with learned aliases and unit conversion",
       "Review queue, ERP posting and automatic acknowledgement emails"
     ],
-    "solutionNote": "Mailbox monitoring and classification of orders versus other mail Anything outside confidence thresholds, credit limits or stock rules is routed to a person with the reason shown. Mailbox monitoring and exception alerts run as n8n workflows around the agent.",
+    "solutionNote": "Anything outside confidence thresholds, credit limits or stock rules is routed to a person with the reason shown. Mailbox monitoring and exception alerts run as n8n workflows around the agent.",
     "ai": {
       "kind": "built",
       "intro": "A small, fast model does the reading; deterministic checks decide what may be posted.",
@@ -5411,12 +5411,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Staff review drafted orders rather than typing them.",
     "impactPoints": [
-      "",
+      "Orders entered within minutes of arrival",
       "Unit and SKU errors caught before picking",
       "Customers acknowledged automatically",
       "Order-desk capacity freed for calls and quotes"
     ],
-    "impactNote": "Orders entered within minutes of arrival",
+    "impactNote": "",
     "metrics": [
       {
         "value": "4",
@@ -5473,12 +5473,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The MVP had to plug into existing helpdesks, keep each customer's data separate, and avoid confident wrong answers on billing or security topics.",
     "solutionIntro": "Penaxis delivered the product from discovery to pilot launch:",
     "solutionPoints": [
-      "",
+      "Multi-tenant platform with workspace isolation, roles and billing",
       "Connectors that ingest help-centre articles, product docs and resolved tickets",
       "Helpdesk apps that draft replies with citations and confidence",
       "Feedback loop, evaluation suite and admin analytics"
     ],
-    "solutionNote": "Multi-tenant platform with workspace isolation, roles and billing Sensitive topics are configurable per customer and always go to a human.",
+    "solutionNote": "Sensitive topics are configurable per customer and always go to a human.",
     "ai": {
       "kind": "built",
       "intro": "Retrieval quality and guardrails matter more here than the size of the model.",
@@ -5509,12 +5509,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The founders went to their design partners with a working, measurable product.",
     "impactPoints": [
-      "",
+      "First customers onboarded from a self-serve flow",
       "Replies grounded in each customer's own content",
       "Clear data separation between tenants",
       "A release process backed by evaluations"
     ],
-    "impactNote": "First customers onboarded from a self-serve flow",
+    "impactNote": "",
     "metrics": [
       {
         "value": "12 weeks",
@@ -5651,12 +5651,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "Marketing wanted a programme covering classic search and AI answers, in German and English, with reporting that showed movement honestly.",
     "solutionIntro": "Penaxis runs the programme in three strands:",
     "solutionPoints": [
-      "",
+      "Technical clean-up: indexing, structured data, page speed and internal links",
       "Answer-ready content: comparisons, definitions and how-to pages with evidence and clear structure",
       "Entity and authority work: review sites, directories, partner pages and digital PR",
       "Tracking of rankings, AI citations and referred sign-ups"
     ],
-    "solutionNote": "Technical clean-up: indexing, structured data, page speed and internal links Each quarter the prompt set is reviewed with sales to match the questions buyers actually ask. The content pipeline runs on a Monday.com board, and Make refreshes the reporting data each week.",
+    "solutionNote": "Each quarter the prompt set is reviewed with sales to match the questions buyers actually ask. The content pipeline runs on a Monday.com board, and Make refreshes the reporting data each week.",
     "ai": {
       "kind": "built",
       "intro": "AI is used to measure visibility in AI answers and to prepare research, never to publish unreviewed content.",
@@ -5687,12 +5687,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The company can see where it appears in search and AI answers, and why.",
     "impactPoints": [
-      "",
+      "Visibility measured on buyer questions, not vanity terms",
       "Pages structured to be quoted accurately",
       "Third-party profiles aligned with site messaging",
       "Organic and AI-referred leads reported together"
     ],
-    "impactNote": "Visibility measured on buyer questions, not vanity terms",
+    "impactNote": "",
     "metrics": [
       {
         "value": "60",
@@ -5750,12 +5750,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The provider wanted clients to see their own position at any time, approve actions quickly, and stop analysts spending days on reports.",
     "solutionIntro": "Penaxis built the portal on the provider's existing stack:",
     "solutionPoints": [
-      "",
+      "Connectors for SIEM incidents, endpoint detections and vulnerability scans",
       "Per-client dashboards, incident collaboration and approvals",
       "Scheduled executive and technical reports",
       "Provider console with SLA tracking and onboarding templates"
     ],
-    "solutionNote": "Connectors for SIEM incidents, endpoint detections and vulnerability scans Access uses single sign-on with multi-factor authentication, and every view is scoped by tenant at the data layer.",
+    "solutionNote": "Access uses single sign-on with multi-factor authentication, and every view is scoped by tenant at the data layer.",
     "ai": {
       "kind": "built",
       "intro": "AI turns security data into a monthly narrative a client can read.",
@@ -5786,12 +5786,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Clients can answer their own questions and analysts spend their time on incidents.",
     "impactPoints": [
-      "",
+      "Live visibility instead of monthly PDFs",
       "Faster approvals for containment actions",
       "Reports generated on schedule",
       "A branded service the provider can differentiate on"
     ],
-    "impactNote": "Live visibility instead of monthly PDFs",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -5848,12 +5848,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The MVP needed safe email delivery, simple set-up with Microsoft 365 and Google Workspace, and reporting an owner or office manager could read.",
     "solutionIntro": "Penaxis built the first release:",
     "solutionPoints": [
-      "",
+      "Organisation onboarding with directory sync and safe-sender set-up guide",
       "Campaign engine with templates, scheduling and randomised sends",
       "Tracking of opens, clicks, submissions and reports with risk scoring",
       "Micro-lessons assigned automatically and a reporting add-in button"
     ],
-    "solutionNote": "Organisation onboarding with directory sync and safe-sender set-up guide Simulated pages never store entered passwords; only the fact of submission is recorded.",
+    "solutionNote": "Simulated pages never store entered passwords; only the fact of submission is recorded.",
     "ai": {
       "kind": "built",
       "intro": "AI keeps simulations realistic and training relevant.",
@@ -5884,12 +5884,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "The founders launched with paying pilot customers and a product sized for their market.",
     "impactPoints": [
-      "",
+      "Set-up achievable by a non-specialist",
       "Training tied to observed behaviour",
       "Risk shown as a trend, not a one-off score",
       "A platform ready for further channels such as SMS"
     ],
-    "impactNote": "Set-up achievable by a non-specialist",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -5947,12 +5947,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The company wanted first drafts in hours, consistent wording, and nothing sent without a named reviewer.",
     "solutionIntro": "Penaxis built the agent and the governance around it:",
     "solutionPoints": [
-      "",
+      "Parsers that find questions in spreadsheets, documents and portal exports",
       "Retrieval over policies, audit reports and previously approved answers",
       "Drafting with citations, confidence and \"needs expert\" flags",
       "Review workflow, export in the original format and library updates"
     ],
-    "solutionNote": "Parsers that find questions in spreadsheets, documents and portal exports Answers approved in one questionnaire become reusable entries with an owner and expiry date.",
+    "solutionNote": "Answers approved in one questionnaire become reusable entries with an owner and expiry date.",
     "ai": {
       "kind": "built",
       "intro": "The agent is built to be careful rather than fluent.",
@@ -5983,12 +5983,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Security engineers review and approve instead of writing from scratch.",
     "impactPoints": [
-      "",
+      "Drafts ready the same day",
       "One approved wording per control",
       "Evidence attached to every answer",
       "Sales given a predictable turnaround"
     ],
-    "impactNote": "Drafts ready the same day",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -6046,12 +6046,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The provider wanted assessments mapped to units of competency, evidence captured where students work, and results flowing to the student management system used for AVETMISS reporting.",
     "solutionIntro": "Penaxis extended an open-source learning platform:",
     "solutionPoints": [
-      "",
+      "Course templates aligned to training-package units and criteria",
       "Mobile evidence capture with supervisor verification",
       "Assessor workflow with moderation, resubmission and version control",
       "Two-way sync of enrolments and outcomes with the student management system"
     ],
-    "solutionNote": "Course templates aligned to training-package units and criteria An audit view assembles the evidence trail for any learner and unit in one place.",
+    "solutionNote": "An audit view assembles the evidence trail for any learner and unit in one place.",
     "ai": {
       "kind": "built",
       "intro": "A course assistant answers learner questions from the provider's own training materials.",
@@ -6082,12 +6082,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Evidence, mapping and outcomes sit together and are ready for audit.",
     "impactPoints": [
-      "",
+      "Practical evidence captured on site",
       "Assessor decisions traceable to criteria",
       "No double entry between learning and student systems",
       "Audit preparation reduced to a report"
     ],
-    "impactNote": "Practical evidence captured on site",
+    "impactNote": "",
     "metrics": [
       {
         "value": "3",
@@ -6146,12 +6146,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "Head office wanted consistent records across campuses, timely fee collection, and one official channel to parents.",
     "solutionIntro": "Penaxis built a multi-campus platform:",
     "solutionPoints": [
-      "",
+      "Admissions, student records and class allocation",
       "Attendance, timetable, homework and examinations with report cards",
       "Fee structures, challans, online payment and defaulter lists",
       "Parent and teacher apps with notices and messaging"
     ],
-    "solutionNote": "Admissions, student records and class allocation Head office sees enrolment, attendance and collections by campus on one dashboard.",
+    "solutionNote": "Head office sees enrolment, attendance and collections by campus on one dashboard.",
     "ai": {
       "kind": "built",
       "intro": "A parent assistant answers routine questions in Urdu and English.",
@@ -6182,12 +6182,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Schools and parents now share one record of attendance, fees and results.",
     "impactPoints": [
-      "",
+      "Fee status visible to parents and accounts",
       "Attendance recorded and notified daily",
       "Report cards produced from entered marks",
       "Campus performance comparable at head office"
     ],
-    "impactNote": "Fee status visible to parents and accounts",
+    "impactNote": "",
     "metrics": [
       {
         "value": "9",
@@ -6245,12 +6245,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The owner wanted tickets categorised and assigned in seconds, noise suppressed, and standard requests completed automatically, without replacing the PSA.",
     "solutionIntro": "Penaxis built the automation layer in stages:",
     "solutionPoints": [
-      "",
+      "Triage that reads the ticket, client contract and asset data to set category, priority and owner",
       "Alert de-duplication and correlation from monitoring tools",
       "Self-running workflows for onboarding, offboarding, licence changes and password resets",
       "Dashboards and a review queue for low-confidence decisions"
     ],
-    "solutionNote": "Triage that reads the ticket, client contract and asset data to set category, priority and owner The system ran in recommend mode for a month before any action was applied automatically.",
+    "solutionNote": "The system ran in recommend mode for a month before any action was applied automatically.",
     "ai": {
       "kind": "built",
       "intro": "A language model classifies; workflows act; technicians keep control.",
@@ -6281,12 +6281,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Tickets reach the right technician quickly and routine requests complete themselves.",
     "impactPoints": [
-      "",
+      "Dispatcher time released for scheduling and client contact",
       "Fewer misrouted and duplicate tickets",
       "Standard user changes done consistently",
       "Service data available for contract reviews"
     ],
-    "impactNote": "Dispatcher time released for scheduling and client contact",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",
@@ -6343,12 +6343,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The partners wanted clients to know exactly what was outstanding, reminders to send themselves, and documents filed against the right job.",
     "solutionIntro": "Penaxis mapped each service line and automated the collection:",
     "solutionPoints": [
-      "",
+      "Request templates for year-end, VAT, payroll and onboarding",
       "Lightweight client portal with checklists and secure upload, no password required",
       "Reminder cadence that names the missing items and pauses when complete",
       "Automatic filing, job status updates and partner alerts for stalled clients"
     ],
-    "solutionNote": "Request templates for year-end, VAT, payroll and onboarding Onboarding requests also collect identity documents for anti-money-laundering checks.",
+    "solutionNote": "Onboarding requests also collect identity documents for anti-money-laundering checks.",
     "ai": {
       "kind": "built",
       "intro": "A self-hosted open model reads uploaded documents so staff do not have to open each one.",
@@ -6379,12 +6379,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Staff see who is holding up which job and clients see exactly what to send.",
     "impactPoints": [
-      "",
+      "Requests sent the moment a job opens",
       "Reminders run without staff involvement",
       "Documents filed to the correct client and period",
       "Deadline weeks spent on accounts, not chasing"
     ],
-    "impactNote": "Requests sent the moment a job opens",
+    "impactNote": "",
     "metrics": [
       {
         "value": "6",
@@ -6442,12 +6442,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "challenge": "The agency wanted clinicians to claim shifts themselves, only when their credentials were valid, and timesheets to flow straight to pay and billing.",
     "solutionIntro": "Penaxis built the marketplace and back office:",
     "solutionPoints": [
-      "",
+      "Shift posting by facilities and coordinators with rates and requirements",
       "Clinician app with claim, reminders, geofenced clock-in and timesheet sign-off",
       "Credential vault with expiry alerts and verification workflow",
       "Pay and bill calculation with exports to payroll and invoicing"
     ],
-    "solutionNote": "Shift posting by facilities and coordinators with rates and requirements Coverage and bookings are shown separately so coordinators see exactly what still needs filling.",
+    "solutionNote": "Coverage and bookings are shown separately so coordinators see exactly what still needs filling.",
     "ai": {
       "kind": "built",
       "intro": "AI speeds up credential checks and shift filling.",
@@ -6478,12 +6478,12 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     ],
     "impactIntro": "Shifts are filled from the app and paid from approved digital timesheets.",
     "impactPoints": [
-      "",
+      "Open shifts visible to every eligible clinician at once",
       "Compliance enforced before a shift is claimed",
       "Payroll and invoices produced from the same record",
       "Coordinators focused on gaps rather than phone calls"
     ],
-    "impactNote": "Open shifts visible to every eligible clinician at once",
+    "impactNote": "",
     "metrics": [
       {
         "value": "2",

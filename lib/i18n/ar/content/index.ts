@@ -7,6 +7,7 @@ import cs3 from "./cs3";
 import cs4 from "./cs4";
 import cs5 from "./cs5";
 import blog from "./blog";
+import splits from "./splits";
 
 export const AR_CONTENT: Record<string, string> = {
   ...cs1,
@@ -15,4 +16,5 @@ export const AR_CONTENT: Record<string, string> = {
   ...cs4,
   ...cs5,
   ...blog,
+  ...splits,
 };
