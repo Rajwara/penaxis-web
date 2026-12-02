@@ -45,6 +45,25 @@ export default function VideoBanner() {
   const [muted, setMuted] = useState(false);
   const [src, setSrc] = useState<string | undefined>(undefined);
 
+  // While the banner fills most of the screen, the floating extras (map pin,
+  // walking Paxi, chat teaser) are hidden (html.vb-hero, see globals.css);
+  // they fade back in once the visitor scrolls on to the next section.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    const root = document.documentElement;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([e]) => root.classList.toggle("vb-hero", e.isIntersecting && e.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35, 0.5, 1] }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      root.classList.remove("vb-hero");
+    };
+  }, []);
+
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
     const update = () => setSrc(mq.matches ? "/videos/homepage-banner-mobile.mp4" : "/videos/homepage-banner.mp4");
@@ -83,7 +102,7 @@ export default function VideoBanner() {
   };
 
   return (
-    <section className="vb-section" aria-label={t("Penaxis intro video")}>
+    <section ref={sectionRef} className="vb-section" aria-label={t("Penaxis intro video")}>
       <video
         ref={videoRef}
         className="vb-video"

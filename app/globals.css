@@ -13576,3 +13576,13 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 a.lang-switch-opt:hover { opacity: 1; }
 .lang-switch-opt.is-active { opacity: 1; background: #111; color: #fff; }
 .lang-switch.is-dark .lang-switch-opt.is-active { background: #fff; color: #111; }
+
+/* Homepage: hide the map pin, walking Paxi and chat teaser while the video
+   banner is on screen (html.vb-hero, set by VideoBanner); they slide and fade
+   back in on the next section. `translate` is separate from the elements' own
+   transforms, so hover / walking animations keep working. */
+.sl-tab, .pxc-page-roamer, .pxc-teaser { translate: 0 0; transition-property: background, bottom, transform, opacity, translate, visibility; transition-duration: .2s, .25s, .35s, .45s, .45s, .45s; }
+html.vb-hero .sl-tab,
+html.vb-hero .pxc-page-roamer,
+html.vb-hero .pxc-teaser { opacity: 0 !important; visibility: hidden; translate: 0 18px; pointer-events: none !important; }
+@media (prefers-reduced-motion: reduce) { .sl-tab, .pxc-page-roamer, .pxc-teaser { translate: none !important; } }
