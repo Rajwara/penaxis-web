@@ -5,6 +5,8 @@ import { pressLogos } from "@/lib/data";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import PillButton from "@/components/PillButton";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 
 // Large photo hero, ported as-is from the supplied hero-banner template and
 // used on /case-studies and /industries: zoom-in background, big title
@@ -13,6 +15,9 @@ import PillButton from "@/components/PillButton";
 // along the bottom. Penaxis swaps: client logos (white) instead of the
 // template's brand marks, Penaxis badge text + mark, the founders video,
 // purple accent.
+// Arabic (/ar): text props go through t(); the title animates word by word
+// (animUnits) and the spinning badge keeps its Latin text (RTL fixes:
+// app/rtl/case-studies.css).
 // TEMP IMAGE: the template's background photo (its own CDN) — replace BG.
 
 const BG = "https://cdn.prod.website-files.com/6ae1b423d7bb90956e94a0c5/6ae2f23a220861febdf1d7e5_h1_bg-1.webp";
@@ -35,6 +40,8 @@ function Arrow() {
 }
 
 export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Props) {
+  const t = useT();
+  const lang = useLang();
   const modalRef = useRef<HTMLDialogElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -48,7 +55,7 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
   };
   const onLeave = () => cardRef.current?.style.setProperty("--phb-px", "0px");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const title = lines.map((l) => l.text).join(" ");
+  const title = lines.map((l) => t(l.text)).join(" ");
 
   const open = () => {
     modalRef.current?.showModal();
@@ -77,11 +84,11 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
                 let i = 0;
                 return (
                   <span key={li} className={`phb-line${l.indent ? " is-indent" : ""}`} aria-hidden="true">
-                    {l.text.split(" ").map((w, wi) => (
+                    {t(l.text).split(" ").map((w, wi) => (
                       <span key={wi}>
                         {wi > 0 && " "}
                         <span className="w">
-                          {[...w].map((ch, ci) => (
+                          {animUnits(w, lang).map((ch, ci) => (
                             <span key={ci} className="ch" style={{ ["--i" as string]: i++ } as React.CSSProperties}>
                               {ch}
                             </span>
@@ -96,7 +103,7 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
             <button
               className="phb-video is-logo"
               type="button"
-              aria-label="Play video"
+              aria-label={t("Play video")}
               onClick={open}
               style={{ backgroundImage: `url(${PLAY_LOGO})` }}
             >
@@ -111,7 +118,7 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
           <div className="phb-aside">
             <div className="phb-badge">
               <div className="phb-badge-ring">
-                <svg viewBox="0 0 160 160" fill="currentColor" role="img" aria-label="Strategy, design, technology, growth">
+                <svg viewBox="0 0 160 160" fill="currentColor" role="img" aria-label={t("Strategy, design, technology, growth")}>
                   <defs>
                     <path id="phb-badge-path" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
                   </defs>
@@ -128,13 +135,13 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
               </div>
             </div>
 
-            <p className="phb-text">{text}</p>
+            <p className="phb-text">{t(text)}</p>
 
             <PillButton href={cta.href} label={cta.label} variant="light" className="phb-cta" />
           </div>
         </div>
 
-        <div className="phb-brands" aria-label="Our clients">
+        <div className="phb-brands" aria-label={t("Our clients")}>
           <div className="phb-brands-track">
             {[0, 1].map((copy) => (
               <div key={copy} className="phb-brands-list" aria-hidden={copy === 1}>
@@ -158,7 +165,7 @@ export default function PageHeroBanner({ lines, text, cta, bg = BG, person }: Pr
         }}
         onClose={() => videoRef.current?.pause()}
       >
-        <button className="phb-modal-close" type="button" aria-label="Close video" onClick={close}>
+        <button className="phb-modal-close" type="button" aria-label={t("Close video")} onClick={close}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
