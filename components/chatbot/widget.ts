@@ -147,7 +147,7 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData, t?: Translate
    <div class="pxc-roamer" id="pxcRoamer" title="${T("{bot}. Say hi.", { bot: CONFIG.botName })}"></div>
   </div>
   <div class="pxc-foot">
-   <form class="pxc-form" id="pxcForm"><input class="pxc-input" id="pxcInput" placeholder="${DEFAULT_PH}" autocomplete="off" maxlength="1500" aria-label="${T("Message")}"${AR ? ' dir="auto"' : ""}>
+   <form class="pxc-form" id="pxcForm"><input class="pxc-input" id="pxcInput" placeholder="${DEFAULT_PH}" autocomplete="off" maxlength="1500" aria-label="${T("Message")}">
     <button class="pxc-send" id="pxcSend" disabled aria-label="${T("Send")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
    <p class="pxc-note">${T("Please don't share sensitive data here.")} <a href="${CONFIG.privacyUrl}">${T("Privacy")}</a></p>
   </div>

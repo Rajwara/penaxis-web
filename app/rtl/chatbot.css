@@ -1,1 +1,38 @@
-/* Arabic (RTL) fixes: Paxi chatbot. Loaded only on /ar pages. */
+/* Arabic (RTL) fixes: Paxi chatbot. Loaded only on /ar pages.
+
+   The launcher, teaser, panel and wandering mascot keep their physical spots
+   (bottom-right; the mascot walks the bottom of the page between the
+   bottom-left buttons and the launcher), as the other fixed widgets do on
+   the Arabic site. Inside the panel the layout follows RTL: header avatar on
+   the right and close button on the left, bot messages on the right and the
+   visitor's on the left, with the bubble tails mirrored to match. */
+
+/* Arabic letters must stay joined: no tracking */
+html[dir="rtl"] .pxc-root,
+html[dir="rtl"] .pxc-root .pxc-name,
+html[dir="rtl"] .pxc-card small,
+html[dir="rtl"] .pxc-root .pxc-card h4 { letter-spacing: 0; }
+
+/* Teaser: text from the right, dismiss button on the left; the tail still
+   points at the launcher (bottom-right) */
+html[dir="rtl"] .pxc-teaser { padding: 11px 14px 11px 32px; text-align: right; }
+html[dir="rtl"] .pxc-teaser button { right: auto; left: 6px; }
+
+/* Header: mirrored padding and glow (the glow sits behind the buttons) */
+html[dir="rtl"] .pxc-head {
+  padding: 14px 16px 14px 14px;
+  background: radial-gradient(90% 140% at 0% 0%, rgba(139,95,199,.55), rgba(106,68,154,0) 60%), var(--pxc-dark);
+}
+
+/* Bubbles: bot on the right with its tail bottom-right, visitor on the left
+   with the tail bottom-left */
+html[dir="rtl"] .pxc-bubble { border-radius: 18px 18px 4px 18px; }
+html[dir="rtl"] .pxc-msg--user .pxc-bubble { border-radius: 18px 18px 18px 4px; }
+html[dir="rtl"] .pxc-bubble ul { padding-left: 0; padding-right: 18px; }
+
+/* Brief: values such as emails keep their own direction */
+html[dir="rtl"] .pxc-brief span { unicode-bidi: plaintext; text-align: right; }
+
+/* Input: Arabic by default, but English (emails, names) reads left to right */
+html[dir="rtl"] .pxc-form { padding: 6px 14px 6px 6px; }
+html[dir="rtl"] .pxc-input { unicode-bidi: plaintext; }

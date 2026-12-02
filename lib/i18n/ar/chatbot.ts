@@ -12,7 +12,7 @@ const chatbot: Record<string, string> = {
   "Start a new conversation": "بدء محادثة جديدة",
   "Close chat": "إغلاق المحادثة",
   "Ask about services, pricing or our work…": "اسأل عن الخدمات أو الأسعار أو أعمالنا…",
-  "Message": "الرسالة",
+  "Message": "رسالة",
   "Send": "إرسال",
   "Please don't share sensitive data here.": "يُرجى عدم مشاركة أي بيانات حساسة هنا.",
   "Privacy": "الخصوصية",
@@ -75,7 +75,7 @@ const chatbot: Record<string, string> = {
   "A mobile app": "تطبيق للهواتف المحمولة",
   "More leads and sales": "المزيد من العملاء المحتملين والمبيعات",
   "Social media, SEO and ads": "وسائل التواصل الاجتماعي وتحسين محركات البحث والإعلانات",
-  "Not sure yet": "لست متأكدًا بعد",
+  "Not sure yet": "لم أحدد بعد",
   "New product / MVP": "منتج جديد / MVP",
   "AI agents & assistants": "وكلاء ومساعدون بالذكاء الاصطناعي",
   "Automation": "الأتمتة",
@@ -112,9 +112,9 @@ const chatbot: Record<string, string> = {
   // Pricing and ways to work
   "Every project gets a real quote after a short discovery call, because cost depends on scope, integrations and data. You can work with us in three ways:":
     "يحصل كل مشروع على عرض سعر فعلي بعد مكالمة تعريفية قصيرة، لأن التكلفة تعتمد على نطاق العمل والتكاملات والبيانات. يمكنك العمل معنا بثلاث طرق:",
-  "Project-based engagement": "التعاقد على أساس المشروع",
-  "Hourly-based engagement": "التعاقد بنظام الساعات",
-  "Team as a Service": "الفريق كخدمة",
+  "Project-based engagement": "التعاون على أساس المشروع",
+  "Hourly-based engagement": "التعاون بنظام الساعات",
+  "Team as a Service": "فريق كخدمة",
   "Defined scope": "نطاق محدد",
   "Flexible": "مرن",
   "Dedicated team": "فريق مخصص",
@@ -128,7 +128,7 @@ const chatbot: Record<string, string> = {
   // Talk to a person, links
   "Happy to connect you with the team.": "يسعدني أن أوصلك بفريقنا.",
   "Our team replies within one business day.": "يردّ فريقنا خلال يوم عمل واحد.",
-  "Send a message": "أرسل رسالة",
+  "Send a message": "أرسل رسالتك",
   "Email {email}": "راسلنا على {email}",
   "Call {phone}": "اتصل بنا على {phone}",
   "Opening that for you now.": "جارٍ فتحه لك الآن.",
@@ -174,7 +174,7 @@ const chatbot: Record<string, string> = {
     "الملكية لك. بمجرد تسوية الدفعة النهائية، تنتقل الملكية الكاملة للشيفرة البرمجية والتصاميم وأي ملكية فكرية مخصصة إلى شركتك.",
   "We're always keen to meet good people. See our open roles on the careers page.":
     "يسعدنا دائمًا التعرّف على أصحاب الكفاءات. اطّلع على الوظائف المتاحة في صفحة الوظائف.",
-  "See open roles": "عرض الوظائف المتاحة",
+  "See open roles": "استعرض الوظائف المتاحة",
   "Questions about **{service}**?": "لديك أسئلة حول **{service}**؟",
   "I'm not sure about that one, but I can point you the right way. What would you like to do?":
     "لست متأكدًا من الإجابة عن هذا السؤال، لكن يمكنني توجيهك إلى المكان الصحيح. ماذا تودّ أن تفعل؟",

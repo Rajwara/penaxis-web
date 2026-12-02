@@ -1,1 +1,55 @@
 /* Arabic (RTL) fixes: Industries page, FAQ sections and the FAQs page. Loaded only on /ar pages. */
+
+/* ---- Banner (NxHero) + industry search ---- */
+html[dir="rtl"] .nx-prompt { padding: 8px 30px 8px 8px; }
+html[dir="rtl"] .nx-search .nx-prompt { padding-left: 8px; padding-right: 22px; }
+html[dir="rtl"] .nx-search-ico { margin-right: 0; margin-left: 10px; }
+html[dir="rtl"] .nx-prompt button.nx-search-btn { padding: 0.4rem 1.35rem 0.4rem 0.4rem; }
+html[dir="rtl"] .nx-queries { padding-left: 0; padding-right: 30px; }
+html[dir="rtl"] .nx-queries span { margin-right: 0; margin-left: 6px; }
+html[dir="rtl"] .nx-suggest { text-align: right; }
+html[dir="rtl"] .nx-suggest-group,
+html[dir="rtl"] .nx-suggest-arrow { text-align: left; }
+html[dir="rtl"] .nx-suggest-none .nx-suggest-group { text-align: right; }
+/* "➚" arrows point up-left in RTL */
+html[dir="rtl"] .nx-suggest-arrow { display: inline-block; transform: scaleX(-1); }
+@media (max-width: 800px) {
+  html[dir="rtl"] .nx-prompt { padding-right: 18px; }
+  html[dir="rtl"] .nx-search .nx-prompt { padding-right: 14px; }
+  html[dir="rtl"] .nx-queries { padding-right: 0; }
+  html[dir="rtl"] .nx-suggest-group { text-align: right; }
+}
+
+/* ---- Capability grid + section lines ---- */
+html[dir="rtl"] .nx-lines::before { left: auto; right: 35%; }
+html[dir="rtl"] .nx-lines::after { left: auto; right: 73%; }
+html[dir="rtl"] .nx-waves { right: auto; left: 0; transform: scaleX(-1); }
+
+/* ---- Angled marquee ribbons: keep the looping track left-to-right (the
+   -50% loop needs it) and run the purple ribbon the Arabic reading way. ---- */
+html[dir="rtl"] .nx-ribbon { direction: ltr; }
+html[dir="rtl"] .nx-r1 .nx-track { animation-direction: reverse; }
+html[dir="rtl"] .nx-r2 .nx-track { animation-direction: normal; }
+
+/* ---- Industries showcase ---- */
+html[dir="rtl"] .isc-head {
+  margin: 0 max(0px, calc((100vw - 1232px) / 2 - 70px)) 50px 0 !important;
+  text-align: right;
+}
+@media (max-width: 991px) { html[dir="rtl"] .isc-head { margin-right: 0 !important; } }
+html[dir="rtl"] .isc-item:hover .isc-item-more .hv2-btn-icon { transform: rotate(-45deg); }
+
+/* ---- Featured case studies slider: the bar fills from the right ---- */
+html[dir="rtl"] .ics-progress span { transform-origin: right; }
+
+/* ---- Geographical coverage: "go" arrow points up-left ---- */
+html[dir="rtl"] .geo-link svg { transform: scaleX(-1); }
+html[dir="rtl"] .geo-card:hover .geo-link svg { transform: translate(-2px, -2px) scaleX(-1); }
+
+/* ---- FAQ sections ---- */
+html[dir="rtl"] .fq-q { text-align: right; line-height: 1.4; }
+html[dir="rtl"] .fq-js .fq-sub-track { transform: translateX(100%); }
+html[dir="rtl"] .fq-js .fq-top.in .fq-sub-track { transform: none; }
+/* whole-word reveal: give joined Arabic letters room inside the clipped word */
+html[dir="rtl"] .fq-word { padding-bottom: .08em; }
+html[dir="rtl"] .isc .isc-title { line-height: 1.25; }

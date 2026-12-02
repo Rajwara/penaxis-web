@@ -1,1 +1,72 @@
 /* Arabic (RTL) fixes: Header menus, footer, quote/locator widgets, Let's work together CTA, shared buttons. Loaded only on /ar pages. */
+
+/* ---- Navbar ---- */
+/* The right capsule sits on the left edge in RTL: open the About dropdown
+   towards the page instead of off-screen. */
+html[dir="rtl"] .nav-about-pop { right: auto; left: 0; }
+html[dir="rtl"] .nav-cta-desktop { margin-left: 0; margin-right: 0.25rem; }
+html[dir="rtl"] .nav-mobile-sub { padding-left: 0; padding-right: 0.25rem; }
+
+/* ---- Pill buttons (PillButton / pillClass): label first, icon on the left ---- */
+html[dir="rtl"] .hv2-btn { padding-left: 0.4rem; padding-right: 1.35rem; }
+
+/* ---- Mega menus ---- */
+/* Diagonal "go" arrows point up-left. */
+html[dir="rtl"] .mega-panel :is(.mm-cta-icon, .mm-viewall, .svc-tag, .mm-intro-filter, .mm-item-arrow) svg { transform: scaleX(-1); }
+html[dir="rtl"] .mm-cta { padding: 0.35rem 1.15rem 0.35rem 0.35rem; }
+html[dir="rtl"] .mm-cta:hover .mm-cta-icon { transform: rotate(-45deg); }
+html[dir="rtl"] .mm-viewall:hover svg { transform: scaleX(-1) translate(2px, -2px); }
+html[dir="rtl"] .mega-panel .svc-tag:hover svg,
+html[dir="rtl"] .mm-intro-filter:hover svg { transform: scaleX(-1) translate(1px, -1px); }
+html[dir="rtl"] .mm-item-arrow { right: auto; left: 1rem; }
+html[dir="rtl"] .mm-item:hover .mm-item-arrow { transform: scaleX(-1) translate(2px, -2px); }
+html[dir="rtl"] .mm-links a svg { transform: scaleX(-1) translateX(-4px); }
+html[dir="rtl"] .mm-links a:hover svg { transform: scaleX(-1); }
+/* Industries panel: divider and hover nudge on the mirrored side. */
+html[dir="rtl"] .im-intro { border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+html[dir="rtl"] .im-links a { transition: color .2s, padding-right .25s; }
+html[dir="rtl"] .im-links a:hover { padding-left: 0; padding-right: 4px; }
+/* Arabic headings need a little more line height in the menu titles. */
+html[lang="ar"] :is(.mm-title, .im-title, .mm-svc-title, .im-group-title, .mm-work-title) { line-height: 1.25; }
+
+/* ---- Footer ---- */
+html[dir="rtl"] .ft-social + .ft-social { border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.12); }
+html[dir="rtl"] .ft-social > svg { transform: scaleX(-1); }
+@media (max-width: 1023px) {
+  html[dir="rtl"] .ft-social:nth-child(3) { border-right: 0; }
+}
+
+/* ---- Let's work together (HomeV2Cta) ---- */
+/* The marquee is moved by JS in px towards the left: keep its track LTR. */
+html[dir="rtl"] .hv2q-marquee { direction: ltr; }
+html[dir="rtl"] .hv2q-marquee .hv2q-values-text { direction: rtl; }
+/* Columns are mirrored, so contacts slide in from the right and the form from the left. */
+html[dir="rtl"] .hv2q-slide.is-left { transform: translate3d(160px, 0, 0); }
+html[dir="rtl"] .hv2q-slide.is-right { transform: translate3d(-160px, 0, 0); }
+html[dir="rtl"] .hv2q-slide.in-view { transform: translate3d(0, 0, 0); }
+html[dir="rtl"] .hv2q-avatar { margin-right: 0; margin-left: -0.75rem; }
+html[dir="rtl"] .hv2q-avatar.is-logo { margin-right: 0; margin-left: 0.25rem; }
+html[dir="rtl"] .hv2q-input.is-select { padding-right: 1.5rem; padding-left: 44px; background-position: left 18px center; }
+html[dir="rtl"] .hv2q-input[type="email"],
+html[dir="rtl"] .hv2q-input[type="tel"] { text-align: right; }
+
+/* ---- Contact method dropdown ---- */
+html[dir="rtl"] .cms-trigger { text-align: right; padding: 0 16px 0 14px; }
+
+/* ---- Quick Quote ---- */
+html[dir="rtl"] .qq-close { right: auto; left: 1.25rem; }
+html[dir="rtl"] .qq-field input[type="email"],
+html[dir="rtl"] .qq-field input[type="tel"] { text-align: right; }
+
+/* ---- Store locator ---- */
+html[dir="rtl"] .sl-copy-all { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .sl-copy { margin: -4px 4px -4px -4px; }
+html[dir="rtl"] .sl-ltr { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+/* ---- Engagement enquiry form ---- */
+html[dir="rtl"] .ef-select { padding-right: 16px; padding-left: 40px; background-position: left 14px center; }
+html[dir="rtl"] .ef-input[type="email"],
+html[dir="rtl"] .ef-input[type="tel"],
+html[dir="rtl"] .ef-input[type="url"] { text-align: right; }
+/* Off-screen honeypot: push it right (not left) so it never adds a horizontal scrollbar in RTL. */
+html[dir="rtl"] .ef-honey { left: auto; right: -9999px; }
