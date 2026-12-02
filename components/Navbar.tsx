@@ -10,6 +10,8 @@ import IndustriesMegaMenu from "./IndustriesMegaMenu";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import ServicesMegaMenu from "./ServicesMegaMenu";
 import CaseStudiesMegaMenu from "./CaseStudiesMegaMenu";
+import LanguageSwitch from "./i18n/LanguageSwitch";
+import { useT, useHref } from "./i18n/LocaleProvider";
 
 const LOGO_FULL_LIGHT = "/images/logo/penaxis-logo-purple.png"; // light nav surface
 const LOGO_FULL_DARK = "/images/logo/penaxis-logo-color-dark.png"; // dark nav surface: colour logo, "axis" in white
@@ -54,6 +56,8 @@ const MOBILE_SUBMENUS: Record<string, { items: { label: string; href: string }[]
 };
 
 export default function Navbar() {
+  const t = useT();
+  const loc = useHref();
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -150,7 +154,7 @@ export default function Navbar() {
               item.href ? (
                 <a
                   key={item.href + item.label}
-                  href={item.href}
+                  href={loc(item.href)}
                   onMouseEnter={() => {
                     setHoverIdx(i);
                     if (item.label === "Industries") openMenu("industries");
@@ -172,12 +176,12 @@ export default function Navbar() {
                       : ""
                   } ${isDark ? "hover:text-white" : "hover:text-violet-700"}`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
               ) : (
                 <button
                   type="button"
-                  key={item.label}
+                  key={t(item.label)}
                   onMouseEnter={() => {
                     setHoverIdx(i);
                     if (item.label === "Services") openMenu("services");
@@ -194,7 +198,7 @@ export default function Navbar() {
                       : ""
                   } ${isDark ? "hover:text-white" : "hover:text-violet-700"}`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               )
             )}
@@ -315,12 +319,12 @@ export default function Navbar() {
                 }}
               >
                 <a
-                  href={item.href}
+                  href={loc(item.href)}
                   className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                     hoverIdx === 100 + i ? (isDark ? "bg-white/10" : "bg-ink/[0.06]") : ""
                   } ${isDark ? "hover:text-white" : "hover:text-violet-700"}`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
 
                 {item.children && (
@@ -334,7 +338,7 @@ export default function Navbar() {
                     <ul className="nav-about-dropdown">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <a href={child.href}>{child.label}</a>
+                          <a href={loc(child.href)}>{t(child.label)}</a>
                         </li>
                       ))}
                     </ul>
@@ -342,11 +346,12 @@ export default function Navbar() {
                 )}
               </div>
             ))}
+            <LanguageSwitch dark={isDark} className="mx-1" />
             <a
-              href={navCta.href}
+              href={loc(navCta.href)}
               className="btn-grad ml-1 px-5 py-2.5 text-sm"
             >
-              {navCta.label}
+              {t(navCta.label)}
             </a>
           </div>
         </div>
@@ -420,12 +425,12 @@ export default function Navbar() {
               return (
                 <a
                   key={item.href + item.label}
-                  href={item.href}
+                  href={loc(item.href)}
                   onClick={() => setMobileOpen(false)}
                   className="font-display text-4xl font-medium py-3 border-b border-white/10 transition-colors hover:text-volt"
                   style={{ transitionDelay: mobileOpen ? `${i * 40}ms` : "0ms" }}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
               );
             }
@@ -442,7 +447,7 @@ export default function Navbar() {
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 py-3 font-display text-4xl font-medium transition-colors hover:text-volt"
                 >
-                  {item.label}
+                  {t(item.label)}
                   <svg
                     viewBox="0 0 24 24"
                     width="22"
@@ -466,11 +471,11 @@ export default function Navbar() {
                     {submenu.items.map((sub) => (
                       <li key={sub.href}>
                         <a
-                          href={sub.href}
+                          href={loc(sub.href)}
                           onClick={() => setMobileOpen(false)}
                           className="block py-2 text-base text-white/70 hover:text-volt transition-colors"
                         >
-                          {sub.label}
+                          {t(sub.label)}
                         </a>
                       </li>
                     ))}
@@ -480,12 +485,13 @@ export default function Navbar() {
             );
           })}
           <a
-            href={navCta.href}
+            href={loc(navCta.href)}
             onClick={() => setMobileOpen(false)}
             className="btn-grad mt-8 text-base px-6 py-4"
           >
-            {navCta.label}
+            {t(navCta.label)}
           </a>
+          <LanguageSwitch dark className="mt-6 self-start" />
         </nav>
       </div>
     </>

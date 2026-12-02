@@ -7,7 +7,8 @@ import type { ChatbotData } from "./widget";
 
 // Trimmed, real site data for the chatbot (kept small for the browser bundle).
 // caseStudies already hides illustrative drafts at launch.
-export function chatbotData(): ChatbotData {
+export function chatbotData(lang: "en" | "ar" = "en"): ChatbotData {
+  void lang; // Arabic chatbot copy: see widget.ts
   const pages = [...industries, ...moreIndustries];
   return {
     services: services.map((s) => ({ slug: s.slug, title: s.title, desc: s.short, included: SERVICE_TAGS[s.slug] ?? [] })),

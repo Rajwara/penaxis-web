@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import { allowIndexing } from "@/lib/indexing.mjs";
 // import CuboidLoader from "@/components/CuboidLoader"; // temporarily disabled per client request
 // import CookieConsent from "@/components/CookieConsent"; // temporarily disabled per client request
@@ -8,6 +8,7 @@ import QuickQuote from "@/components/QuickQuote";
 import StoreLocator from "@/components/StoreLocator";
 import Chatbot from "@/components/chatbot/Chatbot";
 import { chatbotData } from "@/components/chatbot/data";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 
 export const metadata: Metadata = {
   title: "Penaxis | AI, Software Development & Growth Agency",
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     : { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: {
     canonical: "/",
+    languages: { en: "/", ar: "/ar" },
   },
   openGraph: {
     title: "Penaxis | AI, Software Development & Growth Agency",
@@ -67,11 +69,13 @@ export default function RootLayout({
         />
         {/* CuboidLoader temporarily disabled per client request — re-enable by uncommenting */}
         {/* <CuboidLoader /> */}
-        {children}
-        <ScrollToTop />
-        <QuickQuote />
-        <StoreLocator />
-        <Chatbot data={chatbotData()} />
+        <LocaleProvider lang="en">
+          {children}
+          <ScrollToTop />
+          <QuickQuote />
+          <StoreLocator />
+          <Chatbot data={chatbotData()} />
+        </LocaleProvider>
         {/* CookieConsent temporarily disabled per client request — re-enable by uncommenting this and the import above */}
         {/* <CookieConsent /> */}
       </body>

@@ -13567,3 +13567,12 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .isc-content .isc-item-more.hv2-btn { align-self: flex-start; margin-top: 8px; color: #000; font-size: 16px; padding-top: .3rem; padding-bottom: .3rem; }
 .isc-item:hover .isc-item-more .hv2-btn-icon { transform: rotate(45deg); }
 @media (max-width: 767px) { .isc-content .isc-item-more.hv2-btn { display: inline-flex; font-size: 15px; } }
+
+/* EN | العربية language switch (header) */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.7); }
+.lang-switch.is-dark { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+.lang-switch-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 30px; padding: 0 12px; border-radius: 999px; font-family: var(--font-body); font-size: 13px; font-weight: 600; line-height: 1; color: inherit; opacity: .6; text-decoration: none; transition: opacity .2s ease, background-color .2s ease, color .2s ease; }
+.lang-switch-opt[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Wix Madefor Display Variable", sans-serif; font-size: 14px; }
+a.lang-switch-opt:hover { opacity: 1; }
+.lang-switch-opt.is-active { opacity: 1; background: #111; color: #fff; }
+.lang-switch.is-dark .lang-switch-opt.is-active { background: #fff; color: #111; }
