@@ -13639,3 +13639,9 @@ html[dir="rtl"] .nav-msub-list { margin-left: 0; margin-right: 0.25rem; padding-
 @media (max-width: 767px) {
   .hv2c-item .hv2c-card { height: auto; min-height: 30rem; padding-bottom: 6.5rem; }
 }
+
+/* Phones: slim "Let's chat" tab so it fits inside the 20px page gutter and
+   no longer covers the first letters of text. */
+@media (max-width: 767px) {
+  .qq-tab, .qq-tab:hover { padding: 0.75rem 0.12rem; font-size: 0.62rem; letter-spacing: 0.04em; line-height: 1; border-radius: 0 8px 8px 0; }
+}
