@@ -11,6 +11,7 @@ import { services } from "@/lib/data";
 import HomeV2Cta from "./HomeV2Cta";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { getSubService } from "@/lib/subServices";
 
 // Single service page: About-page banner, Why us, Our process, Key benefits,
 // case studies slider, FAQs (from the FAQs page: this service's questions
@@ -58,17 +59,23 @@ function splitArabicTitle(title: string): [string, string] {
 
 const GENERAL_FAQ = ["Who owns the code and IP once the project is done?", "Do you offer support after launch?", "How do you communicate during a project?", "How are payments structured?"];
 
-export default function ServiceDetail({ slug }: { slug: string }) {
+// `sub`: a sub-service page (/services/<slug>/<sub>) in the same layout, with
+// its own banner text, benefits, FAQs and case studies. Images come from the
+// page (sub-service images when uploaded, otherwise the parent's).
+export default function ServiceDetail({ slug, sub, bannerImage, faqImage }: { slug: string; sub?: string; bannerImage?: string; faqImage?: string }) {
   const t = useT();
   const lang = useLang();
   const index = services.findIndex((s) => s.slug === slug);
   const service = services[index];
-  if (!service) return null;
+  const subService = sub ? getSubService(slug, sub) : undefined;
+  if (!service || (sub && !subService)) return null;
+  const pageTitle = subService?.title ?? service.title;
 
   const all = FAQ.flatMap((t) => t.items);
   const own = all.filter((f) => f.link?.href === `/services/${service.slug}`);
   const general = GENERAL_FAQ.map((q) => all.find((f) => f.q === q)).filter((f): f is (typeof all)[number] => !!f);
-  const faqs = [...own, ...general.filter((g) => !own.includes(g))].map((f) => ({
+  const ownFaqs = subService ? subService.faqs.map((f) => ({ q: f.q, a: f.a })) : own;
+  const faqs = [...ownFaqs, ...general.filter((g) => !ownFaqs.some((o) => o.q === g.q))].map((f: { q: string; a: string; link?: { href: string; label: string } }) => ({
     ...f,
     q: t(f.q),
     a: t(f.a),
@@ -77,30 +84,30 @@ export default function ServiceDetail({ slug }: { slug: string }) {
   }));
 
   // Split the title over the banner's two lines ("Fractional Sales &" / "Growth").
-  const amp = service.title.lastIndexOf(" & ");
-  const sp = service.title.lastIndexOf(" ");
+  const amp = pageTitle.lastIndexOf(" & ");
+  const sp = pageTitle.lastIndexOf(" ");
   const titleLines: [string, string] =
     lang === "ar"
-      ? splitArabicTitle(t(service.title))
-      : amp > 0 ? [service.title.slice(0, amp + 2), service.title.slice(amp + 3)] : [service.title.slice(0, sp), service.title.slice(sp + 1)];
+      ? splitArabicTitle(t(pageTitle))
+      : amp > 0 ? [pageTitle.slice(0, amp + 2), pageTitle.slice(amp + 3)] : sp > 0 ? [pageTitle.slice(0, sp), pageTitle.slice(sp + 1)] : [pageTitle, ""];
 
   return (
     <>
       {/* Same banner as the About page (AboutHeroBanner), as-is */}
-      <AboutHeroBanner label="Our services" line1={titleLines[0]} line2={titleLines[1]} text={service.short} bg={SERVICE_BANNER[service.slug]} pill={false} />
+      <AboutHeroBanner label={subService ? service.title : "Our services"} line1={titleLines[0]} line2={titleLines[1]} text={subService?.short ?? service.short} bg={bannerImage ?? SERVICE_BANNER[service.slug]} pill={false} />
 
 
       {/* Why us */}
-      <ServiceWhyUs serviceTitle={service.title} />
+      <ServiceWhyUs serviceTitle={pageTitle} />
 
       {/* Our process */}
       <ServiceOurProcess />
 
       {/* Our initiative: key benefits and outcomes */}
-      <ServiceBenefits slug={service.slug} serviceTitle={service.title} />
+      <ServiceBenefits slug={service.slug} serviceTitle={pageTitle} items={subService?.benefits} />
 
       {/* Case studies slider (last section before the FAQs) */}
-      <ServiceCaseSlider slug={service.slug} serviceTitle={service.title} />
+      <ServiceCaseSlider slug={service.slug} serviceTitle={pageTitle} subService={subService?.title} />
 
       {/* FAQs (FAQs page design, numbered) */}
       <div className="fq-solo">
@@ -108,15 +115,15 @@ export default function ServiceDetail({ slug }: { slug: string }) {
           nav={false}
           numbered
           heading={t("Everything you need to know.")}
-          image={SERVICE_FAQ_IMAGE[service.slug] ?? (("listImage" in service && service.listImage) || service.heroImage)}
-          topics={[{ id: "service-faq", title: t("{service} FAQs", { service: t(service.title) }), items: faqs }]}
+          image={faqImage ?? SERVICE_FAQ_IMAGE[service.slug] ?? (("listImage" in service && service.listImage) || service.heroImage)}
+          topics={[{ id: "service-faq", title: t("{service} FAQs", { service: t(pageTitle) }), items: faqs }]}
         />
       </div>
 
       {/* CTA & enquiry form (same as the Industries page), service pre-selected */}
       <div id="enquiry" className="hv2-page svc-cta-wrap">
         <HomeV2Cta
-          source={`Service page — ${service.title}`}
+          source={`Service page — ${pageTitle}`}
           eyebrow={t("Let’s build what’s next")}
           heading={t("Your Industry. Your Challenges. Our Expertise.")}
           intro={t("Whether you’re modernizing an established business, building a new digital product or exploring the possibilities of AI, we’re here to help you take the next step.")}

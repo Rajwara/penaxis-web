@@ -3,7 +3,7 @@
 import { services } from "@/lib/data";
 import MegaShell from "./MegaShell";
 import { useT, useHref } from "./i18n/LocaleProvider";
-import { SERVICE_MENU_TEXT, SERVICE_TAGS } from "@/lib/serviceTags";
+import { SERVICE_MENU_TEXT, SERVICE_TAGS, subServiceHref } from "@/lib/serviceTags";
 
 // Services mega menu: shared MegaShell layout (black intro panel + white
 // area) with Penaxis's 4 services as cards: icon + title (links to the
@@ -57,7 +57,7 @@ export default function ServicesMegaMenu() {
             <ul className="mm-svc-tags">
               {(SERVICE_TAGS[s.slug] ?? []).map((t) => (
                 <li key={t}>
-                  <a href={loc(`/services/${s.slug}`)} className="svc-tag">
+                  <a href={loc(subServiceHref(s.slug, t))} className="svc-tag">
                     {tr(t)}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                   </a>

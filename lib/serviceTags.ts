@@ -14,3 +14,27 @@ export const SERVICE_MENU_TEXT: Record<string, string> = {
   "sales-growth": "Helping businesses acquire customers, build pipelines and scale revenue.",
   "web-crm-software": "Engineering scalable digital platforms and business software.",
 };
+
+// URL segment for each sub-service tag: /services/<service>/<slug>.
+export const SERVICE_TAG_SLUGS: Record<string, string> = {
+  "SaaS & MVP Development": "saas-mvp-development",
+  "LLM & RAG Solutions": "llm-rag-solutions",
+  "AI Agents & Copilots": "ai-agents-copilots",
+  "AI Chatbots & Voice Agents": "ai-chatbots-voice-agents",
+  "AI & Workflow Automation": "ai-workflow-automation",
+  "Business Process Consulting": "business-process-consulting",
+  "Data & Business Intelligence": "data-business-intelligence",
+  "Systems & API Integration": "systems-api-integration",
+  "Fractional Sales & Lead Generation": "fractional-sales-lead-generation",
+  "Social Media Marketing": "social-media-marketing",
+  "Performance Marketing": "performance-marketing",
+  "SEO, AEO & GEO": "seo-aeo-geo",
+  "Web & E-Commerce Development": "web-ecommerce-development",
+  "CRM & ERP Solutions": "crm-erp-solutions",
+  "Custom Software Development": "custom-software-development",
+  "Mobile App Development": "mobile-app-development",
+};
+
+/** Page for a sub-service tag (the service page if the tag has no page). */
+export const subServiceHref = (service: string, tag: string) =>
+  SERVICE_TAG_SLUGS[tag] ? `/services/${service}/${SERVICE_TAG_SLUGS[tag]}` : `/services/${service}`;

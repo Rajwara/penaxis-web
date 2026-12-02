@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services, caseStudies, insights, industries, slugify } from "@/lib/data";
+import { SUB_SERVICES } from "@/lib/subServices";
 
 const BASE_URL = "https://www.penaxis.com";
 
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const subServiceRoutes: MetadataRoute.Sitemap = SUB_SERVICES.map((s) => ({
+    url: `${BASE_URL}/services/${s.parent}/${s.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((study) => ({
     url: `${BASE_URL}/case-studies/${study.slug}`,
     changeFrequency: "monthly",
@@ -45,5 +52,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...caseStudyRoutes, ...insightRoutes, ...industryRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...subServiceRoutes, ...caseStudyRoutes, ...insightRoutes, ...industryRoutes];
 }

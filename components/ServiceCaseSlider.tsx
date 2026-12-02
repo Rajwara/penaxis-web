@@ -27,9 +27,12 @@ const toCard = (c: Study): SliderCard => ({
 });
 
 
-export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string; serviceTitle: string }) {
-  // caseStudies is already ordered real projects first
-  const own = caseStudies.filter((c) => (CASE_STUDY_SERVICES[c.slug] ?? []).includes(slug));
+export default function ServiceCaseSlider({ slug, serviceTitle, subService }: { slug: string; serviceTitle: string; subService?: string }) {
+  // caseStudies is already ordered real projects first. On a sub-service
+  // page, projects tagged with that sub-service.
+  const own = subService
+    ? caseStudies.filter((c) => (c.subServices as string[]).includes(subService))
+    : caseStudies.filter((c) => (CASE_STUDY_SERVICES[c.slug] ?? []).includes(slug));
   const topUp = own.length >= 3 ? [] : caseStudies.filter((c) => !own.includes(c) && c.status === "delivered").slice(0, 4 - own.length);
   const studies = [...own, ...topUp].slice(0, 8);
   const isOwn = topUp.length === 0;

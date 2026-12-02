@@ -39,9 +39,9 @@ const ICONS = [
   <><path key="d1" d="M3 20h18" /><path key="d2" d="M5 16l5-5 3 3 6-7" /><path key="d3" d="M15 7h4v4" /></>,
 ];
 
-export default function ServiceBenefits({ slug, serviceTitle }: { slug: string; serviceTitle: string }) {
+export default function ServiceBenefits({ slug, serviceTitle, items: own }: { slug: string; serviceTitle: string; items?: { title: string; text: string }[] }) {
   const t = useT();
-  const items = BENEFITS[slug];
+  const items = own ?? BENEFITS[slug];
   if (!items) return null;
   return (
     <section className="sbn" aria-labelledby="sbn-title">

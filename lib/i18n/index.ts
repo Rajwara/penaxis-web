@@ -36,7 +36,7 @@ export function translateWith(dict: Dict | null | undefined, text: string | unde
 // links to anything else (careers, policies, single industry pages for now)
 // keep the English URL.
 const AR_EXACT = new Set(["/", "/services", "/industries", "/who-we-are", "/game-changers", "/contact-us", "/faqs", "/case-studies", "/blog"]);
-const AR_PREFIXES = ["/services/", "/case-studies/", "/blog/"];
+const AR_PREFIXES = ["/services/", "/case-studies/", "/blog/"]; // includes /services/<service>/<sub-service>
 
 const splitHref = (href: string) => {
   const m = href.match(/^([^?#]*)(.*)$/);
