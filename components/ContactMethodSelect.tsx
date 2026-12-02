@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useT } from "./i18n/LocaleProvider";
 
 // Custom dropdown for "Preferred way to contact" (the native <select> list
 // can't be styled). Rounded trigger, a white panel with an icon per option,
@@ -35,6 +36,9 @@ function Icon({ name }: { name: string }) {
 type Props = { options: string[]; value: string; onChange: (v: string) => void; placeholder?: string; name?: string; labelId?: string };
 
 export default function ContactMethodSelect({ options, value, onChange, placeholder = "Select an option", name, labelId }: Props) {
+  // Options/values stay English (they are what the form submits); only the
+  // displayed labels are translated.
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
   const [active, setActive] = useState(Math.max(0, options.indexOf(value)));
@@ -118,7 +122,7 @@ export default function ContactMethodSelect({ options, value, onChange, placehol
       >
         <span className={`cms-value${value ? "" : " is-placeholder"}`}>
           {value && <Icon name={value} />}
-          {value || placeholder}
+          {value ? t(value) : t(placeholder)}
         </span>
         <svg className="cms-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
@@ -140,7 +144,7 @@ export default function ContactMethodSelect({ options, value, onChange, placehol
             <span className="cms-icon">
               <Icon name={o} />
             </span>
-            <span className="cms-label">{o}</span>
+            <span className="cms-label">{t(o)}</span>
             {value === o && (
               <svg className="cms-tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 13l4 4L19 7" />

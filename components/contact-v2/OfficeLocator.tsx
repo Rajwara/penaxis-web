@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 import { OFFICES } from "./offices";
 import s from "./locator.module.css";
+import { useT } from "@/components/i18n/LocaleProvider";
 // Same fonts as the supplied store-locator section (self-hosted, used only here).
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/space-grotesk/index.css";
@@ -15,13 +16,18 @@ import "@fontsource-variable/space-grotesk/index.css";
 // left out because the site has no office hours to show.
 
 // Leaflet needs the browser, so the map is only rendered client-side
+function MapLoading() {
+  const t = useT();
+  return (
+    <div className={s.mapBox}>
+      <div className={s.mapLoading}>{t("Loading map…")}</div>
+    </div>
+  );
+}
+
 const OfficeMap = dynamic(() => import("./OfficeMap"), {
   ssr: false,
-  loading: () => (
-    <div className={s.mapBox}>
-      <div className={s.mapLoading}>Loading map…</div>
-    </div>
-  ),
+  loading: () => <MapLoading />,
 });
 
 export default function OfficeLocator() {
@@ -29,6 +35,7 @@ export default function OfficeLocator() {
   // (head office) is selected to start with.
   const [selected, setSelected] = useState<string | null>(OFFICES[0]?.id ?? null);
   const mapTop = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   const select = useCallback((id: string | null) => setSelected(id), []);
 
@@ -36,14 +43,14 @@ export default function OfficeLocator() {
     <section className={`${s.page} ${s.locator}`} aria-labelledby="cv2-offices-title">
       <div className={s.head}>
         <div>
-          <span className={s.label}>Our offices</span>
-          <h2 id="cv2-offices-title">Find us</h2>
+          <span className={s.label}>{t("Our offices")}</span>
+          <h2 id="cv2-offices-title">{t("Find us")}</h2>
         </div>
-        <p>Strategy, delivery and engineering from our Lahore head office, with client partnerships across the Gulf from Dubai.</p>
+        <p>{t("Strategy, delivery and engineering from our Lahore head office, with client partnerships across the Gulf from Dubai.")}</p>
       </div>
 
       <div className={s.mapWrap} ref={mapTop}>
-        <div className={s.filterBar} data-filter-bar role="tablist" aria-label="Choose an office">
+        <div className={s.filterBar} data-filter-bar role="tablist" aria-label={t("Choose an office")}>
           {OFFICES.map((o) => (
             <button
               key={o.id}
@@ -53,7 +60,7 @@ export default function OfficeLocator() {
               className={`${s.tab} ${selected === o.id ? s.tabOn : ""}`}
               onClick={() => setSelected(o.id)}
             >
-              {o.name}
+              {t(o.name)}
             </button>
           ))}
         </div>

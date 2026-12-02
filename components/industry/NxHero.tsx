@@ -1,5 +1,8 @@
-import Link from "next/link";
+"use client";
+
+import Link from "@/components/i18n/LocaleLink";
 import type { ReactNode } from "react";
+import { useHref, useT } from "@/components/i18n/LocaleProvider";
 
 // Hero banner from the supplied neuro-home4 layout: dark 6-tile image
 // collage with a centred title, intro, frosted "describe what you want to
@@ -32,7 +35,15 @@ type Props = {
   chips: { label: string; href: string }[];
 };
 
+/** Translated text for server pages that pass JSX (e.g. a title with a <br />). */
+export function NxT({ k }: { k: string }) {
+  const t = useT();
+  return <>{t(k)}</>;
+}
+
 export default function NxHero({ eyebrow, title, text, search, chipsLabel = "Popular services:", chips }: Props) {
+  const t = useT();
+  const loc = useHref();
   return (
     <section className="nx-hero" data-nav-theme="dark">
       <div className="nx-collage" aria-hidden="true">
@@ -49,19 +60,19 @@ export default function NxHero({ eyebrow, title, text, search, chipsLabel = "Pop
         {/* eslint-enable @next/next/no-img-element */}
       </div>
       <div className="nx-hero-content">
-        {eyebrow && <span className="nx-label nx-hero-eyebrow">{eyebrow}</span>}
-        <h1 className="nx-h1">{title}</h1>
-        <p>{text}</p>
+        {eyebrow && <span className="nx-label nx-hero-eyebrow">{t(eyebrow)}</span>}
+        <h1 className="nx-h1">{typeof title === "string" ? t(title) : title}</h1>
+        <p>{t(text)}</p>
         {search ?? (
-          <form className="nx-prompt" action="/contact-us" method="get">
-            <input type="text" name="project" placeholder="Describe what you want to build" aria-label="Describe what you want to build" />
-            <button type="submit">➚ Get started</button>
+          <form className="nx-prompt" action={loc("/contact-us")} method="get">
+            <input type="text" name="project" placeholder={t("Describe what you want to build")} aria-label={t("Describe what you want to build")} />
+            <button type="submit">{t("➚ Get started")}</button>
           </form>
         )}
         <div className="nx-queries">
-          <span>{chipsLabel}</span>
+          <span>{t(chipsLabel)}</span>
           {chips.map((c) => (
-            <Link key={c.label} href={c.href}>{c.label}</Link>
+            <Link key={c.label} href={c.href}>{t(c.label)}</Link>
           ))}
         </div>
       </div>

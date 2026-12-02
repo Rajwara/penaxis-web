@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/LocaleLink";
 import { useEffect, useRef, useState } from "react";
 import { industries, slugify } from "@/lib/data";
 import { moreIndustries } from "@/lib/industriesMore";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import { industryImageForLabel } from "@/lib/industryImages";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 
 
 // /industries "showcase" gallery, ported from the supplied
@@ -78,6 +80,9 @@ function Chevron() {
 }
 
 export default function IndustryShowcase() {
+  const t = useT();
+  const lang = useLang();
+  const title = t(TITLE);
   const [cols, setCols] = useState(4);
   const [shown, setShown] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -147,13 +152,13 @@ export default function IndustryShowcase() {
     <section ref={sectionRef} id="all-industries" className="isc-section" aria-labelledby="isc-title">
       <div ref={boxRef} className={`isc${expanded ? " is-expanded" : ""}`} data-nav-theme="dark" style={expanded && fullH ? { height: fullH } : undefined}>
         <div className="isc-head">
-          <span className="isc-sub">industries we empower</span>
-          <h2 ref={titleRef} id="isc-title" className={`isc-title${shown ? " is-visible" : ""}`} aria-label={TITLE}>
-            {TITLE.split(" ").map((w, wi) => (
+          <span className="isc-sub">{t("industries we empower")}</span>
+          <h2 ref={titleRef} id="isc-title" className={`isc-title${shown ? " is-visible" : ""}`} aria-label={title}>
+            {title.split(" ").map((w, wi) => (
               <span key={wi}>
                 {wi > 0 && " "}
                 <span className="isc-word" aria-hidden="true">
-                  {[...w].map((ch, ci) => (
+                  {animUnits(w, lang).map((ch, ci) => (
                     <span key={ci} className="isc-letter" style={{ transitionDelay: `${(li++ * 0.03).toFixed(2)}s` }}>
                       {ch}
                     </span>
@@ -162,7 +167,7 @@ export default function IndustryShowcase() {
               </span>
             ))}
           </h2>
-          <p className="isc-intro">{INTRO}</p>
+          <p className="isc-intro">{t(INTRO)}</p>
         </div>
 
         <div id="isc-gallery" className="isc-gallery" aria-live="polite">
@@ -178,9 +183,9 @@ export default function IndustryShowcase() {
                   </span>
                   <span className="isc-content">
                     <span className="isc-num">{it.num}</span>
-                    <span className="isc-item-title">{it.title}</span>
-                    <span className="isc-item-copy">{it.copy}</span>
-                    <span className={pillClass("light", "isc-item-more")} aria-hidden="true"><PillInner label="Explore industry" /></span>
+                    <span className="isc-item-title">{t(it.title)}</span>
+                    <span className="isc-item-copy">{t(it.copy)}</span>
+                    <span className={pillClass("light", "isc-item-more")} aria-hidden="true"><PillInner label={t("Explore industry")} /></span>
                   </span>
                 </Link>
                 );
@@ -191,12 +196,12 @@ export default function IndustryShowcase() {
 
         <div className="isc-fade" aria-hidden={expanded}>
           <button type="button" className={pillClass("light", "isc-more")} onClick={expand} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? -1 : undefined}>
-            <PillInner label="Load more industries" />
+            <PillInner label={t("Load more industries")} />
           </button>
         </div>
         <div className="isc-end" aria-hidden={!expanded}>
           <button type="button" className={pillClass("light", "isc-more is-up")} onClick={collapse} aria-expanded={expanded} aria-controls="isc-gallery" tabIndex={expanded ? undefined : -1}>
-            <PillInner label="Show fewer industries" />
+            <PillInner label={t("Show fewer industries")} />
           </button>
         </div>
       </div>

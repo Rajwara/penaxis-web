@@ -11,6 +11,7 @@ import {
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useT, useHref } from "@/components/i18n/LocaleProvider";
 
 // One reusable 3-step enquiry form for the three engagement models
 // (Project / Hourly / Team as a Service), from the engagement-forms spec,
@@ -55,7 +56,12 @@ export default function EngagementForm({
   variant?: "modal" | "page";
   onClose?: () => void;
 }) {
+  const t = useT();
+  const loc = useHref();
   const cfg = ENGAGEMENTS[model];
+  // Country field: the list shows translated names (Arabic pages), but the
+  // value checked and submitted is always the English name.
+  const countryEn = (v: string) => COUNTRIES.find((c) => c === v || t(c) === v) ?? "";
   const key = `penaxis-engagement-${model}`;
   const [step, setStep] = useState(0); // 0,1,2 = steps; 3 = success
   const [picked, setPicked] = useState<string[]>([]);
@@ -122,7 +128,7 @@ export default function EngagementForm({
       if (!EMAIL_RE.test(details.email.trim())) e.email = "Please enter a valid work email.";
       if (details.phone.trim() && !PHONE_RE.test(details.phone.trim())) e.phone = "Please enter a valid phone number, e.g. +971 50 000 0000.";
       if (details.website.trim() && !URL_RE.test(details.website.trim())) e.website = "Please enter a valid website, e.g. https://yourcompany.com.";
-      if (!COUNTRIES.includes(details.country)) e.country = "Please choose your country from the list.";
+      if (!countryEn(details.country)) e.country = "Please choose your country from the list.";
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -155,7 +161,7 @@ export default function EngagementForm({
       email: details.email.trim(),
       "Phone / WhatsApp": details.phone.trim(),
       "Company website": details.website.trim(),
-      Country: details.country,
+      Country: countryEn(details.country) || details.country,
       ...(cfg.discoveryCallOption ? { "Prefers a discovery call": details.discovery ? "Yes" : "No" } : {}),
       "Source page": origin,
       Referrer: document.referrer,
@@ -181,7 +187,7 @@ export default function EngagementForm({
       } catch {}
       go(3);
     } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setServerError(t(err instanceof Error ? err.message : "Something went wrong. Please try again."));
     } finally {
       setSending(false);
     }
@@ -202,13 +208,13 @@ export default function EngagementForm({
       case "radio":
         return (
           <fieldset key={f.name} className="ef-group">
-            <legend className="ef-label">{f.label}</legend>
+            <legend className="ef-label">{t(f.label)}</legend>
             <div className={`ef-radios cols-${f.cols ?? 1}`}>
               {f.options.map((o) => (
                 <label key={o} className={`ef-radio${values[f.name] === o ? " is-on" : ""}`}>
                   <input type="radio" name={id} value={o} checked={values[f.name] === o} onChange={() => setVal(f.name, o)} />
                   <span className="ef-dot" aria-hidden="true" />
-                  {o}
+                  {t(o)}
                 </label>
               ))}
             </div>
@@ -217,32 +223,32 @@ export default function EngagementForm({
       case "select":
         return (
           <div key={f.name} className="ef-group">
-            <label className="ef-label" htmlFor={id}>{f.label}</label>
+            <label className="ef-label" htmlFor={id}>{t(f.label)}</label>
             <select id={id} className="ef-input ef-select" value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)}>
-              <option value="">{f.placeholder}</option>
-              {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
+              <option value="">{t(f.placeholder)}</option>
+              {f.options.map((o) => <option key={o} value={o}>{t(o)}</option>)}
             </select>
           </div>
         );
       case "date":
         return (
           <div key={f.name} className="ef-group">
-            <label className="ef-label" htmlFor={id}>{f.label} <span className="ef-opt">(optional)</span></label>
+            <label className="ef-label" htmlFor={id}>{t(f.label)} <span className="ef-opt">{t("(optional)")}</span></label>
             <input id={id} type="date" min={today} className="ef-input" value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)} />
           </div>
         );
       case "text":
         return (
           <div key={f.name} className="ef-group">
-            <label className="ef-label" htmlFor={id}>{f.label}</label>
-            <input id={id} type="text" className="ef-input" placeholder={f.placeholder} value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)} />
+            <label className="ef-label" htmlFor={id}>{t(f.label)}</label>
+            <input id={id} type="text" className="ef-input" placeholder={t(f.placeholder)} value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)} />
           </div>
         );
       case "textarea":
         return (
           <div key={f.name} className={`ef-group${f.full ? " is-full" : ""}`}>
-            <label className="ef-label" htmlFor={id}>{f.label}</label>
-            <textarea id={id} rows={4} className="ef-input ef-textarea" placeholder={f.placeholder} value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)} />
+            <label className="ef-label" htmlFor={id}>{t(f.label)}</label>
+            <textarea id={id} rows={4} className="ef-input ef-textarea" placeholder={t(f.placeholder)} value={values[f.name] ?? ""} onChange={(e) => setVal(f.name, e.target.value)} />
           </div>
         );
       case "file":
@@ -250,20 +256,20 @@ export default function EngagementForm({
           <div key={f.name} className="ef-group is-full">
             <div className="ef-file">
               <div>
-                <span className="ef-file-title">+ {f.label}</span>
-                <span className="ef-file-hint">{f.hint}</span>
+                <span className="ef-file-title">+ {t(f.label)}</span>
+                <span className="ef-file-hint">{t(f.hint)}</span>
               </div>
               {file ? (
                 <span className="ef-file-chosen">
                   {file.name}
-                  <button type="button" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label={`Remove ${file.name}`}>×</button>
+                  <button type="button" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ""; }} aria-label={t("Remove {file}", { file: file.name })}>×</button>
                 </span>
               ) : (
-                <button type="button" className={pillClass("outline", "ef-browse")} onClick={() => fileRef.current?.click()}><PillInner label="Browse files" /></button>
+                <button type="button" className={pillClass("outline", "ef-browse")} onClick={() => fileRef.current?.click()}><PillInner label={t("Browse files")} /></button>
               )}
               <input ref={fileRef} type="file" accept={FILE_TYPES} hidden onChange={(e) => { setFile(e.target.files?.[0] ?? null); setErrors({}); }} />
             </div>
-            {errors.file && <p className="ef-error" role="alert">{errors.file}</p>}
+            {errors.file && <p className="ef-error" role="alert">{t(errors.file)}</p>}
           </div>
         );
     }
@@ -272,14 +278,14 @@ export default function EngagementForm({
   const input = (k: keyof Omit<Details, "discovery">, label: string, opts: { required?: boolean; type?: string; placeholder: string; auto?: string }) => (
     <div className="ef-group">
       <label className="ef-label" htmlFor={`ef-${model}-${k}`}>
-        {label}
+        {t(label)}
         {opts.required && <span aria-hidden="true"> *</span>}
       </label>
       <input
         id={`ef-${model}-${k}`}
         type={opts.type ?? "text"}
         className={`ef-input${errors[k] ? " is-invalid" : ""}`}
-        placeholder={opts.placeholder}
+        placeholder={t(opts.placeholder)}
         autoComplete={opts.auto}
         required={opts.required}
         aria-invalid={!!errors[k]}
@@ -287,16 +293,16 @@ export default function EngagementForm({
         value={details[k]}
         onChange={(e) => setDet(k, e.target.value)}
       />
-      {errors[k] && <p id={`ef-${model}-${k}-err`} className="ef-error">{errors[k]}</p>}
+      {errors[k] && <p id={`ef-${model}-${k}-err`} className="ef-error">{t(errors[k])}</p>}
     </div>
   );
 
   return (
     <div ref={topRef} className={`ef ef--${variant}`}>
       <div className="ef-top">
-        <p className="ef-crumb">Penaxis / {step === 3 ? "Enquiry received" : cfg.crumb}</p>
+        <p className="ef-crumb">Penaxis / {t(step === 3 ? "Enquiry received" : cfg.crumb)}</p>
         {onClose && (
-          <button type="button" className="ef-close" onClick={onClose} aria-label="Close">
+          <button type="button" className="ef-close" onClick={onClose} aria-label={t("Close")}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         )}
@@ -305,30 +311,30 @@ export default function EngagementForm({
       {step === 3 ? (
         <div className="ef-success" role="status">
           <span className="ef-success-icon"><Check /></span>
-          <h2 className="ef-title">Great things start with a conversation.</h2>
-          <p className="ef-intro">We&apos;ve received your enquiry. Our team will review your requirements and get in touch to discuss the next steps.</p>
+          <h2 className="ef-title">{t("Great things start with a conversation.")}</h2>
+          <p className="ef-intro">{t("We've received your enquiry. Our team will review your requirements and get in touch to discuss the next steps.")}</p>
           <hr className="ef-rule" />
-          <p className="ef-success-q">Want to get things moving sooner?</p>
-          <a href="/contact-us" className="hv2-btn">
-            <span className="hv2-btn-label">Book a discovery call</span>
+          <p className="ef-success-q">{t("Want to get things moving sooner?")}</p>
+          <a href={loc("/contact-us")} className="hv2-btn">
+            <span className="hv2-btn-label">{t("Book a discovery call")}</span>
             <span className="hv2-btn-icon"><Arrow /></span>
           </a>
-          <p className="ef-success-note">Complimentary · 30 minutes · No obligation</p>
+          <p className="ef-success-note">{t("Complimentary · 30 minutes · No obligation")}</p>
           {onClose ? (
-            <button type="button" className="ef-textlink" onClick={onClose}>Return to services</button>
+            <button type="button" className="ef-textlink" onClick={onClose}>{t("Return to services")}</button>
           ) : (
-            <a href="/services" className="ef-textlink">Return to services</a>
+            <a href={loc("/services")} className="ef-textlink">{t("Return to services")}</a>
           )}
         </div>
       ) : (
         <>
-          <h2 className="ef-title">{cfg.title}</h2>
-          <p className="ef-intro">{cfg.intro}</p>
+          <h2 className="ef-title">{t(cfg.title)}</h2>
+          <p className="ef-intro">{t(cfg.intro)}</p>
 
-          <ol className="ef-progress" aria-label="Progress">
+          <ol className="ef-progress" aria-label={t("Progress")}>
             {cfg.steps.map((s, i) => (
               <li key={s} className={`${i <= step ? "is-done" : ""}${i === step ? " is-current" : ""}`} aria-current={i === step ? "step" : undefined}>
-                <span>{String(i + 1).padStart(2, "0")}</span> {s}
+                <span>{String(i + 1).padStart(2, "0")}</span> {t(s)}
               </li>
             ))}
           </ol>
@@ -336,8 +342,8 @@ export default function EngagementForm({
           <div className="ef-body">
             {step === 0 && (
               <fieldset className="ef-group">
-                <legend className="ef-q">{cfg.step1.question}</legend>
-                <p className="ef-sub">Select all that apply.</p>
+                <legend className="ef-q">{t(cfg.step1.question)}</legend>
+                <p className="ef-sub">{t("Select all that apply.")}</p>
                 <div className={`ef-choices${cfg.step1.rich ? " is-rich" : ""}`}>
                   {cfg.step1.choices.map((c) => {
                     const on = picked.includes(c.label);
@@ -346,14 +352,14 @@ export default function EngagementForm({
                         <input type="checkbox" checked={on} onChange={() => toggle(c.label)} />
                         <span className="ef-box" aria-hidden="true">{on && <Check />}</span>
                         <span className="ef-choice-text">
-                          <span className="ef-choice-label">{c.label}</span>
-                          {c.hint && <span className="ef-choice-hint">{c.hint}</span>}
+                          <span className="ef-choice-label">{t(c.label)}</span>
+                          {c.hint && <span className="ef-choice-hint">{t(c.hint)}</span>}
                         </span>
                       </label>
                     );
                   })}
                 </div>
-                {errors.picked && <p className="ef-error" role="alert">{errors.picked}</p>}
+                {errors.picked && <p className="ef-error" role="alert">{t(errors.picked)}</p>}
               </fieldset>
             )}
 
@@ -361,8 +367,8 @@ export default function EngagementForm({
 
             {step === 2 && (
               <>
-                <p className="ef-q">Tell us a little about yourself.</p>
-                <p className="ef-sub">We&apos;ll use these details to get back to you about your enquiry.</p>
+                <p className="ef-q">{t("Tell us a little about yourself.")}</p>
+                <p className="ef-sub">{t("We'll use these details to get back to you about your enquiry.")}</p>
                 <div className="ef-fields is-grid">
                   {input("name", "Full name", { required: true, placeholder: "e.g. Alex Morgan", auto: "name" })}
                   {input("company", "Company name", { required: true, placeholder: "e.g. Acme Ltd", auto: "organization" })}
@@ -370,32 +376,32 @@ export default function EngagementForm({
                   {input("phone", "Phone / WhatsApp", { type: "tel", placeholder: "+971 50 000 0000", auto: "tel" })}
                   {input("website", "Company website", { type: "url", placeholder: "https://yourcompany.com", auto: "url" })}
                   <div className="ef-group">
-                    <label className="ef-label" htmlFor={`ef-${model}-country`}>Country<span aria-hidden="true"> *</span></label>
+                    <label className="ef-label" htmlFor={`ef-${model}-country`}>{t("Country")}<span aria-hidden="true"> *</span></label>
                     <input
                       id={`ef-${model}-country`}
                       list={`ef-${model}-countries`}
                       className={`ef-input ef-select${errors.country ? " is-invalid" : ""}`}
-                      placeholder="Start typing your country"
+                      placeholder={t("Start typing your country")}
                       autoComplete="country-name"
                       aria-invalid={!!errors.country}
                       value={details.country}
                       onChange={(e) => setDet("country", e.target.value)}
                     />
                     <datalist id={`ef-${model}-countries`}>
-                      {COUNTRIES.map((c) => <option key={c} value={c} />)}
+                      {COUNTRIES.map((c) => <option key={c} value={t(c)} />)}
                     </datalist>
-                    {errors.country && <p className="ef-error">{errors.country}</p>}
+                    {errors.country && <p className="ef-error">{t(errors.country)}</p>}
                   </div>
                 </div>
                 {cfg.discoveryCallOption && (
                   <label className="ef-check">
                     <input type="checkbox" checked={details.discovery} onChange={(e) => setDet("discovery", e.target.checked)} />
                     <span className="ef-box" aria-hidden="true">{details.discovery && <Check />}</span>
-                    I&apos;d prefer an introductory discovery call.
+                    {t("I'd prefer an introductory discovery call.")}
                   </label>
                 )}
                 <input className="ef-honey" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honey} onChange={(e) => setHoney(e.target.value)} />
-                <p className="ef-note">* Required fields. Your information is only used to respond to your enquiry.</p>
+                <p className="ef-note">{t("* Required fields. Your information is only used to respond to your enquiry.")}</p>
                 {serverError && <p className="ef-error is-server" role="alert">{serverError}</p>}
               </>
             )}
@@ -403,18 +409,18 @@ export default function EngagementForm({
 
           <div className="ef-foot">
             {step === 0 ? (
-              <span className="ef-stepnote">Step 1 of 3</span>
+              <span className="ef-stepnote">{t("Step 1 of 3")}</span>
             ) : (
-              <button type="button" className={pillClass("outline", "ef-back")} onClick={() => go(step - 1)} disabled={sending}><PillInner label="Back" back /></button>
+              <button type="button" className={pillClass("outline", "ef-back")} onClick={() => go(step - 1)} disabled={sending}><PillInner label={t("Back")} back /></button>
             )}
             {step < 2 ? (
               <button type="button" className="hv2-btn" onClick={next}>
-                <span className="hv2-btn-label">Continue</span>
+                <span className="hv2-btn-label">{t("Continue")}</span>
                 <span className="hv2-btn-icon"><Arrow /></span>
               </button>
             ) : (
               <button type="button" className="hv2-btn" onClick={submit} disabled={sending} aria-busy={sending}>
-                <span className="hv2-btn-label">{sending ? "Sending…" : cfg.submitLabel}</span>
+                <span className="hv2-btn-label">{t(sending ? "Sending…" : cfg.submitLabel)}</span>
                 <span className="hv2-btn-icon"><Arrow /></span>
               </button>
             )}

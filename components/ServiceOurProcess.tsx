@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // Single service page "Our process" (after Why us): five numbered steps on
 // a timeline whose purple line draws across as the section scrolls into
@@ -15,6 +16,7 @@ const STEPS = [
 ];
 
 export default function ServiceOurProcess() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -35,16 +37,16 @@ export default function ServiceOurProcess() {
     <section ref={ref} className={`spr${on ? " is-on" : ""}`} aria-labelledby="spr-title">
       <div className="spr-container">
         <div className="spr-head">
-          <span className="spr-eyebrow">Our process</span>
-          <h2 id="spr-title" className="spr-title">Transforming visions into reality by aligning goals with user needs</h2>
+          <span className="spr-eyebrow">{t("Our process")}</span>
+          <h2 id="spr-title" className="spr-title">{t("Transforming visions into reality by aligning goals with user needs")}</h2>
         </div>
         <ol className="spr-steps">
           <span className="spr-line" aria-hidden="true"><span /></span>
           {STEPS.map((s, i) => (
             <li key={s.title} className="spr-step" style={{ ["--d" as string]: `${0.25 + i * 0.18}s` } as React.CSSProperties}>
               <span className="spr-dot">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <h3>{t(s.title)}</h3>
+              <p>{t(s.text)}</p>
             </li>
           ))}
         </ol>

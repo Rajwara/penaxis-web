@@ -1,5 +1,8 @@
-import Link from "next/link";
+"use client";
+
+import Link from "@/components/i18n/LocaleLink";
 import { NX_IMG } from "./NxHero";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // Features block from the supplied neuro layout ("/ label /", big heading,
 // wave graphic, 4-column grid of title + text + icon). Used by the single
@@ -17,10 +20,11 @@ const ICONS = [
 ];
 
 export function Feature({ title, text, i, href }: { title: string; text: string; i: number; href?: string }) {
+  const t = useT();
   const inner = (
     <>
-      <h5>{title}</h5>
-      <p>{text}</p>
+      <h5>{t(title)}</h5>
+      <p>{t(text)}</p>
       <div className="nx-ico">
         <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i % ICONS.length]}</svg>
       </div>
@@ -61,6 +65,7 @@ export function NxFeaturesSection({
   items: Item[];
   variant?: "light";
 }) {
+  const t = useT();
   const light = variant === "light";
   return (
     <section className={`nx-features nx-lines${light ? " nx-features--light" : ""}`}>
@@ -70,17 +75,17 @@ export function NxFeaturesSection({
       )}
       <div className="nx-container">
         <div className="pd-reveal">
-          <span className="nx-label">{label}</span>
-          <h2 className="nx-h2 nx-features-h2">{heading}</h2>
-          {intro && <p className="nx-features-intro">{intro}</p>}
+          <span className="nx-label">{t(label)}</span>
+          <h2 className="nx-h2 nx-features-h2">{t(heading)}</h2>
+          {intro && <p className="nx-features-intro">{t(intro)}</p>}
         </div>
         <div className="nx-fgrid">
           {items.map((it, i) =>
             light ? (
               <div key={it.title} className="nx-cap pd-reveal">
                 <svg className="nx-cap-ico" viewBox="0 0 24 24" aria-hidden="true">{LIGHT_ICONS[it.icon ?? "ai"]}</svg>
-                <h5>{it.title}</h5>
-                <p>{it.text}</p>
+                <h5>{t(it.title)}</h5>
+                <p>{t(it.text)}</p>
               </div>
             ) : (
               <Feature key={it.title} title={it.title} text={it.text} i={i} href={it.href} />

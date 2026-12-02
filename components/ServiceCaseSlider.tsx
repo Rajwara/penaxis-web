@@ -33,8 +33,9 @@ export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string
   const topUp = own.length >= 3 ? [] : caseStudies.filter((c) => !own.includes(c) && c.status === "delivered").slice(0, 4 - own.length);
   const studies = [...own, ...topUp].slice(0, 8);
   const isOwn = topUp.length === 0;
-  const t = useLang() === "ar" ? null : undefined;
-  const tr = useT();
+  const t = useT();
+  // Arabic has no lower case: use the translated service name as-is.
+  const serviceName = useLang() === "ar" ? t(serviceTitle) : serviceTitle.toLowerCase();
 
   return (
     <CardSlider
@@ -43,7 +44,7 @@ export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string
       title={isOwn ? "Selected projects." : "Featured work."}
       intro={
         isOwn
-          ? tr("Projects where we brought {service} to life, from strategy to launch.", { service: t === null ? tr(serviceTitle) : serviceTitle.toLowerCase() })
+          ? t("Projects where we brought {service} to life, from strategy to launch.", { service: serviceName })
           : "A selection of projects we have designed, built and delivered for our clients."
       }
       cards={studies.map(toCard)}

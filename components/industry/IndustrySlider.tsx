@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/LocaleLink";
+import { useT } from "@/components/i18n/LocaleProvider";
 import { useEffect, useRef } from "react";
 import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import { industryImageForLabel } from "@/lib/industryImages";
@@ -41,6 +42,7 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
 }
 
 export default function IndustrySlider() {
+  const t = useT();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -92,9 +94,9 @@ export default function IndustrySlider() {
       <div className="ics-container">
         <div className="ics-head">
           <div>
-            <span className="ics-eyebrow">Industries we serve</span>
-            <h2 id="ics-svc-title" className="ics-title">Built for your industry.</h2>
-            <p className="ics-intro">Every industry works differently. See how our services come together to solve the challenges of the sectors we know best.</p>
+            <span className="ics-eyebrow">{t("Industries we serve")}</span>
+            <h2 id="ics-svc-title" className="ics-title">{t("Built for your industry.")}</h2>
+            <p className="ics-intro">{t("Every industry works differently. See how our services come together to solve the challenges of the sectors we know best.")}</p>
           </div>
         </div>
       </div>
@@ -102,9 +104,9 @@ export default function IndustrySlider() {
       <div ref={scrollerRef} className="ics-scroller">
       <div className="ics-sticky">
       {/* Same card design as the homepage "Featured Work" cards (.hv2c-card) */}
-      <div ref={trackRef} className="ics-track hv2c-wrap" aria-label="Industries">
+      <div ref={trackRef} className="ics-track hv2c-wrap" aria-label={t("Industries")}>
         {SLIDES.map((s, i) => (
-          <Link key={s.slug} href={s.href} className="ics-card" aria-label={`${s.title}: explore industry`}>
+          <Link key={s.slug} href={s.href} className="ics-card" aria-label={t("{industry}: explore industry", { industry: t(s.title) })}>
             <div className="hv2c-card">
               <div className="hv2c-card-icon"><CardIcon /></div>
               <div className="hv2c-card-bg">
@@ -113,7 +115,7 @@ export default function IndustrySlider() {
                 <div className="hv2c-card-overlay" />
                 <div className="hv2c-card-btn">
                   <span className="hv2-btn hv2-btn--light" aria-hidden="true">
-                    <span className="hv2-btn-label">Explore industry</span>
+                    <span className="hv2-btn-label">{t("Explore industry")}</span>
                     <span className="hv2-btn-icon">
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
                     </span>
@@ -122,13 +124,13 @@ export default function IndustrySlider() {
               </div>
               <div className="hv2c-card-content">
                 <div className="hv2c-card-head">
-                  <h3 className="hv2c-card-title">{s.title}</h3>
+                  <h3 className="hv2c-card-title">{t(s.title)}</h3>
                   <div className="hv2c-card-num">{String(i + 1).padStart(2, "0")}</div>
                 </div>
-                <p className="hv2c-card-desc">{s.blurb}</p>
+                <p className="hv2c-card-desc">{t(s.blurb)}</p>
                 {s.group && (
                   <span className="ics-tags">
-                    <span className="ics-tag is-industry">{s.group}</span>
+                    <span className="ics-tag is-industry">{t(s.group)}</span>
                   </span>
                 )}
                 <div className="hv2c-card-bottom" />
@@ -141,7 +143,7 @@ export default function IndustrySlider() {
       <div className="ics-container ics-foot">
         <div className="ics-progress" aria-hidden="true"><span ref={barRef} /></div>
         <Link href="/industries" className="hv2-btn">
-          <span className="hv2-btn-label">Explore All Industries</span>
+          <span className="hv2-btn-label">{t("Explore All Industries")}</span>
           <span className="hv2-btn-icon">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </span>

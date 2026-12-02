@@ -1,4 +1,7 @@
+"use client";
+
 import { stats, whyUs } from "@/lib/data";
+import { useHref, useT } from "@/components/i18n/LocaleProvider";
 
 // Single service page "Why us" (after the banner): heading + intro + key
 // stats on the left, the six reasons to choose Penaxis on the right.
@@ -16,26 +19,28 @@ const ICONS: Record<string, React.ReactNode> = {
 const STAT_KEYS = ["Milestones delivered on time", "Websites, platforms, or CRMs launched", "Industries Served"];
 
 export default function ServiceWhyUs({ serviceTitle }: { serviceTitle: string }) {
+  const t = useT();
+  const loc = useHref();
   const picked = STAT_KEYS.map((k) => stats.find((s) => s.label === k)).filter((s): s is (typeof stats)[number] => !!s);
   return (
     <section className="swu" aria-labelledby="swu-title">
       <div className="swu-container">
         <div className="swu-left">
-          <span className="swu-eyebrow">Why us</span>
-          <h2 id="swu-title" className="swu-title">Why choose Penaxis for <mark className="swu-mark">{serviceTitle}</mark></h2>
+          <span className="swu-eyebrow">{t("Why us")}</span>
+          <h2 id="swu-title" className="swu-title">{t("Why choose Penaxis for")} <mark className="swu-mark">{t(serviceTitle)}</mark></h2>
           <p className="swu-intro">
-            One team for strategy, design, technology and growth, focused on outcomes you can measure and a partnership you can rely on.
+            {t("One team for strategy, design, technology and growth, focused on outcomes you can measure and a partnership you can rely on.")}
           </p>
           <div className="swu-stats">
             {picked.map((s) => (
               <div key={s.label} className="swu-stat">
                 <span className="swu-stat-value">{s.prefix}{s.value}{s.suffix}</span>
-                <span className="swu-stat-label">{s.label}</span>
+                <span className="swu-stat-label">{t(s.label)}</span>
               </div>
             ))}
           </div>
-          <a href="/contact-us" className="hv2-btn">
-            <span className="hv2-btn-label">Start a project</span>
+          <a href={loc("/contact-us")} className="hv2-btn">
+            <span className="hv2-btn-label">{t("Start a project")}</span>
             <span className="hv2-btn-icon">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </span>
@@ -46,8 +51,8 @@ export default function ServiceWhyUs({ serviceTitle }: { serviceTitle: string })
             <li key={w.title} className="swu-item">
               <span className="swu-num">{String(i + 1).padStart(2, "0")}</span>
               <svg className="swu-ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[w.icon] ?? ICONS.target}</svg>
-              <h3>{w.title}</h3>
-              <p>{w.copy}</p>
+              <h3>{t(w.title)}</h3>
+              <p>{t(w.copy)}</p>
             </li>
           ))}
         </ul>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 // Same fonts as the supplied banner (self-hosted, used only here).
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
@@ -18,7 +20,9 @@ const BG_IMAGE = "/images/hero/contact-banner.webp"; // supplied banner artwork
 type Props = { label?: string; title?: string; intro?: string; image?: string; shade?: number };
 
 export default function ContactBanner({ label = "Contact", title = "Get in touch", intro, image = BG_IMAGE, shade }: Props) {
-  const TITLE = title;
+  const t = useT();
+  const lang = useLang();
+  const TITLE = t(title);
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -74,7 +78,7 @@ export default function ContactBanner({ label = "Contact", title = "Get in touch
             <span className="cb-dot is-start" />
             <span className="cb-sub-mask">
               <span className="cb-sub-track">
-                <span>{label}</span>
+                <span>{t(label)}</span>
                 <span className="cb-dot is-end" />
               </span>
             </span>
@@ -85,14 +89,14 @@ export default function ContactBanner({ label = "Contact", title = "Get in touch
               <span key={wi}>
                 {wi > 0 && " "}
                 <span className="cb-word" aria-hidden="true">
-                  {[...w].map((c, ci) => (
+                  {animUnits(w, lang).map((c, ci) => (
                     <span key={ci} className="cb-letter">{c}</span>
                   ))}
                 </span>
               </span>
             ))}
           </h1>
-          {intro && <p className="cb-intro">{intro}</p>}
+          {intro && <p className="cb-intro">{t(intro)}</p>}
         </div>
       </div>
     </section>

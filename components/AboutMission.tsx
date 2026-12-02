@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { missionVision } from "@/lib/data";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 
@@ -34,6 +36,9 @@ const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export default function AboutMission() {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const t = useT();
+  const lang = useLang();
+  const title = t(TITLE);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -88,17 +93,17 @@ export default function AboutMission() {
             <span className="cs-sub-dot is-start" />
             <span className="cs-sub-mask">
               <span className="cs-sub-track">
-                <span>Who we are</span>
+                <span>{t("Who we are")}</span>
                 <span className="cs-sub-dot is-end" />
               </span>
             </span>
           </div>
-          <h2 ref={titleRef} id="cs-title" className="cs-title" aria-label={TITLE}>
-            {TITLE.split(" ").map((w, wi) => (
+          <h2 ref={titleRef} id="cs-title" className="cs-title" aria-label={title}>
+            {title.split(" ").map((w, wi) => (
               <span key={wi}>
                 {wi > 0 && " "}
                 <span className="w" aria-hidden="true">
-                  {[...w].map((ch, ci) => (
+                  {animUnits(w, lang).map((ch, ci) => (
                     <span key={ci} className="c">
                       {ch}
                     </span>
@@ -112,8 +117,8 @@ export default function AboutMission() {
         <div className="cs-list">
           {ROWS.map((r, ri) => (
             <div key={r.title} className="cs-row" data-cs-anim>
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
+              <h3>{t(r.title)}</h3>
+              <p>{t(r.text)}</p>
               <div className="cs-img-wrap">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={ROW_IMAGES[ri]} alt="" loading="lazy" />

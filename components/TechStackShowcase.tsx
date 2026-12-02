@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // /services: "Tech stack" - the tools and platforms we build with, as logo
 // tiles grouped by category with filter tabs. Logos from
@@ -52,6 +53,7 @@ const GROUPS: { id: string; label: string; tools: Tool[] }[] = [
 const ALL = GROUPS.flatMap((g) => g.tools).filter((x, i, a) => a.findIndex((y) => y.name === x.name) === i);
 
 export default function TechStackShowcase() {
+  const tr = useT(); // (t is the tool helper above)
   const [active, setActive] = useState("all");
   const tools = active === "all" ? ALL : GROUPS.find((g) => g.id === active)?.tools ?? ALL;
 
@@ -60,16 +62,15 @@ export default function TechStackShowcase() {
       <div className="tss-container">
         <div className="tss-head">
           <div>
-            <span className="tss-eyebrow">Tech stack</span>
-            <h2 id="tss-title" className="tss-title">The tools we build with.</h2>
+            <span className="tss-eyebrow">{tr("Tech stack")}</span>
+            <h2 id="tss-title" className="tss-title">{tr("The tools we build with.")}</h2>
           </div>
           <p className="tss-intro">
-            We pick the right technology for each project, not the other way round. These are the languages, frameworks, AI models and
-            platforms our team works with every day.
+            {tr("We pick the right technology for each project, not the other way round. These are the languages, frameworks, AI models and platforms our team works with every day.")}
           </p>
         </div>
 
-        <div className="tss-tabs" role="tablist" aria-label="Tech stack categories">
+        <div className="tss-tabs" role="tablist" aria-label={tr("Tech stack categories")}>
           {[{ id: "all", label: "All" }, ...GROUPS].map((g) => (
             <button
               key={g.id}
@@ -79,7 +80,7 @@ export default function TechStackShowcase() {
               className={`tss-tab${active === g.id ? " is-active" : ""}`}
               onClick={() => setActive(g.id)}
             >
-              {g.label}
+              {tr(g.label)}
             </button>
           ))}
         </div>

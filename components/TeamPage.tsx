@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { team } from "@/lib/data";
 import PillButton from "./PillButton";
 import ContactBanner from "./contact-v2/ContactBanner";
+import { useHref, useT } from "@/components/i18n/LocaleProvider";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 
@@ -24,6 +25,8 @@ const DIR = ["from-left", "", "from-right"];
 
 export default function TeamPage() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const t = useT();
+  const loc = useHref();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -77,7 +80,7 @@ export default function TeamPage() {
                   <img className="tm-img" src={m.image || PLACEHOLDER} alt={m.name} loading="lazy" />
                   {m.linkedin && (
                     <div className="tm-hover">
-                      <a className="tm-social" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                      <a className="tm-social" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t("{name} on LinkedIn", { name: m.name })}>
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z" />
                         </svg>
@@ -87,7 +90,7 @@ export default function TeamPage() {
                   )}
                 </div>
                 <h3 className="tm-name">{m.name}</h3>
-                <div className="tm-role">{m.role}</div>
+                <div className="tm-role">{t(m.role)}</div>
               </article>
             ))}
           </div>
@@ -101,11 +104,11 @@ export default function TeamPage() {
             <source src="/videos/careers-cta-bg.webm" type="video/webm" />
             <source src="/videos/careers-cta-bg.mp4" type="video/mp4" />
           </video>
-          <p className="tm-subtitle is-light">Join our team</p>
+          <p className="tm-subtitle is-light">{t("Join our team")}</p>
           <h2>
-            Start a career with <span className="tm-fade">Penaxis</span>
+            {t("Start a career with")} <span className="tm-fade">Penaxis</span>
           </h2>
-          <PillButton href="/careers" label="See open roles" variant="light" />
+          <PillButton href={loc("/careers")} label={t("See open roles")} variant="light" />
         </div>
       </section>
     </div>

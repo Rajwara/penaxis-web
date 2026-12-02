@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { team } from "@/lib/data";
 import PillButton from "./PillButton";
+import { useHref, useT } from "@/components/i18n/LocaleProvider";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 
@@ -27,6 +28,8 @@ function LinkedInIcon() {
 
 export default function AboutTeamSlider() {
   const rootRef = useRef<HTMLElement>(null);
+  const t = useT();
+  const loc = useHref();
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
 
@@ -95,15 +98,15 @@ export default function AboutTeamSlider() {
         <div className="ts-container">
           <div className="ts-head" data-ts-anim>
             <div>
-              <div className="ts-sub">Our team</div>
-              <h2 id="ts-title" className="ts-title">The people behind Penaxis</h2>
+              <div className="ts-sub">{t("Our team")}</div>
+              <h2 id="ts-title" className="ts-title">{t("The people behind Penaxis")}</h2>
             </div>
-            <PillButton href="/game-changers" variant="light" label="Meet the whole team" />
+            <PillButton href={loc("/game-changers")} variant="light" label={t("Meet the whole team")} />
           </div>
         </div>
 
         <div className="ts-viewport">
-          <div ref={trackRef} className="ts-track" data-ts-anim aria-label="Team members">
+          <div ref={trackRef} className="ts-track" data-ts-anim aria-label={t("Team members")}>
             {MEMBERS.map((m) => (
               <article key={m.name} className="ts-card">
                 <div className="ts-media">
@@ -112,7 +115,7 @@ export default function AboutTeamSlider() {
                   {"linkedin" in m && m.linkedin && (
                     <div className="ts-hover">
                       <div className="ts-social">
-                        <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                        <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t("{name} on LinkedIn", { name: m.name })}>
                           <LinkedInIcon />
                         </a>
                       </div>
@@ -120,7 +123,7 @@ export default function AboutTeamSlider() {
                   )}
                 </div>
                 <h3 className="ts-name">{m.name}</h3>
-                <div className="ts-role">{m.role}</div>
+                <div className="ts-role">{t(m.role)}</div>
               </article>
             ))}
           </div>

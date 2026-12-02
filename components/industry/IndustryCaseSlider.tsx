@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/LocaleLink";
 import { useEffect, useRef } from "react";
 import { caseStudies } from "@/lib/data";
 import { CASE_STUDY_SHORT_TITLES } from "@/lib/caseStudyCards";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // /industries "07 Featured case studies": a horizontal slider of real
 // (confirmed) case studies, using the data from lib/caseStudies.ts. Only
@@ -42,6 +43,7 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
 }
 
 export default function IndustryCaseSlider() {
+  const t = useT();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -58,6 +60,8 @@ export default function IndustryCaseSlider() {
       return;
     }
     let dist = 0;
+    // Right-to-left (Arabic): the cards overflow to the left, so they slide right.
+    const sign = getComputedStyle(track).direction === "rtl" ? 1 : -1;
     const measure = () => {
       const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
       dist = Math.max(0, track.scrollWidth - window.innerWidth + pad);
@@ -73,7 +77,7 @@ export default function IndustryCaseSlider() {
       const target = dist > 0 ? Math.min(1, Math.max(0, -top / dist)) : 0;
       cur += (target - cur) * 0.12;
       if (Math.abs(target - cur) < 0.0005) cur = target;
-      track.style.transform = `translate3d(${(-cur * dist).toFixed(1)}px,0,0)`;
+      track.style.transform = `translate3d(${(sign * cur * dist).toFixed(1)}px,0,0)`;
       if (barRef.current) barRef.current.style.transform = `scaleX(${Math.max(0.08, cur)})`;
       raf = requestAnimationFrame(tick);
     };
@@ -93,9 +97,9 @@ export default function IndustryCaseSlider() {
       <div className="ics-container">
         <div className="ics-head">
           <div>
-            <span className="ics-eyebrow">Our work across industries</span>
-            <h2 id="ics-title" className="ics-title">From Insights to Outcome.</h2>
-            <p className="ics-intro">Explore how we translate industry knowledge and technological expertise into practical solutions for real businesses.</p>
+            <span className="ics-eyebrow">{t("Our work across industries")}</span>
+            <h2 id="ics-title" className="ics-title">{t("From Insights to Outcome.")}</h2>
+            <p className="ics-intro">{t("Explore how we translate industry knowledge and technological expertise into practical solutions for real businesses.")}</p>
           </div>
         </div>
       </div>
@@ -103,9 +107,9 @@ export default function IndustryCaseSlider() {
       <div ref={scrollerRef} className="ics-scroller">
       <div className="ics-sticky">
       {/* Same card design as the homepage "Featured Work" cards (.hv2c-card) */}
-      <div ref={trackRef} className="ics-track hv2c-wrap" aria-label="Featured case studies">
+      <div ref={trackRef} className="ics-track hv2c-wrap" aria-label={t("Featured case studies")}>
         {SLIDES.map((s, i) => (
-          <Link key={s.slug} href={`/case-studies/${s.slug}`} className="ics-card" aria-label={`${s.title} case study`}>
+          <Link key={s.slug} href={`/case-studies/${s.slug}`} className="ics-card" aria-label={t("{title} case study", { title: t(s.title) })}>
             <div className="hv2c-card">
               <div className="hv2c-card-icon"><CardIcon /></div>
               <div className="hv2c-card-bg">
@@ -114,7 +118,7 @@ export default function IndustryCaseSlider() {
                 <div className="hv2c-card-overlay" />
                 <div className="hv2c-card-btn">
                   <span className="hv2-btn hv2-btn--light" aria-hidden="true">
-                    <span className="hv2-btn-label">View case study</span>
+                    <span className="hv2-btn-label">{t("View case study")}</span>
                     <span className="hv2-btn-icon">
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
                     </span>
@@ -123,20 +127,20 @@ export default function IndustryCaseSlider() {
               </div>
               <div className="hv2c-card-content">
                 <div className="hv2c-card-head">
-                  <h3 className="hv2c-card-title">{s.title}</h3>
+                  <h3 className="hv2c-card-title">{t(s.title)}</h3>
                   <div className="hv2c-card-num">{String(i + 1).padStart(2, "0")}</div>
                 </div>
-                <p className="hv2c-card-desc">{s.blurb}</p>
+                <p className="hv2c-card-desc">{t(s.blurb)}</p>
                 <span className="ics-tags">
-                  <span className="ics-tag is-industry">{s.industry}</span>
-                  {s.services.map((x) => <span key={x} className="ics-tag">{x}</span>)}
+                  <span className="ics-tag is-industry">{t(s.industry)}</span>
+                  {s.services.map((x) => <span key={x} className="ics-tag">{t(x)}</span>)}
                 </span>
                 {s.metrics.length > 0 && (
                   <span className="ics-metrics">
                     {s.metrics.map((m) => (
                       <span key={m.label} className="ics-metric">
-                        <span className="ics-metric-value">{m.value}</span>
-                        <span className="ics-metric-label">{m.label}</span>
+                        <span className="ics-metric-value">{t(m.value)}</span>
+                        <span className="ics-metric-label">{t(m.label)}</span>
                       </span>
                     ))}
                   </span>
@@ -151,7 +155,7 @@ export default function IndustryCaseSlider() {
       <div className="ics-container ics-foot">
         <div className="ics-progress" aria-hidden="true"><span ref={barRef} /></div>
         <Link href="/case-studies" className="hv2-btn">
-          <span className="hv2-btn-label">Explore Our Work</span>
+          <span className="hv2-btn-label">{t("Explore Our Work")}</span>
           <span className="hv2-btn-icon">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </span>

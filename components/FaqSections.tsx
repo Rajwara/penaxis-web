@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/i18n/LocaleLink";
 import type { FaqTopic } from "@/lib/faq";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 
 // /faqs: one section per FAQ topic, built from the supplied faq-section
 // template: "• label •" eyebrow + rolling "Have a question" link, a big
@@ -35,6 +37,18 @@ const HEADINGS: Record<string, string> = {
   pricing: "Pricing, payment & ownership",
 };
 
+// Topic names: direct translation, or "<service> FAQs" built from the
+// translated service name (service pages pass `${service.title} FAQs`).
+function useTopicTitle() {
+  const t = useT();
+  return (title: string) => {
+    const direct = t(title);
+    if (direct !== title) return direct;
+    const m = title.match(/^(.+) FAQs$/);
+    return m ? t("{name} FAQs", { name: t(m[1]) }) : direct;
+  };
+}
+
 function Arrow() {
   return (
     <span className="fq-btn-icon">
@@ -46,8 +60,11 @@ function Arrow() {
 }
 
 function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; index: number; heading?: string; numbered?: boolean; image?: string }) {
+  const t = useT();
+  const lang = useLang();
+  const topicTitle = useTopicTitle();
   const [open, setOpen] = useState(0);
-  const title = heading ?? HEADINGS[topic.id] ?? topic.title;
+  const title = heading ? t(heading) : HEADINGS[topic.id] ? t(HEADINGS[topic.id]) : topicTitle(topic.title);
   let li = 0;
 
   return (
@@ -58,13 +75,13 @@ function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; in
             <span className="fq-dot is-start" />
             <span className="fq-sub-mask">
               <span className="fq-sub-track">
-                <span>{topic.title}</span>
+                <span>{topicTitle(topic.title)}</span>
                 <span className="fq-dot is-end" />
               </span>
             </span>
           </div>
           <Link href="/contact-us" className={pillClass("dark", "fq-cta")}>
-            <PillInner label="Have a question" />
+            <PillInner label={t("Have a question")} />
           </Link>
         </div>
 
@@ -73,7 +90,7 @@ function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; in
             <span key={wi}>
               {wi > 0 && " "}
               <span className="fq-word" aria-hidden="true">
-                {[...w].map((ch, ci) => (
+                {animUnits(w, lang).map((ch, ci) => (
                   <span key={ci} className="fq-letter" style={{ transitionDelay: `${(li++ * 0.02).toFixed(2)}s` }}>
                     {ch}
                   </span>
@@ -104,7 +121,7 @@ function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; in
                   >
                     <span className="fq-q-text">
                       {numbered && <span className="fq-num">{String(i + 1).padStart(2, "0")}</span>}
-                      <span>{f.q}</span>
+                      <span>{t(f.q)}</span>
                     </span>
                     <span className="fq-icon" aria-hidden="true">
                       <span className="fq-line" />
@@ -113,10 +130,10 @@ function Topic({ topic, index, heading, numbered, image }: { topic: FaqTopic; in
                   </button>
                   <div className="fq-body" id={id} role="region">
                     <div className="fq-answer">
-                      <p>{f.a}</p>
+                      <p>{t(f.a)}</p>
                       {f.link && (
                         <Link href={f.link.href} className="fq-link">
-                          {f.link.label} &rarr;
+                          {t(f.link.label)} {lang === "ar" ? "\u2190" : "\u2192"}
                         </Link>
                       )}
                     </div>
@@ -140,6 +157,8 @@ type FaqProps = {
 };
 
 export default function FaqSections({ topics, nav = true, heading, numbered, image }: FaqProps) {
+  const t = useT();
+  const topicTitle = useTopicTitle();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -164,18 +183,18 @@ export default function FaqSections({ topics, nav = true, heading, numbered, ima
   return (
     <div ref={rootRef} className="fq">
       {nav && (
-      <nav className="fq-topics" aria-label="FAQ topics">
+      <nav className="fq-topics" aria-label={t("FAQ topics")}>
         <div className="fq-container">
-          {topics.map((t) => (
-            <a key={t.id} href={`#${t.id}`}>
-              {t.title}
+          {topics.map((tp) => (
+            <a key={tp.id} href={`#${tp.id}`}>
+              {topicTitle(tp.title)}
             </a>
           ))}
         </div>
       </nav>
       )}
-      {topics.map((t, i) => (
-        <Topic key={t.id} topic={t} index={i} heading={heading} numbered={numbered} image={image} />
+      {topics.map((tp, i) => (
+        <Topic key={tp.id} topic={tp} index={i} heading={heading} numbered={numbered} image={image} />
       ))}
     </div>
   );

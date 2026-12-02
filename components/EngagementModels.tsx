@@ -6,6 +6,7 @@ import { isEngagementModel, type EngagementModel } from "@/lib/engagementForms";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useT, useHref } from "@/components/i18n/LocaleProvider";
 
 // /services: "Engagement models": dark section, label pill, big heading and
 // three cards (Project / Hourly / Team as a Service) from the engagement
@@ -70,6 +71,8 @@ function Arrow() {
 }
 
 export default function EngagementModels() {
+  const t = useT();
+  const loc = useHref();
   const rootRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<EngagementModel | null>(null);
   const pushed = useRef(false);
@@ -132,26 +135,26 @@ export default function EngagementModels() {
       <div className="em-panel">
         <div className="em-container">
           <div className="em-head" data-em-anim>
-            <span className="em-pill">Engagement models</span>
-            <h2 id="em-title" className="em-title">Choose how we work together</h2>
+            <span className="em-pill">{t("Engagement models")}</span>
+            <h2 id="em-title" className="em-title">{t("Choose how we work together")}</h2>
           </div>
 
           <div className="em-grid" data-em-anim>
             {MODELS.map((m, i) => (
               <article key={m.title} className="em-card" style={{ ["--d" as string]: `${(i * 0.12).toFixed(2)}s` } as React.CSSProperties}>
-                <span className="em-tag">{m.tag}</span>
-                <h3 className="em-card-title">{m.title}</h3>
-                <p className="em-card-text">{m.text}</p>
+                <span className="em-tag">{t(m.tag)}</span>
+                <h3 className="em-card-title">{t(m.title)}</h3>
+                <p className="em-card-text">{t(m.text)}</p>
                 <ul className="em-points">
                   {m.points.map((p) => (
                     <li key={p}>
                       <Check />
-                      {p}
+                      {t(p)}
                     </li>
                   ))}
                 </ul>
-                <a href={`/get-started/${m.model}`} className={pillClass("light", "em-cta")} onClick={(e) => openModel(e, m.model)}>
-                  <PillInner label={m.cta} />
+                <a href={loc(`/get-started/${m.model}`)} className={pillClass("light", "em-cta")} onClick={(e) => openModel(e, m.model)}>
+                  <PillInner label={t(m.cta)} />
                 </a>
               </article>
             ))}

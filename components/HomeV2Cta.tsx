@@ -4,6 +4,8 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { contact } from "@/lib/data";
 import { submitForm } from "@/lib/submitForm";
 import PillButton from "./PillButton";
+import { useT, useLang, useHref } from "./i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 // Same fonts as the supplied section (self-hosted, used only here).
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
@@ -48,6 +50,10 @@ export default function HomeV2Cta({
   submitLabel = "Send a message",
   extended,
 }: CtaProps) {
+  const t = useT();
+  const lang = useLang();
+  const loc = useHref();
+  const rtl = lang === "ar";
   const trackRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -112,7 +118,7 @@ export default function HomeV2Cta({
       letters.forEach((l, i) => {
         const lp = reduceMotion ? 1 : clamp((p * (n + SPREAD) - i) / SPREAD);
         l.style.opacity = (0.3 + 0.7 * lp).toFixed(3);
-        l.style.transform = `translate3d(${(10 * (1 - lp)).toFixed(2)}px,0,0)`;
+        l.style.transform = `translate3d(${((rtl ? -10 : 10) * (1 - lp)).toFixed(2)}px,0,0)`;
       });
     };
     let ticking = false;
@@ -151,7 +157,7 @@ export default function HomeV2Cta({
       window.removeEventListener("resize", onScroll);
       io?.disconnect();
     };
-  }, []);
+  }, [rtl]);
 
   const update = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const v = e.target instanceof HTMLInputElement && e.target.type === "checkbox" ? (e.target.checked ? "yes" : "") : e.target.value;
@@ -203,7 +209,8 @@ export default function HomeV2Cta({
 
   const slide = (dir: "left" | "right") => `${jsReady ? `hv2q-slide is-${dir}` : ""}${slidIn ? " in-view" : ""}`;
   const telHref = `tel:${contact.phone.replace(/[^+\d]/g, "")}`;
-  const btnLabel = status === "sending" ? "Please wait" : submitLabel;
+  const btnLabel = t(status === "sending" ? "Please wait" : submitLabel);
+  const heading = t(HEADING);
 
   return (
     <div className="hv2q-root">
@@ -211,7 +218,7 @@ export default function HomeV2Cta({
       <div className="hv2q-marquee" aria-hidden="true">
         <div ref={trackRef} className="hv2q-track">
           {Array.from({ length: MARQUEE_COPIES }, (_, i) => (
-            <div key={i} className="hv2q-values-text">request a quote</div>
+            <div key={i} className="hv2q-values-text">{t("request a quote")}</div>
           ))}
         </div>
       </div>
@@ -226,33 +233,33 @@ export default function HomeV2Cta({
             <div ref={gridRef} className="hv2q-grid">
               {/* Left column */}
               <div className="hv2q-col">
-                {eyebrow && <div className="hv2q-eyebrow">{eyebrow}</div>}
-                <h2 ref={headingRef} id="hv2q-title" className="hv2q-heading" aria-label={HEADING}>
-                  {HEADING.split(" ").map((w, wi) => (
+                {eyebrow && <div className="hv2q-eyebrow">{t(eyebrow)}</div>}
+                <h2 ref={headingRef} id="hv2q-title" className="hv2q-heading" aria-label={heading}>
+                  {heading.split(" ").map((w, wi) => (
                     <span key={wi}>
                       {wi > 0 && " "}
                       <span className="hv2q-word" aria-hidden="true">
-                        {[...w].map((ch, ci) => (
+                        {animUnits(w, lang).map((ch, ci) => (
                           <span key={ci} className="hv2q-letter">{ch}</span>
                         ))}
                       </span>
                     </span>
                   ))}
                 </h2>
-                {intro && <p className="hv2q-intro">{intro}</p>}
+                {intro && <p className="hv2q-intro">{t(intro)}</p>}
 
                 <div className="hv2q-contacts">
                   <div className={`hv2q-contact ${slide("left")}`}>
                     <div>
-                      <div className="hv2q-text-s is-light">Call us</div>
-                      <a href={telHref} className="hv2q-link">{contact.phone}</a>
+                      <div className="hv2q-text-s is-light">{t("Call us")}</div>
+                      <a href={telHref} className="hv2q-link hv2q-phone">{contact.phone}</a>
                     </div>
                   </div>
 
                   <div className={`hv2q-contact ${slide("left")}`}>
                     <img className="hv2q-avatar is-logo" src="/images/logo/penaxis-mark.png" alt="Penaxis" />
                     <div>
-                      <div className="hv2q-text-s is-light">Email us</div>
+                      <div className="hv2q-text-s is-light">{t("Email us")}</div>
                       <a href={`mailto:${contact.email}`} className="hv2q-link is-underline">{contact.email}</a>
                     </div>
                   </div>
@@ -261,61 +268,61 @@ export default function HomeV2Cta({
 
               {/* Right column: form card */}
               <div className={`hv2q-form-card ${slide("right")}`}>
-                <h3 className="hv2q-form-title">{formTitle}</h3>
-                <p className="hv2q-text-s is-light">{formText}</p>
+                <h3 className="hv2q-form-title">{t(formTitle)}</h3>
+                <p className="hv2q-text-s is-light">{t(formText)}</p>
 
                 <div className="hv2q-form-wrap">
                   {status !== "success" ? (
                     <form className="hv2q-form" onSubmit={onSubmit} noValidate>
-                      <label className="hv2q-label" htmlFor="hv2q-name">Name*</label>
-                      <input className={`hv2q-input${invalid.name ? " is-invalid" : ""}`} id="hv2q-name" type="text" name="name" maxLength={256} placeholder={extended ? "Full name*" : "Name*"} required value={form.name} onChange={update("name")} />
+                      <label className="hv2q-label" htmlFor="hv2q-name">{t("Name*")}</label>
+                      <input className={`hv2q-input${invalid.name ? " is-invalid" : ""}`} id="hv2q-name" type="text" name="name" maxLength={256} placeholder={t(extended ? "Full name*" : "Name*")} required value={form.name} onChange={update("name")} />
 
-                      <label className="hv2q-label" htmlFor="hv2q-email">Email Address*</label>
-                      <input className={`hv2q-input${invalid.email ? " is-invalid" : ""}`} id="hv2q-email" type="email" name="email" maxLength={256} placeholder={extended ? "Business email*" : "Email Address*"} required value={form.email} onChange={update("email")} />
+                      <label className="hv2q-label" htmlFor="hv2q-email">{t("Email Address*")}</label>
+                      <input className={`hv2q-input${invalid.email ? " is-invalid" : ""}`} id="hv2q-email" type="email" name="email" maxLength={256} placeholder={t(extended ? "Business email*" : "Email Address*")} required value={form.email} onChange={update("email")} />
 
                       {extended ? (
                         <>
                           <div className="hv2q-row2">
                             <div>
-                              <label className="hv2q-label" htmlFor="hv2q-phone">Phone (optional)</label>
-                              <input className="hv2q-input" id="hv2q-phone" type="tel" name="phone" maxLength={64} placeholder="Phone (optional)" value={form.phone} onChange={update("phone")} />
+                              <label className="hv2q-label" htmlFor="hv2q-phone">{t("Phone (optional)")}</label>
+                              <input className="hv2q-input" id="hv2q-phone" type="tel" name="phone" maxLength={64} placeholder={t("Phone (optional)")} value={form.phone} onChange={update("phone")} />
                             </div>
                             <div>
-                              <label className="hv2q-label" htmlFor="hv2q-company">Company</label>
-                              <input className="hv2q-input" id="hv2q-company" type="text" name="company" maxLength={256} placeholder="Company" value={form.company} onChange={update("company")} />
+                              <label className="hv2q-label" htmlFor="hv2q-company">{t("Company")}</label>
+                              <input className="hv2q-input" id="hv2q-company" type="text" name="company" maxLength={256} placeholder={t("Company")} value={form.company} onChange={update("company")} />
                             </div>
                           </div>
                           <div className="hv2q-row2">
                             <div>
-                              <label className="hv2q-label" htmlFor="hv2q-industry">Industry</label>
+                              <label className="hv2q-label" htmlFor="hv2q-industry">{t("Industry")}</label>
                               <select className={`hv2q-input is-select${form.industry ? "" : " is-empty"}`} id="hv2q-industry" name="industry" value={form.industry} onChange={update("industry")}>
-                                <option value="">Industry</option>
-                                {extended.industries.map((x) => <option key={x} value={x}>{x}</option>)}
-                                <option value="Other">Other</option>
+                                <option value="">{t("Industry")}</option>
+                                {extended.industries.map((x) => <option key={x} value={x}>{t(x)}</option>)}
+                                <option value="Other">{t("Other")}</option>
                               </select>
                             </div>
                             <div>
-                              <label className="hv2q-label" htmlFor="hv2q-service">Service of interest</label>
+                              <label className="hv2q-label" htmlFor="hv2q-service">{t("Service of interest")}</label>
                               <select className={`hv2q-input is-select${form.service ? "" : " is-empty"}`} id="hv2q-service" name="service" value={form.service} onChange={update("service")}>
-                                <option value="">Service of interest</option>
-                                {extended.services.map((x) => <option key={x} value={x}>{x}</option>)}
+                                <option value="">{t("Service of interest")}</option>
+                                {extended.services.map((x) => <option key={x} value={x}>{t(x)}</option>)}
                               </select>
                             </div>
                           </div>
-                          <label className="hv2q-label" htmlFor="hv2q-message">Project requirements</label>
-                          <textarea className="hv2q-input is-textarea" id="hv2q-message" name="message" maxLength={5000} placeholder="Project requirements" value={form.message} onChange={update("message")} />
+                          <label className="hv2q-label" htmlFor="hv2q-message">{t("Project requirements")}</label>
+                          <textarea className="hv2q-input is-textarea" id="hv2q-message" name="message" maxLength={5000} placeholder={t("Project requirements")} value={form.message} onChange={update("message")} />
                           <label className={`hv2q-consent${invalid.consent ? " is-invalid" : ""}`}>
                             <input type="checkbox" name="consent" checked={form.consent === "yes"} onChange={update("consent")} required />
-                            <span>I agree to Penaxis storing my details to respond to this enquiry, as described in the <a href="/policies/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.*</span>
+                            <span>{t("I agree to Penaxis storing my details to respond to this enquiry, as described in the")} <a href={loc("/policies/privacy")} target="_blank" rel="noopener noreferrer">{t("Privacy Policy")}</a>.*</span>
                           </label>
                         </>
                       ) : (
                         <>
-                          <label className="hv2q-label" htmlFor="hv2q-subject">Subject</label>
-                          <input className="hv2q-input" id="hv2q-subject" type="text" name="subject" maxLength={256} placeholder="Subject" value={form.subject} onChange={update("subject")} />
+                          <label className="hv2q-label" htmlFor="hv2q-subject">{t("Subject")}</label>
+                          <input className="hv2q-input" id="hv2q-subject" type="text" name="subject" maxLength={256} placeholder={t("Subject")} value={form.subject} onChange={update("subject")} />
 
-                          <label className="hv2q-label" htmlFor="hv2q-message">Message</label>
-                          <textarea className="hv2q-input is-textarea" id="hv2q-message" name="message" maxLength={5000} placeholder="Message" value={form.message} onChange={update("message")} />
+                          <label className="hv2q-label" htmlFor="hv2q-message">{t("Message")}</label>
+                          <textarea className="hv2q-input is-textarea" id="hv2q-message" name="message" maxLength={5000} placeholder={t("Message")} value={form.message} onChange={update("message")} />
                         </>
                       )}
 
@@ -330,8 +337,8 @@ export default function HomeV2Cta({
                         <div className="hv2q-state-icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
                         </div>
-                        <p className="hv2q-state-title">Thank you</p>
-                        <p className="hv2q-state-text">Your request has been sent. We will get back to you within one business day.</p>
+                        <p className="hv2q-state-title">{t("Thank you")}</p>
+                        <p className="hv2q-state-text">{t("Your request has been sent. We will get back to you within one business day.")}</p>
                       </div>
                     </div>
                   )}
@@ -343,9 +350,9 @@ export default function HomeV2Cta({
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg>
                         </div>
                         <div>
-                          <p className="hv2q-state-title is-small">Something went wrong</p>
+                          <p className="hv2q-state-title is-small">{t("Something went wrong")}</p>
                           <p className="hv2q-state-text">
-                            {errorText || `We couldn't send your request. Please try again or email us at ${contact.email}.`}
+                            {errorText ? t(errorText) : t("We couldn't send your request. Please try again or email us at {email}.", { email: contact.email })}
                           </p>
                         </div>
                       </div>

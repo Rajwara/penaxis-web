@@ -7,6 +7,7 @@ import type * as Leaflet from "leaflet";
 import { directionsUrl, telHref, typeLabels, type Office } from "./offices";
 import s from "./locator.module.css";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 /**
  * Map tiles. OpenStreetMap's tiles need no key (shown in greyscale via CSS). For heavy traffic, use a provider
@@ -28,6 +29,7 @@ type Props = { offices: Office[]; selected: string | null; onSelect: (id: string
  * the supplied store locator.
  */
 export default function OfficeMap({ offices, selected, onSelect }: Props) {
+  const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<Leaflet.Map | null>(null);
   const L = useRef<typeof Leaflet | null>(null);
@@ -100,7 +102,7 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
       iconCreateFunction: (c) => lf.divIcon({ className: "", html: `<span class="tv-cluster">${c.getChildCount()}</span>`, iconSize: [48, 48], iconAnchor: [24, 24] }),
     });
     offices.forEach((o) => {
-      const mk = lf.marker([o.lat, o.lng], { icon: icon(o, o.id === selected), title: o.name, keyboard: true, riseOnHover: true });
+      const mk = lf.marker([o.lat, o.lng], { icon: icon(o, o.id === selected), title: t(o.name), keyboard: true, riseOnHover: true });
       mk.on("click", () => onSelect(o.id));
       markers.current.set(o.id, mk);
       group.addLayer(mk);
@@ -162,8 +164,8 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
 
   return (
     <div className={s.mapBox}>
-      <div ref={box} className={s.map} role="region" aria-label="Map of Penaxis offices" />
-      {!ready && <div className={s.mapLoading}>Loading map…</div>}
+      <div ref={box} className={s.map} role="region" aria-label={t("Map of Penaxis offices")} />
+      {!ready && <div className={s.mapLoading}>{t("Loading map…")}</div>}
 
       {office && point && (
         <div
@@ -171,22 +173,22 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
           className={`${s.card} ${place?.below ? s.cardBelow : ""}`}
           style={{ left: place?.left ?? point.x, top: place?.top ?? point.y, visibility: place ? "visible" : "hidden", "--arrow": `${place?.arrow ?? 0}px` } as CSSProperties}
           role="dialog"
-          aria-label={office.name}
+          aria-label={t(office.name)}
         >
           <div className={s.cardImg}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={office.image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
             {/* Purple brand overlay on the office photo */}
             <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(106, 68, 154, 0.38) 0%, rgba(58, 24, 98, 0.5) 100%)", mixBlendMode: "multiply", pointerEvents: "none" }} />
-            <button type="button" className={s.cardClose} aria-label="Close" onClick={() => onSelect(null)}>
+            <button type="button" className={s.cardClose} aria-label={t("Close")} onClick={() => onSelect(null)}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
             </button>
           </div>
           <div className={s.cardBody}>
-            <h3>{office.name}</h3>
+            <h3>{t(office.name)}</h3>
             <p className={s.cardLine}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-              {office.city}, {office.country}
+              {t("{city}, {country}", { city: t(office.city), country: t(office.country) })}
             </p>
             <ul className={s.cardMeta}>
               <li>
@@ -199,8 +201,8 @@ export default function OfficeMap({ offices, selected, onSelect }: Props) {
               </li>
             </ul>
             <div className={s.cardFoot}>
-              <span className={s.cardType}>{typeLabels[office.type]}</span>
-              <a className={pillClass("outline", "map-directions")} href={directionsUrl(office)} target="_blank" rel="noopener noreferrer"><PillInner label="Get directions" /></a>
+              <span className={s.cardType}>{t(typeLabels[office.type])}</span>
+              <a className={pillClass("outline", "map-directions")} href={directionsUrl(office)} target="_blank" rel="noopener noreferrer"><PillInner label={t("Get directions")} /></a>
             </div>
           </div>
         </div>

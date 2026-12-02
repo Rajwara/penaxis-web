@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import PillButton from "@/components/PillButton";
+import { useHref, useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 
 // About page "Why choose us", ported as-is from the supplied
 // why-choose-us-section template: animated eyebrow, scroll-scrubbed title,
@@ -37,6 +39,10 @@ function BtnArrow() {
 export default function AboutWhyChoose() {
   const rootRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const t = useT();
+  const lang = useLang();
+  const loc = useHref();
+  const title = t(TITLE);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -91,17 +97,17 @@ export default function AboutWhyChoose() {
               <span className="wc-sub-dot is-start" />
               <span className="wc-sub-mask">
                 <span className="wc-sub-track">
-                  <span>Why choose us</span>
+                  <span>{t("Why choose us")}</span>
                   <span className="wc-sub-dot is-end" />
                 </span>
               </span>
             </div>
-            <h2 ref={titleRef} id="wc-title" className="wc-title" aria-label={TITLE}>
-              {TITLE.split(" ").map((w, wi) => (
+            <h2 ref={titleRef} id="wc-title" className="wc-title" aria-label={title}>
+              {title.split(" ").map((w, wi) => (
                 <span key={wi}>
                   {wi > 0 && " "}
                   <span className="w" aria-hidden="true">
-                    {[...w].map((ch, ci) => (
+                    {animUnits(w, lang).map((ch, ci) => (
                       <span key={ci} className="c">
                         {ch}
                       </span>
@@ -112,21 +118,20 @@ export default function AboutWhyChoose() {
             </h2>
           </div>
 
-          <PillButton href="/careers" label="Join us now" className="wc-cta" />
+          <PillButton href={loc("/careers")} label={t("Join us now")} className="wc-cta" />
         </div>
 
         <div className="wc-grid" data-wc-anim>
           <div>
             <p className="wc-lead">
-              Penaxis combines AI, software development, digital strategy and sales expertise to help
-              businesses operate smarter, win trust and grow faster.
+              {t("Penaxis combines AI, software development, digital strategy and sales expertise to help businesses operate smarter, win trust and grow faster.")}
             </p>
             <div className="wc-stats">
               {STATS.map((s) => (
                 <div key={s.label} className="wc-stat">
                   <div className="wc-stat-num">{s.num}</div>
-                  <div className="wc-stat-label">{s.label}</div>
-                  <p>{s.text}</p>
+                  <div className="wc-stat-label">{t(s.label)}</div>
+                  <p>{t(s.text)}</p>
                 </div>
               ))}
             </div>
@@ -137,13 +142,14 @@ export default function AboutWhyChoose() {
             <img src={MEDIA_IMG} alt="" loading="lazy" />
             <div className="wc-badge">
               <div className="wc-badge-ring">
-                <svg viewBox="0 0 160 160" fill="currentColor" role="img" aria-label="Strategy, design, technology, growth">
+                <svg viewBox="0 0 160 160" fill="currentColor" role="img" aria-label={t("Strategy, design, technology, growth")}>
                   <defs>
                     <path id="wc-badge-path" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" />
                   </defs>
-                  <text fontSize="13" fontWeight="600" letterSpacing="3">
-                    <textPath href="#wc-badge-path" textLength="382">
-                      {BADGE}
+                  <text fontSize={lang === "ar" ? 17 : 13} fontWeight="600" letterSpacing="3">
+                    {/* Arabic: stretch whole glyphs (not the gaps) so joined letters stay joined */}
+                    <textPath href="#wc-badge-path" textLength="382" lengthAdjust={lang === "ar" ? "spacingAndGlyphs" : undefined}>
+                      {t(BADGE)}
                     </textPath>
                   </text>
                 </svg>

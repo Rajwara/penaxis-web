@@ -1,3 +1,7 @@
+"use client";
+
+import { useT } from "@/components/i18n/LocaleProvider";
+
 // Single service page "Our initiative - Key benefits and outcomes" (after
 // Our process). Four benefits per service. DRAFT COPY - review before launch.
 
@@ -36,6 +40,7 @@ const ICONS = [
 ];
 
 export default function ServiceBenefits({ slug, serviceTitle }: { slug: string; serviceTitle: string }) {
+  const t = useT();
   const items = BENEFITS[slug];
   if (!items) return null;
   return (
@@ -43,9 +48,9 @@ export default function ServiceBenefits({ slug, serviceTitle }: { slug: string; 
       <div className="sbn-panel" data-nav-theme="dark">
         <div className="sbn-container">
           <div className="sbn-head">
-            <span className="sbn-eyebrow">Our initiative</span>
-            <h2 id="sbn-title" className="sbn-title">Key benefits and outcomes</h2>
-            <p className="sbn-intro">What {serviceTitle} delivers for your business, from day one to long-term growth.</p>
+            <span className="sbn-eyebrow">{t("Our initiative")}</span>
+            <h2 id="sbn-title" className="sbn-title">{t("Key benefits and outcomes")}</h2>
+            <p className="sbn-intro">{t("What {service} delivers for your business, from day one to long-term growth.", { service: t(serviceTitle) })}</p>
           </div>
           <div className="sbn-grid">
             {items.map((b, i) => (
@@ -54,8 +59,8 @@ export default function ServiceBenefits({ slug, serviceTitle }: { slug: string; 
                   <svg viewBox="0 0 24 24">{ICONS[i % ICONS.length]}</svg>
                 </span>
                 <span className="sbn-num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
+                <h3>{t(b.title)}</h3>
+                <p>{t(b.text)}</p>
               </article>
             ))}
           </div>

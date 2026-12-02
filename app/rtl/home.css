@@ -1,1 +1,36 @@
 /* Arabic (RTL) fixes: Homepage sections. Loaded only on /ar pages. */
+
+/* Video banner: the sound toggle keeps its English spot (bottom-left,
+   placed in globals.css to clear the fixed chat/locator widgets). */
+
+/* Trust strip: keep the overlapping avatar stack as designed, and run the
+   logo marquee rightwards (the track starts at the right edge in RTL). */
+html[dir="rtl"] .hv2-avatars { direction: ltr; }
+html[dir="rtl"] .hv2-logos-track { animation-name: hv2-marquee-rtl; }
+@keyframes hv2-marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(50% + 0.5rem)); }
+}
+
+/* Testimonials: progress bar fills from the right */
+html[dir="rtl"] .hv2-tst-progress { transform-origin: right center; }
+
+/* How We Work: the output arrow points left */
+html[dir="rtl"] .hv2w-output span[aria-hidden="true"] { display: inline-block; transform: scaleX(-1); }
+
+/* Featured work (HomeV2CaseStudies). The sticky horizontal scroll itself is
+   handled in the component (track slides right in RTL); here the decorative
+   pieces mirror. */
+html[dir="rtl"] .hv2c-wrap .hv2c-top-line { transform-origin: right center; }
+html[dir="rtl"] .hv2c-wrap.hv2c-js .hv2c-sub .hv2c-sub-track { transform: translateX(101%); }
+html[dir="rtl"] .hv2c-wrap.hv2c-js .hv2c-sub.in-view .hv2c-sub-track { transform: translateX(0); }
+html[dir="rtl"] .hv2c-wrap .hv2c-card-icon,
+html[dir="rtl"] .hv2c-wrap .hv2c-card-btn { left: auto; right: 2.5rem; }
+@media (max-width: 991px) {
+  html[dir="rtl"] .hv2c-wrap .hv2c-card-icon,
+  html[dir="rtl"] .hv2c-wrap .hv2c-card-btn { right: 1.75rem; }
+}
+@media (max-width: 479px) {
+  html[dir="rtl"] .hv2c-wrap .hv2c-card-icon,
+  html[dir="rtl"] .hv2c-wrap .hv2c-card-btn { right: 1rem; }
+}

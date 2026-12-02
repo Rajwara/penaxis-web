@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { pressLogos } from "@/lib/data";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 
@@ -58,6 +60,9 @@ const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export default function AboutShowcase() {
   const rootRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const t = useT();
+  const lang = useLang();
+  const title = t(TITLE);
   const showRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const bigRef = useRef<HTMLDivElement>(null);
@@ -135,7 +140,7 @@ export default function AboutShowcase() {
   return (
     <div ref={rootRef} className="cz">
       {/* Logo marquee */}
-      <div className="cz-marquee" data-cz-anim aria-label="Our clients">
+      <div className="cz-marquee" data-cz-anim aria-label={t("Our clients")}>
         <div className="cz-marquee-in">
           <div className="cz-track">
             {[0, 1].map((copy) =>
@@ -154,7 +159,7 @@ export default function AboutShowcase() {
       <section className="cz-wrap" aria-labelledby="cz-title">
         <div className="cz-dark" data-nav-theme="dark">
           <div className="cz-head" data-cz-anim>
-            <button className="cz-video-pill" type="button" onClick={openVideo} aria-label="Play video">
+            <button className="cz-video-pill" type="button" onClick={openVideo} aria-label={t("Play video")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={VIDEO_POSTER} alt="" />
               <span className="cz-play">
@@ -163,12 +168,12 @@ export default function AboutShowcase() {
                 </svg>
               </span>
             </button>
-            <h2 ref={titleRef} id="cz-title" className="cz-title" aria-label={TITLE}>
-              {TITLE.split(" ").map((w, wi) => (
+            <h2 ref={titleRef} id="cz-title" className="cz-title" aria-label={title}>
+              {title.split(" ").map((w, wi) => (
                 <span key={wi}>
                   {wi > 0 && " "}
                   <span className="w" aria-hidden="true">
-                    {[...w].map((ch, ci) => (
+                    {animUnits(w, lang).map((ch, ci) => (
                       <span key={ci} className="c">
                         {ch}
                       </span>
@@ -187,7 +192,7 @@ export default function AboutShowcase() {
             }}
             onClose={() => videoRef.current?.pause()}
           >
-            <button className="cz-modal-close" type="button" onClick={closeVideo} aria-label="Close">
+            <button className="cz-modal-close" type="button" onClick={closeVideo} aria-label={t("Close")}>
               &times;
             </button>
             <video ref={videoRef} controls playsInline preload="none" src={VIDEO_SRC} poster={VIDEO_POSTER} />
@@ -201,7 +206,7 @@ export default function AboutShowcase() {
               ))}
             </div>
 
-            <div className="cz-services" data-cz-anim role="tablist" aria-label="Our journey">
+            <div className="cz-services" data-cz-anim role="tablist" aria-label={t("Our journey")}>
               {MILESTONES.map((m, i) => (
                 <button
                   key={m.tab}
@@ -214,21 +219,21 @@ export default function AboutShowcase() {
                   <span className="cz-arrow">
                     <Arrow />
                   </span>
-                  {m.tab}
+                  {t(m.tab)}
                 </button>
               ))}
             </div>
 
             <div className="cz-contact" data-cz-anim aria-live="polite">
-              <div className="cz-label">{current.label}</div>
-              <div className="cz-mo-title">{current.title}</div>
+              <div className="cz-label">{t(current.label)}</div>
+              <div className="cz-mo-title">{t(current.title)}</div>
               <div className="cz-mo-num">{current.value}</div>
-              <div className="cz-link">{current.caption}</div>
-              <p className="cz-mo-copy">{current.text}</p>
+              <div className="cz-link">{t(current.caption)}</div>
+              <p className="cz-mo-copy">{t(current.text)}</p>
             </div>
 
             <div ref={bigRef} className="cz-big" aria-hidden="true">
-              {BIG}
+              {t(BIG)}
             </div>
           </div>
         </div>

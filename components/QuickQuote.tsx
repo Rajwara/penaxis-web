@@ -7,6 +7,7 @@ import ContactMethodSelect from "./ContactMethodSelect";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import { submitForm } from "@/lib/submitForm";
+import { useT } from "./i18n/LocaleProvider";
 
 // Fixed vertical tab on the left edge of the viewport. Clicking it opens a
 // modal with a short lead-capture form (name, email, phone, preferred
@@ -16,6 +17,7 @@ import { submitForm } from "@/lib/submitForm";
 const CONTACT_METHODS = ["WhatsApp", "Message", "Call", "Email"];
 
 export default function QuickQuote() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -55,13 +57,13 @@ export default function QuickQuote() {
   return (
     <>
       <button type="button" className="qq-tab" onClick={() => setOpen(true)}>
-        LET&apos;S CHAT
+        {t("LET'S CHAT")}
       </button>
 
       {open && (
         <div className="qq-overlay" onClick={closeAndReset}>
-          <div className="qq-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Request a quick quote">
-            <button type="button" className="qq-close" onClick={closeAndReset} aria-label="Close">
+          <div className="qq-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("Request a quick quote")}>
+            <button type="button" className="qq-close" onClick={closeAndReset} aria-label={t("Close")}>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
               </svg>
@@ -74,17 +76,16 @@ export default function QuickQuote() {
                     <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <h3>Thanks - got it!</h3>
-                <p>We&apos;ll reach out using your preferred contact method shortly.</p>
+                <h3>{t("Thanks - got it!")}</h3>
+                <p>{t("We'll reach out using your preferred contact method shortly.")}</p>
                 <PillButton label="Close" onClick={closeAndReset} block className="qq-pill" />
               </div>
             ) : (
               <>
-                <p className="qq-eyebrow">Let&apos;s talk</p>
-                <h3 className="qq-title">Get a Quick Quote</h3>
+                <p className="qq-eyebrow">{t("Let's talk")}</p>
+                <h3 className="qq-title">{t("Get a Quick Quote")}</h3>
                 <p className="qq-sub">
-                  Share a few details and we&apos;ll get back to you fast - or reach us directly
-                  at {contact.email}.
+                  {t("Share a few details and we'll get back to you fast - or reach us directly at {email}.", { email: contact.email })}
                 </p>
 
                 <form
@@ -97,25 +98,25 @@ export default function QuickQuote() {
                       await submitForm("Quick Quote modal", form);
                       setSubmitted(true);
                     } catch (err) {
-                      setError(err instanceof Error ? err.message : "Something went wrong.");
+                      setError(t(err instanceof Error ? err.message : "Something went wrong."));
                     } finally {
                       setSubmitting(false);
                     }
                   }}
                 >
                   <label className="qq-field">
-                    <span>Name</span>
+                    <span>{t("Name")}</span>
                     <input
                       type="text"
                       name="name"
-                      placeholder="Your name"
+                      placeholder={t("Your name")}
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                     />
                   </label>
                   <label className="qq-field">
-                    <span>Email</span>
+                    <span>{t("Email")}</span>
                     <input
                       type="email"
                       name="email"
@@ -126,7 +127,7 @@ export default function QuickQuote() {
                     />
                   </label>
                   <label className="qq-field">
-                    <span>Phone number</span>
+                    <span>{t("Phone number")}</span>
                     <input
                       type="tel"
                       name="phone"
@@ -137,7 +138,7 @@ export default function QuickQuote() {
                     />
                   </label>
                   <div className="qq-field">
-                    <span id="qq-method-label">Preferred way to contact</span>
+                    <span id="qq-method-label">{t("Preferred way to contact")}</span>
                     <ContactMethodSelect
                       name="contactMethod"
                       labelId="qq-method-label"

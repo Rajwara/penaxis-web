@@ -9,6 +9,7 @@ import ContactBanner from "@/components/contact-v2/ContactBanner";
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
 import PillButton from "@/components/PillButton";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // Main contact page content (/contact-us; first built at /contact-v2), ported from a client-supplied contact page template:
 // a photo banner (ContactBanner), a "get in touch" section with contact info
@@ -46,6 +47,7 @@ const SOCIALS = [
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactV2() {
+  const t = useT();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", company_website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -91,34 +93,33 @@ export default function ContactV2() {
       <section className="cv2-contact">
         <div className="cv2-container cv2-contact-grid">
           <div className="cv2-left">
-            <div className="cv2-subtitle">Get in touch</div>
-            <h2>We are always ready to help you and answer your questions</h2>
+            <div className="cv2-subtitle">{t("Get in touch")}</div>
+            <h2>{t("We are always ready to help you and answer your questions")}</h2>
             <p className="cv2-lead">
-              Have a project in mind or a question about our services? Reach out and our team will get
-              back to you within one business day.
+              {t("Have a project in mind or a question about our services? Reach out and our team will get back to you within one business day.")}
             </p>
 
             <div className="cv2-info-grid">
               <div>
-                <h6>Call Us</h6>
+                <h6>{t("Call Us")}</h6>
                 <p>
                   <a href={tel(contact.phone)}>{contact.phone}</a>
                 </p>
               </div>
               <div>
-                <h6>Email</h6>
+                <h6>{t("Email")}</h6>
                 <p>
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </p>
               </div>
               {offices.map((o) => (
                 <div key={o.city}>
-                  <h6>{o.city} Office</h6>
+                  <h6>{t(`${o.city} Office`)}</h6>
                   <p>{o.address}</p>
                 </div>
               ))}
               <div>
-                <h6>Social network</h6>
+                <h6>{t("Social network")}</h6>
                 <div className="cv2-socials">
                   {SOCIALS.map((s) => (
                     <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
@@ -133,30 +134,30 @@ export default function ContactV2() {
           </div>
 
           <div className="cv2-form-card" id="contact-form">
-            <h3>Get in Touch</h3>
-            <p className="cv2-lead">Tell us about your goals and we&apos;ll show you how we can help your business grow.</p>
+            <h3>{t("Get in Touch")}</h3>
+            <p className="cv2-lead">{t("Tell us about your goals and we'll show you how we can help your business grow.")}</p>
             <form onSubmit={onSubmit}>
               <div className="cv2-field">
-                <label htmlFor="cv2-name">Full Name *</label>
-                <input id="cv2-name" type="text" placeholder="Full name" required maxLength={256} value={form.name} onChange={update("name")} />
+                <label htmlFor="cv2-name">{t("Full Name *")}</label>
+                <input id="cv2-name" type="text" placeholder={t("Full name")} required maxLength={256} value={form.name} onChange={update("name")} />
               </div>
               <div className="cv2-field">
-                <label htmlFor="cv2-email">Email *</label>
-                <input id="cv2-email" type="email" placeholder="Email" required maxLength={256} value={form.email} onChange={update("email")} />
+                <label htmlFor="cv2-email">{t("Email *")}</label>
+                <input id="cv2-email" type="email" placeholder={t("Email")} required maxLength={256} value={form.email} onChange={update("email")} />
               </div>
               <div className="cv2-field">
-                <label htmlFor="cv2-subject">Subject</label>
-                <input id="cv2-subject" type="text" placeholder="Subject" maxLength={256} value={form.subject} onChange={update("subject")} />
+                <label htmlFor="cv2-subject">{t("Subject")}</label>
+                <input id="cv2-subject" type="text" placeholder={t("Subject")} maxLength={256} value={form.subject} onChange={update("subject")} />
               </div>
               <div className="cv2-field">
-                <label htmlFor="cv2-message">Message</label>
-                <textarea id="cv2-message" placeholder="Message" maxLength={5000} value={form.message} onChange={update("message")} />
+                <label htmlFor="cv2-message">{t("Message")}</label>
+                <textarea id="cv2-message" placeholder={t("Message")} maxLength={5000} value={form.message} onChange={update("message")} />
               </div>
               {/* Honeypot — hidden from people, filled by bots */}
               <input className="cv2-hp" type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company_website} onChange={update("company_website")} />
-              <PillButton type="submit" label={status === "sending" ? "Sending…" : "Send a message"} disabled={status === "sending"} className="cv2-submit" />
-              {status === "sent" && <p className="cv2-form-msg" role="status">Thanks! Your message has been sent.</p>}
-              {status === "error" && <p className="cv2-form-msg is-error" role="alert">{error}</p>}
+              <PillButton type="submit" label={t(status === "sending" ? "Sending…" : "Send a message")} disabled={status === "sending"} className="cv2-submit" />
+              {status === "sent" && <p className="cv2-form-msg" role="status">{t("Thanks! Your message has been sent.")}</p>}
+              {status === "error" && <p className="cv2-form-msg is-error" role="alert">{t(error)}</p>}
             </form>
           </div>
         </div>

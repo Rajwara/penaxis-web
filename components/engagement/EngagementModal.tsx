@@ -3,12 +3,14 @@
 import { useEffect, useRef } from "react";
 import EngagementForm from "./EngagementForm";
 import type { EngagementModel } from "@/lib/engagementForms";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // Large modal on desktop, full screen on phones (CSS). Uses the native
 // <dialog> for focus trapping and Escape-to-close. The opener puts the
 // form's own URL (/get-started/<model>) in the address bar while it is
 // open, so Back closes it and the link can be shared.
 export default function EngagementModal({ model, onClose }: { model: EngagementModel | null; onClose: () => void }) {
+  const t = useT();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function EngagementModal({ model, onClose }: { model: EngagementM
     <dialog
       ref={ref}
       className="ef-dialog"
-      aria-label="Engagement enquiry"
+      aria-label={t("Engagement enquiry")}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

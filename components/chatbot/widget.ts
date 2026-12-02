@@ -4,21 +4,45 @@
    components/chatbot/Chatbot.tsx. All content comes from real site data
    passed in from the layout: services, sub-services, case studies, industry
    challenges, engagement models and contact details. Class names use the
-   pxc- / pxr- / pxm- prefixes (the site already uses cb-*). */
+   pxc- / pxr- / pxm- prefixes (the site already uses cb-*).
+
+   Language: the English text below is the source. On the Arabic site
+   (DATA.lang === "ar") every string goes through `t` (the Arabic dictionary,
+   see lib/i18n/ar/chatbot.ts) and internal links go to /ar/... where an
+   Arabic page exists. Choices (needs, stages, industries...) are kept in
+   English internally and only translated for display, so leads reach the
+   team in English. */
+
+import { translateWith, localizeHref, englishPath } from "@/lib/i18n";
 
 export type ChatbotData = {
-  services: { slug: string; title: string; desc: string; included: string[] }[];
-  projects: { slug: string; title: string; desc: string; industry: string; services: string[]; illustrative: boolean }[];
-  industryPages: Record<string, string>; // page slug -> industry title
-  challenges: Record<string, string[]>; // industry title -> challenge titles
+  lang?: "en" | "ar";
+  // title/desc/included are display text (translated on the Arabic site);
+  // titleEn/includedEn keep the English for leads and keyword matching.
+  services: { slug: string; title: string; desc: string; included: string[]; titleEn?: string; includedEn?: string[] }[];
+  // industry stays English (matching, links); industryLabel is display text
+  projects: { slug: string; title: string; desc: string; industry: string; industryLabel?: string; services: string[]; illustrative: boolean }[];
+  industryPages: Record<string, string>; // page slug -> industry title (English)
+  challenges: Record<string, string[]>; // industry title (English) -> challenge titles (display)
+  industryNames?: Record<string, string>; // English industry -> display name (Arabic site)
   contact: { email: string; phone: string };
 };
 
-export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
+type Translate = (text: string, vars?: Record<string, string | number>) => string;
+
+export function mountChatbot(root: HTMLElement, DATA: ChatbotData, t?: Translate) {
+  const AR = DATA.lang === "ar";
+  const LANG = AR ? "ar" : "en";
+  const T = (s, v) => (t ? t(s, v) : translateWith(null, s, v));
+  const IN = (x) => (x ? (DATA.industryNames && DATA.industryNames[x]) || T(x) : x); // industry display name
+  const L = (u) => localizeHref(u, LANG); // internal link for this language
+  const iso = (x) => (AR ? "\u2068" + x + "\u2069" : x); // keep emails / phone numbers LTR inside Arabic text
+  const ARROW = AR ? "←" : "→";
+  const DEFAULT_PH = T("Ask about services, pricing or our work…");
   const CONFIG = {
     botName: "Paxi",
     brand: "Penaxis",
-    responseTime: "Our team replies within one business day.",
+    responseTime: T("Our team replies within one business day."),
     contactUrl: "/contact-us",
     faqUrl: "/faqs",
     email: DATA.contact.email,
@@ -100,7 +124,7 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
 
   /* ---------- page context (industry / service pages) ---------- */
   function context() {
-    const p = location.pathname.split("/").filter(Boolean);
+    const p = englishPath(location.pathname).split("/").filter(Boolean);
     if (p[0] === "industries" && p[1] && DATA.industryPages[p[1]]) return { industry: DATA.industryPages[p[1]] };
     if (p[0] === "services" && p[1] && CONFIG.services[p[1]]) return { service: p[1] };
     return {};
@@ -108,24 +132,24 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
 
   /* ---------- UI ---------- */
   root.innerHTML = `
- <div class="pxc-teaser" id="pxcTeaser"><span></span><button type="button" aria-label="Dismiss">×</button></div>
- <button type="button" class="pxc-launcher" id="pxcLauncher" aria-label="Chat with ${CONFIG.botName}"></button>
- <div class="pxc-page-roamer" id="pxcPageRoamer" title="${CONFIG.botName}. Say hi."></div>
- <section class="pxc-panel" role="dialog" aria-label="${CONFIG.botName} chat">
+ <div class="pxc-teaser" id="pxcTeaser"><span></span><button type="button" aria-label="${T("Dismiss")}">×</button></div>
+ <button type="button" class="pxc-launcher" id="pxcLauncher" aria-label="${T("Chat with {bot}", { bot: CONFIG.botName })}"></button>
+ <div class="pxc-page-roamer" id="pxcPageRoamer" title="${T("{bot}. Say hi.", { bot: CONFIG.botName })}"></div>
+ <section class="pxc-panel" role="dialog" aria-label="${T("{bot} chat", { bot: CONFIG.botName })}">
   <header class="pxc-head">
    <div class="pxc-avatar" id="pxcAvatar"></div>
-   <div class="pxc-who"><h2 class="pxc-name">${CONFIG.botName}</h2><p class="pxc-status"><span class="pxc-dot"></span>AI assistant · ${CONFIG.brand}</p></div>
-   <button type="button" class="pxc-icon" id="pxcReset" aria-label="Start a new conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
-   <button type="button" class="pxc-icon" id="pxcClose" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <div class="pxc-who"><h2 class="pxc-name">${CONFIG.botName}</h2><p class="pxc-status"><span class="pxc-dot"></span>${T("AI assistant · {brand}", { brand: CONFIG.brand })}</p></div>
+   <button type="button" class="pxc-icon" id="pxcReset" aria-label="${T("Start a new conversation")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+   <button type="button" class="pxc-icon" id="pxcClose" aria-label="${T("Close chat")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
   <div class="pxc-body" id="pxcBody">
    <div class="pxc-scroll" id="pxcScroll"><div class="pxc-list" id="pxcList" aria-live="polite"></div></div>
-   <div class="pxc-roamer" id="pxcRoamer" title="${CONFIG.botName}. Say hi."></div>
+   <div class="pxc-roamer" id="pxcRoamer" title="${T("{bot}. Say hi.", { bot: CONFIG.botName })}"></div>
   </div>
   <div class="pxc-foot">
-   <form class="pxc-form" id="pxcForm"><input class="pxc-input" id="pxcInput" placeholder="Ask about services, pricing or our work…" autocomplete="off" maxlength="1500" aria-label="Message">
-    <button class="pxc-send" id="pxcSend" disabled aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
-   <p class="pxc-note">Please don't share sensitive data here. <a href="${CONFIG.privacyUrl}">Privacy</a></p>
+   <form class="pxc-form" id="pxcForm"><input class="pxc-input" id="pxcInput" placeholder="${DEFAULT_PH}" autocomplete="off" maxlength="1500" aria-label="${T("Message")}"${AR ? ' dir="auto"' : ""}>
+    <button class="pxc-send" id="pxcSend" disabled aria-label="${T("Send")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+   <p class="pxc-note">${T("Please don't share sensitive data here.")} <a href="${CONFIG.privacyUrl}">${T("Privacy")}</a></p>
   </div>
  </section>`;
 
@@ -160,7 +184,7 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
   const teaser = $("pxcTeaser");
   function teaserText() {
     const c = context();
-    return c.industry ? `Working in ${c.industry}? See what we've built.` : c.service ? `Questions about ${CONFIG.services[c.service].title}? I can help.` : `Hi, I'm ${CONFIG.botName}! Need help finding the right service?`;
+    return c.industry ? T("Working in {industry}? See what we've built.", { industry: IN(c.industry) }) : c.service ? T("Questions about {service}? I can help.", { service: CONFIG.services[c.service].title }) : T("Hi, I'm {bot}! Need help finding the right service?", { bot: CONFIG.botName });
   }
   teaser.querySelector("span").textContent = teaserText();
   later(() => { if (!root.classList.contains("pxc-open")) teaser.classList.add("show"); }, CONFIG.teaserDelay);
@@ -172,11 +196,11 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
   const bottom = () => requestAnimationFrame(() => (scroll.scrollTop = scroll.scrollHeight));
   let history = [], state = {};
 
-  function addUser(text) { history.push({ who: "user", text }); const m = document.createElement("div"); m.className = "pxc-msg pxc-msg--user"; m.innerHTML = `<div class="pxc-bubble">${esc(text)}</div>`; list.appendChild(m); bottom(); }
+  function addUser(text) { history.push({ who: "user", text }); const m = document.createElement("div"); m.className = "pxc-msg pxc-msg--user"; m.innerHTML = `<div class="pxc-bubble"${AR ? ' dir="auto"' : ""}>${esc(text)}</div>`; list.appendChild(m); bottom(); }
   function renderBot(r) {
     const m = document.createElement("div"); m.className = "pxc-msg pxc-msg--bot";
     if (r.text) m.insertAdjacentHTML("beforeend", `<div class="pxc-bubble">${md(r.text)}</div>`);
-    if (r.cards && r.cards.length) m.insertAdjacentHTML("beforeend", '<div class="pxc-cards">' + r.cards.map((c) => `<div class="pxc-card"><small>${esc(c.tag || "")}</small><h4>${esc(c.title)}</h4><p>${esc(c.desc || "")}</p>${c.url ? `<a href="${esc(c.url)}">${esc(c.cta || "Read case study")} →</a>` : ""}</div>`).join("") + "</div>");
+    if (r.cards && r.cards.length) m.insertAdjacentHTML("beforeend", '<div class="pxc-cards">' + r.cards.map((c) => `<div class="pxc-card"><small>${esc(c.tag || "")}</small><h4>${esc(c.title)}</h4><p>${esc(c.desc || "")}</p>${c.url ? `<a href="${esc(L(c.url))}">${esc(c.cta || T("Read case study"))} ${ARROW}</a>` : ""}</div>`).join("") + "</div>");
     if (r.brief) m.insertAdjacentHTML("beforeend", '<div class="pxc-brief">' + Object.entries(r.brief).filter(([, v]) => v).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("") + "</div>");
     if (r.chips && r.chips.length) {
       const c = document.createElement("div"); c.className = "pxc-chips";
@@ -197,24 +221,24 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
     next();
   }
   const chip = (label, action, primary) => ({ label, action, primary });
-  const menuChips = () => [chip("Help me choose a service", { do: "recommend" }, true), chip("Get a quote", { do: "brief" }), chip("See similar work", { do: "work" }), chip("Pricing and ways to work", { do: "pricing" }), chip("Read our FAQs", { do: "link", url: CONFIG.faqUrl, same: true }), chip("Talk to a person", { do: "human" })];
-  const hi = `Hi, I'm ${CONFIG.botName}, the ${CONFIG.brand} assistant.`;
+  const menuChips = () => [chip(T("Help me choose a service"), { do: "recommend" }, true), chip(T("Get a quote"), { do: "brief" }), chip(T("See similar work"), { do: "work" }), chip(T("Pricing and ways to work"), { do: "pricing" }), chip(T("Read our FAQs"), { do: "link", url: CONFIG.faqUrl, same: true }), chip(T("Talk to a person"), { do: "human" })];
+  const hi = T("Hi, I'm {bot}, the {brand} assistant.", { bot: CONFIG.botName, brand: CONFIG.brand });
 
   function greet() {
     const c = context(); let r;
-    if (c.industry) r = { text: `${hi} Working in **${c.industry}**? I can show what we've built and the challenges we help businesses like yours solve.`, chips: [chip("Common challenges", { do: "usecases" }), chip("Show work in this industry", { do: "work", query: { industry: c.industry } }), chip("Scope a project", { do: "brief", preset: { industry: c.industry } }, true), chip("Talk to a person", { do: "human" })] };
-    else if (c.service) { const s = CONFIG.services[c.service]; r = { text: `${hi} You're looking at **${s.title}**. I can explain what's included, show projects like it, or help you scope yours.`, chips: [chip("What's included?", { do: "included", slug: c.service }), chip("Show similar work", { do: "work", query: { service: c.service } }), chip("Scope this with me", { do: "brief", preset: { service: c.service } }, true), chip("Pricing and ways to work", { do: "pricing" })] }; }
-    else r = { text: `${hi} I can help you pick the right service, show work like yours, or start a quote. What brings you here?`, chips: menuChips() };
+    if (c.industry) r = { text: hi + " " + T("Working in **{industry}**? I can show what we've built and the challenges we help businesses like yours solve.", { industry: IN(c.industry) }), chips: [chip(T("Common challenges"), { do: "usecases" }), chip(T("Show work in this industry"), { do: "work", query: { industry: c.industry } }), chip(T("Scope a project"), { do: "brief", preset: { industry: c.industry } }, true), chip(T("Talk to a person"), { do: "human" })] };
+    else if (c.service) { const s = CONFIG.services[c.service]; r = { text: hi + " " + T("You're looking at **{service}**. I can explain what's included, show projects like it, or help you scope yours.", { service: s.title }), chips: [chip(T("What's included?"), { do: "included", slug: c.service }), chip(T("Show similar work"), { do: "work", query: { service: c.service } }), chip(T("Scope this with me"), { do: "brief", preset: { service: c.service } }, true), chip(T("Pricing and ways to work"), { do: "pricing" })] }; }
+    else r = { text: hi + " " + T("I can help you pick the right service, show work like yours, or start a quote. What brings you here?"), chips: menuChips() };
     r.mood = "happy"; reply(r);
   }
 
   function run(a) {
     switch (a.do) {
-      case "menu": return reply({ text: "Sure. What would you like to do next? You can also type a question.", chips: menuChips() });
+      case "menu": return reply({ text: T("Sure. What would you like to do next? You can also type a question."), chips: menuChips() });
 
-      case "recommend": state = { rec: {} }; return reply({ text: "Let's find the right fit. What are you trying to get done?", chips: CONFIG.needs.map((n, i) => chip(n.label, { do: "rec-need", i })) });
-      case "rec-need": state.rec.need = CONFIG.needs[a.i]; return reply({ text: "Got it. Where are you today?", chips: CONFIG.stages.map((s) => chip(s, { do: "rec-stage", s })) });
-      case "rec-stage": state.rec.stage = a.s; return reply({ text: "Which industry are you in? I'll pick examples that match.", chips: [...CONFIG.industries.map((s) => chip(s, { do: "rec-ind", s })), chip("Other / skip", { do: "rec-ind", s: null })] });
+      case "recommend": state = { rec: {} }; return reply({ text: T("Let's find the right fit. What are you trying to get done?"), chips: CONFIG.needs.map((n, i) => chip(T(n.label), { do: "rec-need", i })) });
+      case "rec-need": state.rec.need = CONFIG.needs[a.i]; return reply({ text: T("Got it. Where are you today?"), chips: CONFIG.stages.map((s) => chip(T(s), { do: "rec-stage", s })) });
+      case "rec-stage": state.rec.stage = a.s; return reply({ text: T("Which industry are you in? I'll pick examples that match."), chips: [...CONFIG.industries.map((s) => chip(IN(s), { do: "rec-ind", s })), chip(T("Other / skip"), { do: "rec-ind", s: null })] });
       case "rec-ind": state.rec.industry = a.s; return reply(recommend(state.rec));
 
       case "brief": state = { brief: { ...(a.preset || {}) } }; return briefNext(true);
@@ -225,58 +249,70 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
       case "brief-send": return sendBrief();
 
       case "work": {
-        if (!a.query) return reply({ text: "What kind of work would you like to see?", chips: DATA.services.map((s) => chip(s.title, { do: "work", query: { service: s.slug } })) });
+        if (!a.query) return reply({ text: T("What kind of work would you like to see?"), chips: DATA.services.map((s) => chip(s.title, { do: "work", query: { service: s.slug } })) });
         const p = matchProjects(a.query).slice(0, 4);
-        if (!p.length) return reply({ text: "I don't have a public example for that yet. Our team can walk you through similar builds on a call.", mood: "oops", chips: [chip("Talk to a person", { do: "human" }), chip("More options", { do: "menu" })] });
+        if (!p.length) return reply({ text: T("I don't have a public example for that yet. Our team can walk you through similar builds on a call."), mood: "oops", chips: [chip(T("Talk to a person"), { do: "human" }), chip(T("More options"), { do: "menu" })] });
         const all = a.query.industry ? `/case-studies?by=industry&filter=${encodeURIComponent(a.query.industry)}#browse` : a.query.service ? `/case-studies?by=service&filter=${a.query.service}#browse` : "/case-studies";
-        return reply({ text: "Here's some of our work:", cards: p.map(card), chips: [chip("Get a quote", { do: "brief", preset: a.query.industry ? { industry: a.query.industry } : {} }, true), chip("See all case studies", { do: "link", url: all, same: true }), chip("More options", { do: "menu" })] });
+        return reply({ text: T("Here's some of our work:"), cards: p.map(card), chips: [chip(T("Get a quote"), { do: "brief", preset: a.query.industry ? { industry: a.query.industry } : {} }, true), chip(T("See all case studies"), { do: "link", url: all, same: true }), chip(T("More options"), { do: "menu" })] });
       }
 
       case "usecases": {
         const ind = context().industry; const u = (ind && DATA.challenges[ind]) || [];
         if (!u.length) return run({ do: "work", query: ind ? { industry: ind } : undefined });
-        return reply({ text: `Challenges we help ${ind.toLowerCase()} businesses solve:\n${u.map((x) => "- " + x).join("\n")}`, chips: [chip("Show work in this industry", { do: "work", query: { industry: ind } }), chip("Scope a project", { do: "brief", preset: { industry: ind } }, true), chip("More options", { do: "menu" })] });
+        return reply({ text: T("Challenges we help {industry} businesses solve:", { industry: AR ? IN(ind) : ind.toLowerCase() }) + "\n" + u.map((x) => "- " + x).join("\n"), chips: [chip(T("Show work in this industry"), { do: "work", query: { industry: ind } }), chip(T("Scope a project"), { do: "brief", preset: { industry: ind } }, true), chip(T("More options"), { do: "menu" })] });
       }
 
-      case "included": { const s = CONFIG.services[a.slug]; return reply({ text: `**${s.title}** covers:\n${s.included.map((x) => "- " + x).join("\n")}`, cards: [{ tag: "Service", title: s.title, desc: s.desc, url: "/services/" + s.slug, cta: "View the service" }], chips: [chip("Show similar work", { do: "work", query: { service: a.slug } }), chip("Scope this with me", { do: "brief", preset: { service: a.slug } }, true), chip("Pricing and ways to work", { do: "pricing" })] }); }
+      case "included": { const s = CONFIG.services[a.slug]; return reply({ text: T("**{service}** covers:", { service: s.title }) + "\n" + s.included.map((x) => "- " + x).join("\n"), cards: [{ tag: T("Service"), title: s.title, desc: s.desc, url: "/services/" + s.slug, cta: T("View the service") }], chips: [chip(T("Show similar work"), { do: "work", query: { service: a.slug } }), chip(T("Scope this with me"), { do: "brief", preset: { service: a.slug } }, true), chip(T("Pricing and ways to work"), { do: "pricing" })] }); }
+
+      case "services": return reply({ text: T("Here's what we do. Pick one to see what's included:"), chips: [...DATA.services.map((s) => chip(s.title, { do: "included", slug: s.slug })), chip(T("Help me choose a service"), { do: "recommend" }, true), chip(T("See all services"), { do: "link", url: "/services", same: true })] });
+
+      case "industries": return reply({ text: T("We work with businesses across many industries. Which one is yours?"), chips: [...CONFIG.industries.map((s) => chip(IN(s), { do: "work", query: { industry: s } })), chip(T("See all industries"), { do: "link", url: "/industries", same: true })] });
 
       case "pricing": return reply([
-        { text: "Every project gets a real quote after a short discovery call, because cost depends on scope, integrations and data. You can work with us in three ways:", cards: CONFIG.offers.map((o) => ({ tag: o.tag, title: o.name, desc: o.desc, url: o.url, cta: "Start here" })) },
-        { text: "Want a number for your project?", chips: [chip("Get a quote for my project", { do: "brief" }, true), chip("Talk to a person", { do: "human" }), chip("More options", { do: "menu" })] },
+        { text: T("Every project gets a real quote after a short discovery call, because cost depends on scope, integrations and data. You can work with us in three ways:"), cards: CONFIG.offers.map((o) => ({ tag: T(o.tag), title: T(o.name), desc: T(o.desc), url: o.url, cta: T("Start here") })) },
+        { text: T("Want a number for your project?"), chips: [chip(T("Get a quote for my project"), { do: "brief" }, true), chip(T("Talk to a person"), { do: "human" }), chip(T("More options"), { do: "menu" })] },
       ]);
 
-      case "human": return reply({ text: `Happy to connect you with the team. ${CONFIG.responseTime}`, chips: [chip("Send a message", { do: "link", url: CONFIG.contactUrl, same: true }, true), chip(`Email ${CONFIG.email}`, { do: "link", url: "mailto:" + CONFIG.email }), chip(`Call ${CONFIG.phone}`, { do: "link", url: "tel:" + CONFIG.phone.replace(/[^+\d]/g, "") })] });
+      case "human": return reply({ text: T("Happy to connect you with the team.") + " " + CONFIG.responseTime, chips: [chip(T("Send a message"), { do: "link", url: CONFIG.contactUrl, same: true }, true), chip(T("Email {email}", { email: iso(CONFIG.email) }), { do: "link", url: "mailto:" + CONFIG.email }), chip(T("Call {phone}", { phone: iso(CONFIG.phone) }), { do: "link", url: "tel:" + CONFIG.phone.replace(/[^+\d]/g, "") })] });
 
-      case "link":
-        reply({ text: a.url.startsWith("mailto:") || a.url.startsWith("tel:") ? "Opening that for you now." : "Taking you there now.", chips: [chip("More options", { do: "menu" })] });
-        return later(() => { if (a.url.startsWith("mailto:") || a.url.startsWith("tel:") || a.same) location.href = a.url; else window.open(a.url, "_blank"); }, 900);
+      case "link": {
+        const url = L(a.url);
+        reply({ text: url.startsWith("mailto:") || url.startsWith("tel:") ? T("Opening that for you now.") : T("Taking you there now."), chips: [chip(T("More options"), { do: "menu" })] });
+        return later(() => { if (url.startsWith("mailto:") || url.startsWith("tel:") || a.same) location.href = url; else window.open(url, "_blank"); }, 900);
+      }
     }
   }
 
   function briefNext(first) {
-    const b = state.brief, intro = first ? "Happy to help you get a quote. It takes about a minute, and you'll check everything before it's sent. " : "";
-    if (!b.need) return reply({ text: intro + "First, what do you need help with?", chips: CONFIG.needs.map((n, i) => chip(n.label, { do: "brief-need", i })) });
-    if (!b.stage) return reply({ text: intro + "Where are you today?", chips: CONFIG.stages.map((s) => chip(s, { do: "brief-stage", s })) });
-    if (!b.timeline) return reply({ text: "When would you like to start?", chips: CONFIG.timelines.map((s) => chip(s, { do: "brief-time", s })) });
-    const Q = { details: "In a sentence or two, what do you want to build or fix?", name: "Thanks. What's your name?", email: "What's your work email? We'll send next steps there.", company: "And which company are you with?" };
-    const PH = { details: "Describe your project…", name: "Your name", email: "you@company.com", company: "Company name" };
-    for (const k of ["details", "name", "email", "company"]) if (!b[k]) { state.collect = k; input.placeholder = PH[k]; return reply({ text: Q[k], chips: k === "company" || k === "details" ? [chip("Skip this", { do: "brief-skip" })] : [chip("Cancel", { do: "menu" })] }); }
-    state.collect = null; input.placeholder = "Ask about services, pricing or our work…";
+    const b = state.brief, intro = first ? T("Happy to help you get a quote. It takes about a minute, and you'll check everything before it's sent.") + " " : "";
+    if (!b.need) return reply({ text: intro + T("First, what do you need help with?"), chips: CONFIG.needs.map((n, i) => chip(T(n.label), { do: "brief-need", i })) });
+    if (!b.stage) return reply({ text: intro + T("Where are you today?"), chips: CONFIG.stages.map((s) => chip(T(s), { do: "brief-stage", s })) });
+    if (!b.timeline) return reply({ text: T("When would you like to start?"), chips: CONFIG.timelines.map((s) => chip(T(s), { do: "brief-time", s })) });
+    const Q = { details: T("In a sentence or two, what do you want to build or fix?"), name: T("Thanks. What's your name?"), email: T("What's your work email? We'll send next steps there."), company: T("And which company are you with?") };
+    const PH = { details: T("Describe your project…"), name: T("Your name"), email: "you@company.com", company: T("Company name") };
+    for (const k of ["details", "name", "email", "company"]) if (!b[k]) { state.collect = k; input.placeholder = PH[k]; return reply({ text: Q[k], chips: k === "company" || k === "details" ? [chip(T("Skip this"), { do: "brief-skip" })] : [chip(T("Cancel"), { do: "menu" })] }); }
+    state.collect = null; input.placeholder = DEFAULT_PH;
     const svc = b.service && CONFIG.services[b.service];
-    return reply({ text: `Here's your brief. Check it, then send it to the team. By sending, you agree to our privacy policy.`, mood: "happy", brief: { Need: b.need, Service: svc && svc.title, Industry: b.industry, Stage: b.stage, Timeline: b.timeline, Details: b.details, Name: b.name, Email: b.email, Company: b.company }, chips: [chip("Send to the Penaxis team", { do: "brief-send" }, true), chip("Start over", { do: "brief" })] });
+    // b.need / stage / timeline / industry are English; translate for display only
+    const brief = AR
+      ? { [T("Need")]: T(b.need), [T("Service")]: svc && svc.title, [T("Industry")]: IN(b.industry), [T("Stage")]: T(b.stage), [T("Timeline")]: T(b.timeline), [T("Details")]: b.details, [T("Name")]: b.name, [T("Email")]: b.email, [T("Company")]: b.company }
+      : { Need: b.need, Service: svc && svc.title, Industry: b.industry, Stage: b.stage, Timeline: b.timeline, Details: b.details, Name: b.name, Email: b.email, Company: b.company };
+    return reply({ text: T("Here's your brief. Check it, then send it to the team. By sending, you agree to our privacy policy."), mood: "happy", brief, chips: [chip(T("Send to the {brand} team", { brand: CONFIG.brand }), { do: "brief-send" }, true), chip(T("Start over"), { do: "brief" })] });
   }
 
   async function sendBrief() {
     const b = state.brief, svc = b.service && CONFIG.services[b.service];
-    const fields = { name: b.name || "", email: b.email || "", Company: b.company && b.company !== "—" ? b.company : "", Need: b.need || "", Service: svc ? svc.title : "", Industry: b.industry || "", Stage: b.stage || "", Timeline: b.timeline || "", Details: b.details && b.details !== "—" ? b.details : "", "Source page": location.href };
+    // field keys and choice values stay English (the lead email is English)
+    const fields = { name: b.name || "", email: b.email || "", Company: b.company && b.company !== "—" ? b.company : "", Need: b.need || "", Service: svc ? svc.titleEn || svc.title : "", Industry: b.industry || "", Stage: b.stage || "", Timeline: b.timeline || "", Details: b.details && b.details !== "—" ? b.details : "", "Source page": location.href };
+    if (AR) fields.Language = "Arabic";
     chatRoam.pause("think"); setMood(avatarBot, "think");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: `Chatbot (${CONFIG.botName})`, fields }) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: `Chatbot (${CONFIG.botName})` + (AR ? " — Arabic" : ""), fields }) });
       if (!res.ok) throw new Error();
       state = {};
-      return reply({ text: `Sent! Thanks, ${b.name}. ${CONFIG.responseTime}`, mood: "happy", chips: [chip("See similar work", { do: "work", query: b.service ? { service: b.service } : undefined }), chip("More options", { do: "menu" })] });
+      return reply({ text: T("Sent! Thanks, {name}.", { name: b.name }) + " " + CONFIG.responseTime, mood: "happy", chips: [chip(T("See similar work"), { do: "work", query: b.service ? { service: b.service } : undefined }), chip(T("More options"), { do: "menu" })] });
     } catch (e) {
-      return reply({ text: `Sorry, that didn't go through. You can email us at ${CONFIG.email} or try again.`, mood: "oops", chips: [chip("Try again", { do: "brief-send" }, true), chip(`Email ${CONFIG.email}`, { do: "link", url: "mailto:" + CONFIG.email })] });
+      return reply({ text: T("Sorry, that didn't go through. You can email us at {email} or try again.", { email: iso(CONFIG.email) }), mood: "oops", chips: [chip(T("Try again"), { do: "brief-send" }, true), chip(T("Email {email}", { email: iso(CONFIG.email) }), { do: "link", url: "mailto:" + CONFIG.email })] });
     }
   }
 
@@ -284,14 +320,15 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
     const s = need.service && CONFIG.services[need.service];
     const offer = CONFIG.offers.find((o) => o.forStage === stage) || CONFIG.offers[0];
     let text;
-    if (!s) text = "No problem. The best first step is a short discovery call: we'll look at where you are and recommend the right service, with a real quote.";
-    else if (stage === "Just an idea") text = `For that, I'd look at **${s.title}**. Since it's early, a **${offer.name}** with a clear scope is a low-risk first step.`;
-    else if (stage === "Prototype or early version") text = `For that, I'd look at **${s.title}**. With something already in place, you can bring in our specialists through an **${offer.name}** or a defined project.`;
-    else text = `For that, I'd look at **${s.title}**. For a live product, **${offer.name}** gives you a dedicated team that grows with you.`;
+    const v = s && { service: s.title, offer: T(offer.name) };
+    if (!s) text = T("No problem. The best first step is a short discovery call: we'll look at where you are and recommend the right service, with a real quote.");
+    else if (stage === "Just an idea") text = T("For that, I'd look at **{service}**. Since it's early, a **{offer}** with a clear scope is a low-risk first step.", v);
+    else if (stage === "Prototype or early version") text = T("For that, I'd look at **{service}**. With something already in place, you can bring in our specialists through an **{offer}** or a defined project.", v);
+    else text = T("For that, I'd look at **{service}**. For a live product, **{offer}** gives you a dedicated team that grows with you.", v);
     const p = matchProjects({ service: need.service, industry }).slice(0, 3);
     return [
-      { text, cards: s ? [{ tag: "Service", title: s.title, desc: s.desc, url: "/services/" + s.slug, cta: "View the service" }] : [] },
-      { text: p.length ? `Projects like it${industry ? `, with ${industry.toLowerCase()} first` : ""}:` : "We don't have a public case study for that exact mix yet, but our team can walk you through similar builds on a call.", cards: p.map(card), chips: [chip("Scope this with me", { do: "brief", preset: { need: need.need, stage, industry, service: need.service } }, true), chip("Pricing and ways to work", { do: "pricing" }), chip("Talk to a person", { do: "human" })] },
+      { text, cards: s ? [{ tag: T("Service"), title: s.title, desc: s.desc, url: "/services/" + s.slug, cta: T("View the service") }] : [] },
+      { text: p.length ? (industry ? T("Projects like it, with {industry} first:", { industry: AR ? IN(industry) : industry.toLowerCase() }) : T("Projects like it:")) : T("We don't have a public case study for that exact mix yet, but our team can walk you through similar builds on a call."), cards: p.map(card), chips: [chip(T("Scope this with me"), { do: "brief", preset: { need: need.need, stage, industry, service: need.service } }, true), chip(T("Pricing and ways to work"), { do: "pricing" }), chip(T("Talk to a person"), { do: "human" })] },
     ];
   }
   // shared service = 3 pts, same industry ranks first; real projects before illustrative ones
@@ -302,45 +339,76 @@ export function mountChatbot(root: HTMLElement, DATA: ChatbotData) {
       .sort((a, b) => b.s - a.s)
       .map((x) => x.p);
   }
-  const card = (p) => ({ tag: p.illustrative ? `Illustrative · ${p.industry}` : p.industry, title: p.title, desc: p.desc, url: "/case-studies/" + p.slug });
+  const card = (p) => { const ind = p.industryLabel || IN(p.industry); return { tag: p.illustrative ? T("Illustrative · {industry}", { industry: ind }) : ind, title: p.title, desc: p.desc, url: "/case-studies/" + p.slug }; };
 
   /* ---------- free text ---------- */
   $("pxcForm").onsubmit = (e) => {
     e.preventDefault(); const v = input.value.trim(); if (!v) return; input.value = ""; send.disabled = true; addUser(v);
     if (state.collect) {
       const k = state.collect;
-      if (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return reply({ text: "That doesn't look like an email address. Could you check it?", mood: "oops" });
+      if (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return reply({ text: T("That doesn't look like an email address. Could you check it?"), mood: "oops" });
       state.brief[k] = k === "email" ? v.toLowerCase() : v.slice(0, k === "details" ? 1500 : 160); return briefNext();
     }
     const r = keyword(v); if (r) reply(r);
   };
   input.oninput = () => (send.disabled = !input.value.trim());
 
+  // Arabic input: drop diacritics/tatweel and unify alef, ta marbuta and
+  // alef maqsura so keywords match common spellings. A leading space in a
+  // keyword means "start of a word".
+  const norm = (x) => x.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+  const KW = AR ? {
+    pricing: ["سعر", "اسعار", "تسعير", "تكلف", "كلفه", "ميزاني", " بكم", " كم ", "عرض سعر", "rate"].map(norm),
+    human: ["شخص", "موظف", "انسان", "بشري", "اتصل", "اتصال", "تواصل معكم", "التواصل معكم", "اتواصل", "نتواصل", "تواصلوا", "بريد", "ايميل", "هاتف", "جوال", "واتساب", "مكالمه", "تحدث", "اكلم"].map(norm),
+    work: ["امثله", "مثال", "اعمالكم", "سابقه اعمال", "اعمال سابقه", "دراسه حاله", "دراسات حاله", "دراسات الحاله", "مشاريع", "معرض اعمال", "بورتفوليو"].map(norm),
+    where: [" اين", " وين", "مكتب", "مكاتب", "مقركم", " مقر", "عنوان", "لاهور", "دبي", "باكستان", "الامارات"].map(norm),
+    own: ["ملكيه", "امتلك", "يمتلك", "امتلاك", "الكود", "الشيفره", "الكود المصدري", "حقوق"].map(norm),
+    jobs: ["وظيف", "وظائف", "توظيف", "مهنه", "شاغر", "فرص عمل", "فرصه عمل", "انضم", "الانضمام", "تدريب"].map(norm),
+    industries: ["قطاع", "صناعه", "صناعات", "مجال عمل", "مجالات", "industr"].map(norm),
+    services: ["خدم", "تقدمون", "تقدموا", "ماذا تفعلون", "ماذا تعملون", "service", "what do you do"].map(norm),
+    hello: ["مرحب", "السلام", "اهلا", "هلا", "صباح الخير", "مساء الخير", "hello", " hi ", " hey"].map(norm),
+  } : null;
+  // Arabic keywords for each service (English words come from the titles)
+  const SVC_AR = AR ? {
+    "ai-mvp": ["ذكاء اصطناعي", "الذكاء الاصطناعي", "منتج اولي", "نموذج اولي", "منتج جديد", "ساس", "شات بوت", "روبوت محادثه", "روبوتات محادثه", "وكيل ذكي", "وكلاء", "مساعد ذكي", "مساعد صوتي", "وكيل صوتي", "نماذج لغويه"],
+    "digital-transformation": ["تحول رقمي", "التحول الرقمي", "اتمته", "اتمتة", "سير العمل", "لوحات", "لوحه بيانات", "بيانات", "تحليلات", "ذكاء الاعمال", "تكامل", "ربط الانظمه", "عمليات"],
+    "web-crm-software": ["موقع", "مواقع", "متجر", "تجاره الكترونيه", "تطبيق", "تطبيقات", "برمجيات", "برنامج", "نظام", "انظمه", "crm", "erp", "بوابه"],
+    "sales-growth": ["مبيعات", "تسويق", "عملاء محتملين", "عملاء جدد", "سيو", "تحسين محركات البحث", "اعلانات", "التواصل الاجتماعي", "سوشيال ميديا", "نمو"],
+  } : {};
+
   function keyword(t) {
-    t = t.toLowerCase(); const has = (...w) => w.some((x) => t.includes(x));
-    if (has("price", "cost", "budget", "how much", "quote", "rate")) { run({ do: "pricing" }); return null; }
-    if (has("human", "person", "talk", "contact", "email", "phone", "call")) { run({ do: "human" }); return null; }
-    if (has("example", "portfolio", "case stud", "your work", "project")) { run({ do: "work" }); return null; }
-    if (has("where", "office", "located", "lahore", "dubai", "address")) return { text: "We're based in **Lahore, Pakistan** (head office) and **Dubai, UAE**, and work with clients worldwide.", chips: [chip("Find our offices", { do: "link", url: CONFIG.contactUrl, same: true }), chip("More options", { do: "menu" })] };
-    if (has("own", " ip", "code")) return { text: "You do. Once the final payment clears, full ownership of the code, designs and any custom IP transfers to your business.", chips: [chip("Get a quote", { do: "brief" }), chip("More options", { do: "menu" })] };
-    if (has("job", "career", "hiring", "vacanc")) return { text: "We're always keen to meet good people. See our open roles on the careers page.", chips: [chip("See open roles", { do: "link", url: "/careers", same: true }), chip("More options", { do: "menu" })] };
+    t = AR ? norm(" " + t + " ") : t.toLowerCase();
+    const has = (...w) => w.some((x) => t.includes(x));
+    const K = (k) => (KW ? KW[k] : []);
+    if (has("price", "cost", "budget", "how much", "quote", "rate", ...K("pricing"))) { run({ do: "pricing" }); return null; }
+    if (has("human", "person", "talk", "contact", "email", "phone", "call", ...K("human"))) { run({ do: "human" }); return null; }
+    if (has("example", "portfolio", "case stud", "your work", "project", ...K("work"))) { run({ do: "work" }); return null; }
+    if (has("where", "office", "located", "lahore", "dubai", "address", ...K("where"))) return { text: T("We're based in **Lahore, Pakistan** (head office) and **Dubai, UAE**, and work with clients worldwide."), chips: [chip(T("Find our offices"), { do: "link", url: CONFIG.contactUrl, same: true }), chip(T("More options"), { do: "menu" })] };
+    if (has("own", " ip", "code", ...K("own"))) return { text: T("You do. Once the final payment clears, full ownership of the code, designs and any custom IP transfers to your business."), chips: [chip(T("Get a quote"), { do: "brief" }), chip(T("More options"), { do: "menu" })] };
+    if (has("job", "career", "hiring", "vacanc", ...K("jobs"))) return { text: T("We're always keen to meet good people. See our open roles on the careers page."), chips: [chip(T("See open roles"), { do: "link", url: "/careers", same: true }), chip(T("More options"), { do: "menu" })] };
+    if (AR && has(...K("industries"))) { run({ do: "industries" }); return null; }
     for (const s of DATA.services) {
-      const words = [s.title, ...s.included].join(" ").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !["development", "solutions", "services"].includes(w));
-      if (words.some((w) => t.includes(w))) return { text: `Questions about **${s.title}**? ${s.desc}`, chips: [chip("What's included?", { do: "included", slug: s.slug }), chip("Show similar work", { do: "work", query: { service: s.slug } }), chip("Scope this with me", { do: "brief", preset: { service: s.slug } }, true)] };
+      const words = [s.titleEn || s.title, ...(s.includedEn || s.included)].join(" ").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !["development", "solutions", "services"].includes(w));
+      if (AR) words.push(...(SVC_AR[s.slug] || []).map(norm));
+      if (words.some((w) => t.includes(w))) return { text: T("Questions about **{service}**?", { service: s.title }) + " " + s.desc, chips: [chip(T("What's included?"), { do: "included", slug: s.slug }), chip(T("Show similar work"), { do: "work", query: { service: s.slug } }), chip(T("Scope this with me"), { do: "brief", preset: { service: s.slug } }, true)] };
     }
-    return { text: "I'm not sure about that one, but I can point you the right way. What would you like to do?", mood: "oops", chips: menuChips() };
+    if (AR && has(...K("services"))) { run({ do: "services" }); return null; }
+    if (AR && has(...K("hello"))) return { text: T("Hello! How can I help you today?"), mood: "happy", chips: menuChips() };
+    return { text: T("I'm not sure about that one, but I can point you the right way. What would you like to do?"), mood: "oops", chips: menuChips() };
   }
 
   /* ---------- persistence (this browser tab only) ---------- */
-  function save() { try { sessionStorage.setItem("pxc-chat", JSON.stringify({ history, open: root.classList.contains("pxc-open") })); } catch (e) {} }
+  // separate history per language, so /ar never restores English messages
+  const STORE = AR ? "pxc-chat-ar" : "pxc-chat";
+  function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ history, open: root.classList.contains("pxc-open") })); } catch (e) {} }
   function restore() {
     try {
-      const d = JSON.parse(sessionStorage.getItem("pxc-chat") || "null"); if (!d || !d.history.length) return false;
+      const d = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (!d || !d.history.length) return false;
       d.history.forEach((h) => (h.who === "user" ? addUser(h.text) : (history.push(h), renderBot({ ...h, chips: null }))));
-      renderBot({ text: "Welcome back. What would you like to do next?", chips: menuChips() }); return true;
+      renderBot({ text: T("Welcome back. What would you like to do next?"), chips: menuChips() }); return true;
     } catch (e) { return false; }
   }
-  try { const d = JSON.parse(sessionStorage.getItem("pxc-chat") || "null"); if (d && d.open) open(); } catch (e) {}
+  try { const d = JSON.parse(sessionStorage.getItem(STORE) || "null"); if (d && d.open) open(); } catch (e) {}
 
   return {
     // called on client-side navigation so the teaser matches the new page

@@ -2,7 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { searchIndustries } from "@/lib/industrySearch";
+import { searchIndustries, SEARCH_INDEX, type SearchEntry } from "@/lib/industrySearch";
+import { useHref, useLang, useT } from "@/components/i18n/LocaleProvider";
+
+// Arabic search: also match the Arabic industry names (letters normalised:
+// hamza forms, taa marbuta, alef maqsura, diacritics and tatweel).
+const normAr = (s: string) =>
+  s
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .toLowerCase()
+    .trim();
 
 // "Find your industry…" search for the /industries banner. Live suggestions
 // from all 24 industries, their synonyms and business segments (e.g. hotel
@@ -16,7 +28,18 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const results = useMemo(() => searchIndustries(q, 6), [q]);
+  const t = useT();
+  const lang = useLang();
+  const loc = useHref();
+  const results = useMemo(() => {
+    const en = searchIndustries(q, 6);
+    if (lang !== "ar") return en;
+    const nq = normAr(q);
+    if (!nq) return en;
+    const ar = SEARCH_INDEX.filter((e) => normAr(t(e.label)).includes(nq) || normAr(t(e.group)).includes(nq));
+    const seen = new Set<string>();
+    return [...ar, ...en].filter((e: SearchEntry) => (seen.has(e.label) ? false : (seen.add(e.label), true))).slice(0, 6);
+  }, [q, lang, t]);
   const noMatch = q.trim().length > 1 && results.length === 0;
   const count = results.length + (noMatch ? 1 : 0);
 
@@ -38,7 +61,7 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
     const r = results[i];
     if (r) {
       setOpen(false);
-      router.push(r.href);
+      router.push(loc(r.href));
     }
   };
 
@@ -57,7 +80,7 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!q.trim()) return router.push("/industries#all-industries");
+    if (!q.trim()) return router.push(loc("/industries#all-industries"));
     choose(active);
   };
 
@@ -79,8 +102,8 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
-          placeholder={placeholder}
-          aria-label={placeholder}
+          placeholder={t(placeholder)}
+          aria-label={t(placeholder)}
           role="combobox"
           aria-expanded={showList}
           aria-controls={listId}
@@ -89,7 +112,7 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
           autoComplete="off"
         />
         <button type="submit" className="hv2-btn hv2-btn--light nx-search-btn">
-          <span className="hv2-btn-label">Search</span>
+          <span className="hv2-btn-label">{t("Search")}</span>
           <span className="hv2-btn-icon">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </span>
@@ -97,7 +120,7 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
       </form>
 
       {showList && (
-        <ul id={listId} className="nx-suggest" role="listbox" aria-label="Industry suggestions">
+        <ul id={listId} className="nx-suggest" role="listbox" aria-label={t("Industry suggestions")}>
           {results.map((r, i) => (
             <li
               key={r.label}
@@ -111,8 +134,8 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
                 choose(i);
               }}
             >
-              <span className="nx-suggest-label">{r.label}</span>
-              <span className="nx-suggest-group">{r.group}</span>
+              <span className="nx-suggest-label">{t(r.label)}</span>
+              <span className="nx-suggest-group">{t(r.group)}</span>
               <span className="nx-suggest-arrow" aria-hidden="true">➚</span>
             </li>
           ))}
@@ -127,8 +150,8 @@ export default function IndustrySearch({ placeholder }: { placeholder: string })
                 openEnquiry();
               }}
             >
-              <span className="nx-suggest-label">No exact match for &ldquo;{q.trim()}&rdquo;</span>
-              <span className="nx-suggest-group">Tell us about your industry: open the enquiry form</span>
+              <span className="nx-suggest-label">{t("No exact match for \u201C{q}\u201D", { q: q.trim() })}</span>
+              <span className="nx-suggest-group">{t("Tell us about your industry: open the enquiry form")}</span>
               <span className="nx-suggest-arrow" aria-hidden="true">➚</span>
             </li>
           )}

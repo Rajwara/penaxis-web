@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import NxHero from "@/components/industry/NxHero";
+import NxHero, { NxT } from "@/components/industry/NxHero";
 import IndustrySearch from "@/components/industry/IndustrySearch";
 import DetailReveal from "@/components/detail/DetailReveal";
 import { NxFeaturesSection } from "@/components/industry/NxFeatures";
@@ -43,7 +43,7 @@ export default function IndustriesPage() {
         <div className="nx">
           <NxHero
             eyebrow="Industries we serve"
-            title={<>Different Industries.<br />Limitless Possibilities.</>}
+            title={<><NxT k="Different Industries." /><br /><NxT k="Limitless Possibilities." /></>}
             text="From emerging startups to established enterprises, we solve industry-specific challenges through intelligent software, AI-powered innovation, digital transformation and growth strategies."
             search={<IndustrySearch placeholder="Find your industry…" />}
             chipsLabel="Popular searches:"
