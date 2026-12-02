@@ -141,9 +141,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-007.webp",
     "gridImage": "/images/case-studies/hero/px-007.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-007.webp",
-      "/images/case-studies/px/px-007-2.webp",
-      "/images/case-studies/px/px-007-3.webp"
+      "/images/case-studies/hero/px-007.webp"
     ]
   },
   {
