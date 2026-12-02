@@ -13625,3 +13625,17 @@ html.vb-hero .pxc-teaser { opacity: 0 !important; visibility: hidden; translate:
 /* Phone menu: sub-service pages under each service */
 .nav-msub-list { margin-left: 0.25rem; padding-left: 0.9rem; border-left: 1px solid rgba(255,255,255,.12); }
 html[dir="rtl"] .nav-msub-list { margin-left: 0; margin-right: 0.25rem; padding-left: 0; padding-right: 0.9rem; border-left: 0; border-right: 1px solid rgba(255,255,255,.12); }
+
+/* ---- Responsive fixes (audit, Dec 2026) ---- */
+
+/* Case study facts row: the 4-column rule above applied at every width;
+   tablets get 2 columns and phones 1, so tags wrap instead of overflowing. */
+@media (max-width: 991px) { .csx-facts { grid-template-columns: 1fr 1fr; gap: 20px; } }
+@media (max-width: 560px) { .csx-facts { grid-template-columns: 1fr; gap: 14px; } }
+.csx-tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* Homepage "Featured work" cards on phones: grow with their text and keep
+   room for the corner icon so it never sits on the description. */
+@media (max-width: 767px) {
+  .hv2c-item .hv2c-card { height: auto; min-height: 30rem; padding-bottom: 6.5rem; }
+}
