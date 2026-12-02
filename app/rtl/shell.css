@@ -70,3 +70,9 @@ html[dir="rtl"] .ef-input[type="tel"],
 html[dir="rtl"] .ef-input[type="url"] { text-align: right; }
 /* Off-screen honeypot: push it right (not left) so it never adds a horizontal scrollbar in RTL. */
 html[dir="rtl"] .ef-honey { left: auto; right: -9999px; }
+
+/* "Request a quote" marquee above the contact banner: Arabic letters sit
+   lower in the line than Latin capitals, so the banner's overlap hid most
+   of them. Lift the text clear of the banner on Arabic pages. */
+html[lang="ar"] .hv2q-marquee { padding-bottom: 4rem; }
+html[lang="ar"] .hv2q-values-text { line-height: 1.25; }
