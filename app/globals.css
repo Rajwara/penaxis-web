@@ -13556,3 +13556,9 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
   .csv2-cardgrid .hv2c-card:hover .hv2c-card-title,
   .ics-card .hv2c-card:hover .hv2c-card-title { font-size: clamp(19px, 1.35vw, 22px); max-width: 85%; }
 }
+
+/* Case study grid: every card in a row is the same height */
+.csv2-cardgrid { align-items: stretch; }
+.csv2-cardgrid .csv2-cardlink { display: flex; height: 100%; }
+.csv2-cardgrid .csv2-cardlink > .hv2c-card { flex: 1; height: auto; min-height: 27rem; }
+.csv2-cardgrid { grid-auto-rows: 1fr; }
