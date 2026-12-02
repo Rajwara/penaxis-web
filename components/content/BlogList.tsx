@@ -3,11 +3,13 @@
 import { useMemo, useRef, useState } from "react";
 import PostCard, { type PostSummary } from "./PostCard";
 import { PillInner, pillClass } from "@/components/PillButton";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 const POSTS_PER_PAGE = 6;
 
 /** "Browse by topic" header with search, category filter and pagination for the blog grid. */
 export default function BlogList({ posts, categories, author }: { posts: PostSummary[]; categories: string[]; author: string }) {
+  const t = useT();
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
@@ -18,9 +20,9 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
     return posts.filter(
       (p) =>
         (category === "all" || p.category === category) &&
-        (!q || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q))
+        (!q || `${t(p.title)} ${t(p.excerpt)} ${t(p.category)}`.toLowerCase().includes(q))
     );
-  }, [posts, category, query]);
+  }, [posts, category, query, t]);
   const pages = Math.max(1, Math.ceil(matches.length / POSTS_PER_PAGE));
   const current = Math.min(page, pages - 1);
   const visible = matches.slice(current * POSTS_PER_PAGE, (current + 1) * POSTS_PER_PAGE);
@@ -33,8 +35,8 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
   return (
     <>
       <div className="blog-browse" ref={filtersRef}>
-        <span className="blog-browse-label">Archive</span>
-        <h2 className="blog-browse-title">Browse by topic</h2>
+        <span className="blog-browse-label">{t("Archive")}</span>
+        <h2 className="blog-browse-title">{t("Browse by topic")}</h2>
       </div>
       <div className="blog-toolbar">
           <label className="blog-search">
@@ -42,10 +44,10 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <span className="sr-only">Search articles</span>
+            <span className="sr-only">{t("Search articles")}</span>
             <input
               type="search"
-              placeholder="Search articles"
+              placeholder={t("Search articles")}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -53,7 +55,7 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
               }}
             />
           </label>
-        <div className="filters" role="group" aria-label="Filter posts by category">
+        <div className="filters" role="group" aria-label={t("Filter posts by category")}>
         {["all", ...categories].map((c) => (
           <button
             key={c}
@@ -65,7 +67,7 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
               setPage(0);
             }}
           >
-            {c === "all" ? "All" : c}
+            {c === "all" ? t("All") : t(c)}
           </button>
         ))}
       </div>
@@ -76,7 +78,7 @@ export default function BlogList({ posts, categories, author }: { posts: PostSum
         ))}
       </div>
       <p className="empty-state" hidden={matches.length > 0}>
-        {query ? "No articles match your search." : "No posts in this category yet."}
+        {query ? t("No articles match your search.") : t("No posts in this category yet.")}
       </p>
       <div className="pager" hidden={pages < 2}>
         <button className={pillClass("outline")} type="button" hidden={current === 0} onClick={() => changePage(-1)}>

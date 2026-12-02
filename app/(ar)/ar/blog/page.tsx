@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BlogEn from "@/app/(en)/blog/page";
+import BlogIndex from "@/components/content/BlogIndex";
 
 // Arabic version of /blog.
 export const metadata: Metadata = {
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <BlogEn />;
+  return <BlogIndex lang="ar" />;
 }

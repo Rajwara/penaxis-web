@@ -1,4 +1,7 @@
+"use client";
+
 import "./btn.css";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 type IconKind = "arrow" | "back" | "phone" | "mail";
 
@@ -20,7 +23,9 @@ const PATHS: Record<IconKind, React.ReactNode> = {
  * element with className="am-btn" (add am-light on dark backgrounds,
  * am-line for an outlined button, am-back to put the icon first).
  */
-export default function BtnContent({ label, icon = "arrow" }: { label: string; icon?: IconKind }) {
+export default function BtnContent({ label: text, icon = "arrow" }: { label: string; icon?: IconKind }) {
+  const t = useT();
+  const label = t(text);
   return (
     <>
       <span className="am-roll">
