@@ -13529,3 +13529,15 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
   mix-blend-mode: multiply;
 }
 .nx-proj-media .nx-proj-status { z-index: 1; }
+
+/* Case study page: wider browser window inside the purple box */
+.csx-mockup { padding: clamp(14px, 3vw, 40px) clamp(10px, 2.5vw, 36px) 0; }
+
+/* Case study cards: on hover, fade the description/tags so the image and
+   "View more" button aren't covered (title + number stay) */
+.hv2c-card .hv2c-card-desc, .hv2c-card .csv2-card-tags, .hv2c-card .ics-tags, .hv2c-card .ics-metrics { transition: opacity .35s ease; }
+@media (hover: hover) {
+  .hv2c-card:hover .hv2c-card-desc, .hv2c-card:hover .csv2-card-tags,
+  .hv2c-card:hover .ics-tags, .hv2c-card:hover .ics-metrics,
+  .csv2-cardlink:focus-visible .hv2c-card-desc, .csv2-cardlink:focus-visible .csv2-card-tags { opacity: 0; }
+}
