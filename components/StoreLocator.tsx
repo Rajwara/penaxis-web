@@ -10,9 +10,8 @@ import { useT } from "./i18n/LocaleProvider";
 //
 // Jordan office closed — removed that tab entirely. Pakistan uses the
 // real contact number and address (from lib/data.ts); Dubai's address is
-// the real one already used in the footer and office-location cards, but
-// its phone number is still clearly-placeholder (country code + a
-// repeating placeholder digit string), pending the client's real number.
+// the real one already used in the footer and office-location cards. Dubai
+// shows no phone number for now (removed at the client's request).
 // Hours are Mon–Sat 10am–7pm as given, Sunday closed.
 
 const LOCATIONS = [
@@ -20,12 +19,10 @@ const LOCATIONS = [
   {
     key: "ae",
     label: "Dubai",
-    countryCode: "+971",
     address: "Leaders Building - Office No. 1 - 409 Sheikh Zayed Rd - Al Qouz First - Al Quoz - Dubai - United Arab Emirates",
   },
 ];
 
-const PLACEHOLDER_LINE = "123456";
 
 function CopyBtn({ text, label }: { text: string; label: string }) {
   const t = useT();
@@ -75,10 +72,9 @@ export default function StoreLocator() {
   }, []);
 
   const location = LOCATIONS[active];
-  const phone = location.key === "pk" ? contact.phone : `${location.countryCode} ${PLACEHOLDER_LINE}`;
-  const telHref = location.key === "pk"
-    ? `tel:${contact.phone.replace(/[^\d+]/g, "")}`
-    : `tel:${location.countryCode}${PLACEHOLDER_LINE}`.replace(/\s/g, "");
+  // Only the Pakistan office shows a phone number (Dubai's is removed for now).
+  const phone = location.key === "pk" ? contact.phone : "";
+  const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
   const mapsHref = `https://www.google.com/maps?q=${encodeURIComponent(location.address)}`;
 
   return (
@@ -138,7 +134,11 @@ export default function StoreLocator() {
                 <span className="sl-copy-all">
                   {t("Copy all")}
                   <CopyBtn
-                    text={t("Penaxis {office}\n{address}\nPhone: {phone}\nEmail: {email}\nHours: Mon-Sat 10:00am - 7:00pm, Sunday closed", { office: t(`${location.label} Office`), address: t(location.address), phone, email: contact.email })}
+                    text={
+                      phone
+                        ? t("Penaxis {office}\n{address}\nPhone: {phone}\nEmail: {email}\nHours: Mon-Sat 10:00am - 7:00pm, Sunday closed", { office: t(`${location.label} Office`), address: t(location.address), phone, email: contact.email })
+                        : t("Penaxis {office}\n{address}\nEmail: {email}\nHours: Mon-Sat 10:00am - 7:00pm, Sunday closed", { office: t(`${location.label} Office`), address: t(location.address), email: contact.email })
+                    }
                     label="all details"
                   />
                 </span>
@@ -151,6 +151,7 @@ export default function StoreLocator() {
                 <span className="sl-row-text">{t(location.address)}</span>
                 <CopyBtn text={t(location.address)} label="address" />
               </div>
+              {phone && (
               <div className="sl-row">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z" />
@@ -158,6 +159,7 @@ export default function StoreLocator() {
                 <span className="sl-row-text sl-ltr">{phone}</span>
                 <CopyBtn text={phone} label="phone number" />
               </div>
+              )}
               <div className="sl-row">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -181,12 +183,14 @@ export default function StoreLocator() {
               </div>
 
               <div className="sl-actions">
+                {telHref && (
                 <a href={telHref} className="btn-grad sl-btn">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z" />
                   </svg>
                   {t("Call Now")}
                 </a>
+                )}
                 <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="sl-btn sl-btn--ghost">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 11l18-8-8 18-2-8-8-2z" />
