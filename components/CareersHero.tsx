@@ -1,4 +1,6 @@
 import { careers, pressLogos } from "@/lib/data";
+import { serverI18n } from "@/lib/i18n/server";
+import type { Lang } from "@/lib/i18n";
 import Reveal from "./Reveal";
 import PillButton from "./PillButton";
 
@@ -7,6 +9,8 @@ import PillButton from "./PillButton";
 // "life at Penaxis" card beside a team photo with two stat cards, and a row
 // of client logos. Uses Penaxis purple (#6A449A) as the accent and only
 // real figures from lib/data.ts (team size, open roles, offices).
+// Rendered on the server by /careers (English) and /ar/careers (Arabic):
+// text goes through t(); RTL fixes (mirrored arrows) in app/rtl/careers.css.
 
 function ArrowIcon({ className = "" }: { className?: string }) {
   return (
@@ -25,7 +29,8 @@ function UpArrow() {
   );
 }
 
-export default function CareersHero() {
+export default function CareersHero({ lang = "en" }: { lang?: Lang }) {
+  const { t, loc } = serverI18n(lang);
   const openRoles = careers.length;
   const logos = [...pressLogos, ...pressLogos];
 
@@ -35,24 +40,23 @@ export default function CareersHero() {
         <Reveal>
           <p className="crh-eyebrow">
             <ArrowIcon className="crh-eyebrow-icon" />
-            Careers at Penaxis
+            {t("Careers at Penaxis")}
           </p>
           <h1 id="crh-title" className="crh-title">
-            <span className="crh-line">Your Next Best</span>
+            <span className="crh-line">{t("Your Next Best")}</span>
             <span className="crh-line">
-              Career
-              <a className="crh-tile" href="/careers#open-roles" aria-label="See open roles">
+              {t("Career")}
+              <a className="crh-tile" href={loc("/careers#open-roles")} aria-label={t("See open roles")}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M7 17 17 7M8 7h9v9" />
                 </svg>
               </a>
-              <span className="crh-muted">Move</span>
+              <span className="crh-muted">{t("Move")}</span>
             </span>
-            <span className="crh-line crh-muted">Starts Here</span>
+            <span className="crh-line crh-muted">{t("Starts Here")}</span>
           </h1>
           <p className="crh-intro">
-            Join a small, hands-on team across Pakistan, the UAE and beyond, building AI-powered
-            products, software and growth systems for real clients.
+            {t("Join a small, hands-on team across Pakistan, the UAE and beyond, building AI-powered products, software and growth systems for real clients.")}
           </p>
         </Reveal>
 
@@ -61,16 +65,15 @@ export default function CareersHero() {
           <Reveal delay={0.05} className="crh-dark">
             <p className="crh-label">
               <ArrowIcon className="crh-label-icon" />
-              Life at Penaxis
+              {t("Life at Penaxis")}
             </p>
             <h2 className="crh-dark-title">
-              People first.
+              {t("People first.")}
               <br />
-              <span className="crh-dark-muted">Always.</span>
+              <span className="crh-dark-muted">{t("Always.")}</span>
             </h2>
             <p className="crh-dark-text">
-              We work in small teams with real ownership: strategy, design, engineering and growth
-              side by side, with AI and modern tools built into how we deliver every project.
+              {t("We work in small teams with real ownership: strategy, design, engineering and growth side by side, with AI and modern tools built into how we deliver every project.")}
             </p>
             <div className="crh-btns">
               <PillButton href="#open-roles" label="See open roles" variant="light" />
@@ -81,32 +84,32 @@ export default function CareersHero() {
           {/* Photo card with stats */}
           <Reveal delay={0.1} className="crh-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="crh-photo-img" src="/images/hero/careers-hero.webp" alt="Sitara from the Penaxis team" />
+            <img className="crh-photo-img" src="/images/hero/careers-hero.webp" alt={t("Sitara from the Penaxis team")} />
             <div className="crh-stats">
               <div className="crh-stat">
                 <div className="crh-stat-value">
                   20<span>+</span>
                 </div>
-                <div className="crh-stat-label">Passionate professionals</div>
+                <div className="crh-stat-label">{t("Passionate professionals")}</div>
                 <div className="crh-stat-chip">
-                  <UpArrow /> Lahore &amp; Dubai offices
+                  <UpArrow /> {t("Lahore & Dubai offices")}
                 </div>
               </div>
               <div className="crh-stat">
                 <div className="crh-stat-value">
                   {openRoles}
-                  <span> roles</span>
+                  <span>{t(" roles")}</span>
                 </div>
-                <div className="crh-stat-label">Open right now</div>
+                <div className="crh-stat-label">{t("Open right now")}</div>
                 <div className="crh-stat-chip">
-                  <UpArrow /> Full-time, on-site
+                  <UpArrow /> {t("Full-time, on-site")}
                 </div>
               </div>
             </div>
           </Reveal>
         </div>
 
-        <div className="crh-logos" aria-label="Clients our team works with">
+        <div className="crh-logos" aria-label={t("Clients our team works with")}>
           <ul className="crh-logos-track">
             {logos.map((l, i) => (
               <li key={i} aria-hidden={i >= pressLogos.length}>

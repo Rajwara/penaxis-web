@@ -126,6 +126,14 @@ export const ENGAGEMENTS: Record<EngagementModel, EngagementConfig> = {
   },
 };
 
+// Page titles/descriptions for /get-started/[model] (English; the Arabic
+// pages translate them on the server: lib/i18n/ar/content/careers.ts).
+export const ENGAGEMENT_META: Record<EngagementModel, { title: string; description: string }> = {
+  project: { title: "Start a Project", description: "Tell us about your project: what you need, your budget and timeline. Penaxis will help you define the right approach." },
+  hourly: { title: "Hire Specialists On Demand", description: "Access experienced Penaxis specialists by the hour, without the commitment of a full-time hire." },
+  "dedicated-team": { title: "Build Your Dedicated Team", description: "Build a dedicated Penaxis team around your business objectives, backed by our expertise and infrastructure." },
+};
+
 export const isEngagementModel = (v: string): v is EngagementModel => v === "project" || v === "hourly" || v === "dedicated-team";
 
 // Preselection: a service page can open a flow with ?service=<slug>; only
