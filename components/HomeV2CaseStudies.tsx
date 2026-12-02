@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { caseStudies } from "@/lib/data";
 import { CASE_STUDY_SHORT_TITLES as SHORT_TITLES } from "@/lib/caseStudyCards";
 import PillButton from "./PillButton";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 // Same fonts as the supplied section: variable Big Shoulders (with its
 // optical-size axis) + Wix Madefor Display. Self-hosted, used only here.
 import "@fontsource-variable/big-shoulders/opsz.css";
@@ -40,6 +42,8 @@ function CardIcon() {
 }
 
 export default function HomeV2CaseStudies() {
+  const t = useT();
+  const lang = useLang();
   const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -69,6 +73,9 @@ export default function HomeV2CaseStudies() {
     once.forEach((el) => io.observe(el));
 
     const letters = Array.from(headingRef.current?.querySelectorAll<HTMLElement>(".hv2c-letter") ?? []);
+    // Right-to-left pages (Arabic): letters drift in from the other side and
+    // the track slides right, since the cards start at the right edge.
+    const dir = getComputedStyle(root).direction === "rtl" ? -1 : 1;
 
     // Scroll-scrubbed: (a) heading letters 0.3 -> 1 opacity, 10px -> 0 x,
     // left to right; (b) while pinned, slide the track left until the last
@@ -83,7 +90,7 @@ export default function HomeV2CaseStudies() {
         letters.forEach((l, i) => {
           const lp = clamp((p * (n + SPREAD) - i) / SPREAD);
           l.style.opacity = (0.3 + 0.7 * lp).toFixed(3);
-          l.style.transform = `translate3d(${(10 * (1 - lp)).toFixed(2)}px,0,0)`;
+          l.style.transform = `translate3d(${(dir * 10 * (1 - lp)).toFixed(2)}px,0,0)`;
         });
       }
       const wrap = wrapRef.current, sticky = stickyRef.current, shift = shiftRef.current, track = trackRef.current, space = spaceRef.current;
@@ -92,7 +99,7 @@ export default function HomeV2CaseStudies() {
         const distance = space.offsetHeight;
         const p = clamp((stickyTop - wrap.getBoundingClientRect().top) / distance);
         const max = Math.max(0, track.scrollWidth - shift.clientWidth);
-        track.style.transform = `translate3d(${(-max * p).toFixed(2)}px,0,0)`;
+        track.style.transform = `translate3d(${(-dir * max * p).toFixed(2)}px,0,0)`;
       }
     };
 
@@ -119,7 +126,8 @@ export default function HomeV2CaseStudies() {
     };
   }, []);
 
-  const words = HEADING.split(" ");
+  const heading = t(HEADING);
+  const words = heading.split(" ");
 
   return (
     <section ref={rootRef} className="hv2c-wrap" data-nav-theme="dark" aria-labelledby="hv2c-title">
@@ -133,7 +141,7 @@ export default function HomeV2CaseStudies() {
                   <span className="hv2c-dot is-start" />
                   <span className="hv2c-sub-mask">
                     <span className="hv2c-sub-track">
-                      <span>Our case studies</span>
+                      <span>{t("Our case studies")}</span>
                       <span className="hv2c-dot is-end" />
                     </span>
                   </span>
@@ -144,12 +152,12 @@ export default function HomeV2CaseStudies() {
                 <div className="hv2c-top-line" data-anim aria-hidden="true" />
               </div>
 
-              <h2 ref={headingRef} id="hv2c-title" className="hv2c-heading" aria-label={HEADING}>
+              <h2 ref={headingRef} id="hv2c-title" className="hv2c-heading" aria-label={heading}>
                 {words.map((w, wi) => (
                   <span key={wi}>
                     {wi > 0 && " "}
                     <span className="hv2c-word" aria-hidden="true">
-                      {[...w].map((ch, ci) => (
+                      {animUnits(w, lang).map((ch, ci) => (
                         <span key={ci} className="hv2c-letter">{ch}</span>
                       ))}
                     </span>
@@ -172,10 +180,10 @@ export default function HomeV2CaseStudies() {
                         </div>
                         <div className="hv2c-card-content">
                           <div className="hv2c-card-head">
-                            <h3 className="hv2c-card-title">{item.title}</h3>
+                            <h3 className="hv2c-card-title">{t(item.title)}</h3>
                             <div className="hv2c-card-num">{item.num}</div>
                           </div>
-                          <p className="hv2c-card-desc">{item.desc}</p>
+                          <p className="hv2c-card-desc">{t(item.desc)}</p>
                           <div className="hv2c-card-bottom" />
                         </div>
                       </div>

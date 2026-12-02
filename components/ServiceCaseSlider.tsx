@@ -1,4 +1,7 @@
+"use client";
+
 import CardSlider, { type SliderCard } from "./CardSlider";
+import { useLang, useT } from "@/components/i18n/LocaleProvider";
 import { caseStudies } from "@/lib/data";
 import { CASE_STUDY_CAPABILITIES, CASE_STUDY_SHORT_TITLES } from "@/lib/caseStudyCards";
 import { CASE_STUDY_SERVICES } from "@/lib/caseStudyFilters";
@@ -30,6 +33,8 @@ export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string
   const topUp = own.length >= 3 ? [] : caseStudies.filter((c) => !own.includes(c) && c.status === "delivered").slice(0, 4 - own.length);
   const studies = [...own, ...topUp].slice(0, 8);
   const isOwn = topUp.length === 0;
+  const t = useLang() === "ar" ? null : undefined;
+  const tr = useT();
 
   return (
     <CardSlider
@@ -38,7 +43,7 @@ export default function ServiceCaseSlider({ slug, serviceTitle }: { slug: string
       title={isOwn ? "Selected projects." : "Featured work."}
       intro={
         isOwn
-          ? `Projects where we brought ${serviceTitle.toLowerCase()} to life, from strategy to launch.`
+          ? tr("Projects where we brought {service} to life, from strategy to launch.", { service: t === null ? tr(serviceTitle) : serviceTitle.toLowerCase() })
           : "A selection of projects we have designed, built and delivered for our clients."
       }
       cards={studies.map(toCard)}

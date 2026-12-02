@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "./i18n/LocaleProvider";
 
 // Fixed bottom-right button that appears once the visitor has scrolled
 // past 30% of the scrollable page height, and smooth-scrolls back to top
 // on click.
 
 export default function ScrollToTop() {
+  const t = useT();
   const [visible, setVisible] = useState(false);
   const [ccCleared, setCcCleared] = useState(false);
 
@@ -54,7 +56,7 @@ export default function ScrollToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label={t("Scroll to top")}
       className={`stt-btn ${visible ? "is-visible" : ""} ${ccCleared ? "cc-cleared" : ""}`}
     >
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2">

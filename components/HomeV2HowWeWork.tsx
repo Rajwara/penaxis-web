@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // /home-v2 "How We Work". Ported from a client-supplied "AI-native practice"
 // section: a vertical timeline whose progress rail fills as you scroll and
@@ -35,6 +36,7 @@ const STEPS = [
 ];
 
 export default function HomeV2HowWeWork() {
+  const t = useT();
   const practiceRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
@@ -90,8 +92,8 @@ export default function HomeV2HowWeWork() {
     <section className="hv2w" aria-labelledby="hv2w-title">
       <div className="hv2w-inner">
         <div ref={headRef} className="hv2w-head">
-          <p className="hv2w-label">How We Work</p>
-          <h2 id="hv2w-title" className="hv2w-heading">How AI and engineers share the work</h2>
+          <p className="hv2w-label">{t("How We Work")}</p>
+          <h2 id="hv2w-title" className="hv2w-heading">{t("How AI and engineers share the work")}</h2>
         </div>
 
         <div ref={practiceRef} className="hv2w-practice">
@@ -101,15 +103,15 @@ export default function HomeV2HowWeWork() {
           <ol className="hv2w-steps">
             {STEPS.map((s) => (
               <li key={s.name} className="hv2w-step">
-                <p className="hv2w-name">{s.name}</p>
-                <h3>{s.title}</h3>
+                <p className="hv2w-name">{t(s.name)}</p>
+                <h3>{t(s.title)}</h3>
                 <ul>
-                  {s.tags.map((t) => (
-                    <li key={t}>{t}</li>
+                  {s.tags.map((tag) => (
+                    <li key={tag}>{t(tag)}</li>
                   ))}
                 </ul>
                 <p className="hv2w-output">
-                  <span aria-hidden="true">→</span> {s.output}
+                  <span aria-hidden="true">→</span> {t(s.output)}
                 </p>
               </li>
             ))}

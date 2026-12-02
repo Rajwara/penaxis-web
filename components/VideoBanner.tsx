@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 function IconMuted() {
   return (
@@ -39,6 +40,7 @@ function IconSound() {
 const MOBILE_QUERY = "(max-width: 640px)";
 
 export default function VideoBanner() {
+  const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(false);
   const [src, setSrc] = useState<string | undefined>(undefined);
@@ -81,7 +83,7 @@ export default function VideoBanner() {
   };
 
   return (
-    <section className="vb-section" aria-label="Penaxis intro video">
+    <section className="vb-section" aria-label={t("Penaxis intro video")}>
       <video
         ref={videoRef}
         className="vb-video"
@@ -93,16 +95,16 @@ export default function VideoBanner() {
       />
       <div className="vb-overlay" aria-hidden="true" />
 
-      <h1 className="sr-only">AI, Software &amp; Growth Partner for Ambitious Businesses</h1>
+      <h1 className="sr-only">{t("AI, Software & Growth Partner for Ambitious Businesses")}</h1>
 
       <button
         type="button"
         onClick={toggleSound}
         className="vb-sound-toggle"
-        aria-label={muted ? "Unmute video" : "Mute video"}
+        aria-label={muted ? t("Unmute video") : t("Mute video")}
       >
         {muted ? <IconMuted /> : <IconSound />}
-        <span>{muted ? "Tap for sound" : "Sound on"}</span>
+        <span>{muted ? t("Tap for sound") : t("Sound on")}</span>
       </button>
     </section>
   );

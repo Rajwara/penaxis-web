@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/LocaleLink";
+import { useT } from "@/components/i18n/LocaleProvider";
 import { useEffect, useRef } from "react";
 
 // Reusable pinned card slider (homepage "Featured Work" card design): the
@@ -39,6 +40,8 @@ function CardIcon() {
 }
 
 export default function CardSlider({ id, eyebrow, title, intro, cards, hoverLabel, cta, ariaLabel }: Props) {
+  // Props are English; t() shows them in Arabic on /ar pages (lib/i18n/ar).
+  const t = useT();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -90,18 +93,18 @@ export default function CardSlider({ id, eyebrow, title, intro, cards, hoverLabe
       <div className="ics-container">
         <div className="ics-head">
           <div>
-            <span className="ics-eyebrow">{eyebrow}</span>
-            <h2 id={id} className="ics-title">{title}</h2>
-            <p className="ics-intro">{intro}</p>
+            <span className="ics-eyebrow">{t(eyebrow)}</span>
+            <h2 id={id} className="ics-title">{t(title)}</h2>
+            <p className="ics-intro">{t(intro)}</p>
           </div>
         </div>
       </div>
 
       <div ref={scrollerRef} className="ics-scroller">
         <div className="ics-sticky">
-          <div ref={trackRef} className="ics-track hv2c-wrap" aria-label={ariaLabel}>
+          <div ref={trackRef} className="ics-track hv2c-wrap" aria-label={t(ariaLabel)}>
             {cards.map((s, i) => (
-              <Link key={s.key} href={s.href} className="ics-card" aria-label={`${s.title}: ${hoverLabel.toLowerCase()}`}>
+              <Link key={s.key} href={s.href} className="ics-card" aria-label={`${t(s.title)}: ${t(hoverLabel).toLowerCase()}`}>
                 <div className="hv2c-card">
                   <div className="hv2c-card-icon"><CardIcon /></div>
                   <div className="hv2c-card-bg">
@@ -110,7 +113,7 @@ export default function CardSlider({ id, eyebrow, title, intro, cards, hoverLabe
                     <div className="hv2c-card-overlay" />
                     <div className="hv2c-card-btn">
                       <span className="hv2-btn hv2-btn--light" aria-hidden="true">
-                        <span className="hv2-btn-label">{hoverLabel}</span>
+                        <span className="hv2-btn-label">{t(hoverLabel)}</span>
                         <span className="hv2-btn-icon">
                           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
                         </span>
@@ -119,22 +122,22 @@ export default function CardSlider({ id, eyebrow, title, intro, cards, hoverLabe
                   </div>
                   <div className="hv2c-card-content">
                     <div className="hv2c-card-head">
-                      <h3 className="hv2c-card-title">{s.title}</h3>
+                      <h3 className="hv2c-card-title">{t(s.title)}</h3>
                       <div className="hv2c-card-num">{String(i + 1).padStart(2, "0")}</div>
                     </div>
-                    <p className="hv2c-card-desc">{s.blurb}</p>
+                    <p className="hv2c-card-desc">{t(s.blurb)}</p>
                     {(s.highlightTag || s.tags?.length) && (
                       <span className="ics-tags">
-                        {s.highlightTag && <span className="ics-tag is-industry">{s.highlightTag}</span>}
-                        {s.tags?.map((x) => <span key={x} className="ics-tag">{x}</span>)}
+                        {s.highlightTag && <span className="ics-tag is-industry">{t(s.highlightTag)}</span>}
+                        {s.tags?.map((x) => <span key={x} className="ics-tag">{t(x)}</span>)}
                       </span>
                     )}
                     {s.metrics?.length ? (
                       <span className="ics-metrics">
                         {s.metrics.map((m) => (
                           <span key={m.label} className="ics-metric">
-                            <span className="ics-metric-value">{m.value}</span>
-                            <span className="ics-metric-label">{m.label}</span>
+                            <span className="ics-metric-value">{t(m.value)}</span>
+                            <span className="ics-metric-label">{t(m.label)}</span>
                           </span>
                         ))}
                       </span>
@@ -149,7 +152,7 @@ export default function CardSlider({ id, eyebrow, title, intro, cards, hoverLabe
           <div className="ics-container ics-foot">
             <div className="ics-progress" aria-hidden="true"><span ref={barRef} /></div>
             <Link href={cta.href} className="hv2-btn">
-              <span className="hv2-btn-label">{cta.label}</span>
+              <span className="hv2-btn-label">{t(cta.label)}</span>
               <span className="hv2-btn-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
               </span>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "./i18n/LocaleProvider";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -36,6 +37,8 @@ export default function Reveal({
   as?: any;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Right-to-left pages slide in from the mirrored side.
+  const rtl = useLang() === "ar";
 
   useEffect(() => {
     const el = ref.current;
@@ -43,7 +46,7 @@ export default function Reveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y, x, scale },
+        { opacity: 0, y, x: rtl ? -x : x, scale },
         {
           opacity: 1,
           y: 0,
@@ -61,7 +64,7 @@ export default function Reveal({
       );
     });
     return () => ctx.revert();
-  }, [delay, y, x, scale, duration]);
+  }, [delay, y, x, scale, duration, rtl]);
 
   return (
     <Tag ref={ref} className={className}>

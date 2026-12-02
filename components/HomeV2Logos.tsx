@@ -1,4 +1,7 @@
+"use client";
+
 import { pressLogos } from "@/lib/data";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 // /home-v2 trust strip under the video banner: overlapping client avatars
 // + short proof line on the left, an endlessly scrolling row of client
@@ -13,11 +16,12 @@ const AVATARS = [
 ];
 
 export default function HomeV2Logos() {
+  const t = useT();
   // Two copies back to back so the -50% marquee loop is seamless.
   const track = [...pressLogos, ...pressLogos];
 
   return (
-    <section className="hv2-logos" aria-label="Businesses we work with">
+    <section className="hv2-logos" aria-label={t("Businesses we work with")}>
       <div className="hv2-logos-inner">
         <div className="hv2-logos-proof">
           <div className="hv2-avatars" aria-hidden="true">
@@ -26,9 +30,9 @@ export default function HomeV2Logos() {
             ))}
           </div>
           <p>
-            Trusted by 30+ global brands
+            {t("Trusted by 30+ global brands")}
             <br />
-            &amp; Enterprises
+            {t("& Enterprises")}
           </p>
         </div>
 

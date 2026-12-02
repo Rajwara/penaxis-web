@@ -2,6 +2,7 @@
 
 import Reveal from "./Reveal";
 import { contact } from "@/lib/data";
+import { useT, useHref } from "./i18n/LocaleProvider";
 
 // Footer layout matching a purchased template's structure (confirmed
 // owned by the user): a full-bleed giant background wordmark with a
@@ -92,6 +93,8 @@ function ArrowIcon() {
 }
 
 export default function Footer() {
+  const t = useT();
+  const loc = useHref();
   return (
     <footer data-nav-theme="dark" className="ft">
       <div className="ft-panel">
@@ -110,9 +113,9 @@ export default function Footer() {
         <div className="ft-cols">
           {LINK_COLUMNS.map((col, i) => (
             <Reveal as="div" key={col.title} delay={i * 0.08} y={0} x={-30}>
-              <div className="ft-eyebrow">{col.eyebrow}</div>
-              <a href={col.href} className="ft-col-title">
-                {col.title}
+              <div className="ft-eyebrow">{t(col.eyebrow)}</div>
+              <a href={loc(col.href)} className="ft-col-title">
+                {t(col.title)}
               </a>
             </Reveal>
           ))}
@@ -142,8 +145,8 @@ export default function Footer() {
                   <PinIcon />
                 </span>
                 <div>
-                  <div className="ft-office-city">{office.city}</div>
-                  <div className="ft-office-addr">{office.address}</div>
+                  <div className="ft-office-city">{t(office.city)}</div>
+                  <div className="ft-office-addr">{t(office.address)}</div>
                 </div>
               </div>
             ))}
@@ -154,11 +157,11 @@ export default function Footer() {
         <div className="ft-row">
           <div className="ft-bottom">
             <span className="ft-legal">
-              <a href="/policies/privacy">Privacy Policy</a>
+              <a href={loc("/policies/privacy")}>{t("Privacy Policy")}</a>
               <span aria-hidden="true">|</span>
-              <a href="/policies/terms">Terms &amp; Conditions</a>
+              <a href={loc("/policies/terms")}>{t("Terms & Conditions")}</a>
             </span>
-            <span>© {new Date().getFullYear()} Penaxis. All rights reserved.</span>
+            <span>{t("© {year} Penaxis. All rights reserved.", { year: new Date().getFullYear() })}</span>
             <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="ft-phone">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z" />

@@ -3,6 +3,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { services } from "@/lib/data";
 import PillButton from "./PillButton";
+import { useHref, useLang, useT } from "@/components/i18n/LocaleProvider";
+import { animUnits } from "@/lib/i18n/split";
 // Same fonts as the supplied section (self-hosted, used only here).
 import "@fontsource-variable/big-shoulders/opsz.css";
 import "@fontsource-variable/wix-madefor-display/index.css";
@@ -25,6 +27,10 @@ function Arrow({ className = "" }: { className?: string }) {
 }
 
 export default function HomeV2Services() {
+  const t = useT();
+  const lang = useLang();
+  const loc = useHref();
+  const heading = t(HEADING);
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   // Rows' "scrolled into view" state lives in React (not a manually added
@@ -74,7 +80,7 @@ export default function HomeV2Services() {
               <span className="hv2s-dot is-start" />
               <span className="hv2s-sub-mask">
                 <span className="hv2s-sub-track">
-                  <span>Our Services</span>
+                  <span>{t("Our Services")}</span>
                   <span className="hv2s-dot is-end" />
                 </span>
               </span>
@@ -87,12 +93,12 @@ export default function HomeV2Services() {
 
           {/* Heading + description */}
           <div className="hv2s-head">
-            <h2 id="hv2s-title" className="hv2s-heading" data-anim aria-label={HEADING}>
-              {HEADING.split(" ").map((word, w) => (
+            <h2 id="hv2s-title" className="hv2s-heading" data-anim aria-label={heading}>
+              {heading.split(" ").map((word, w) => (
                 <Fragment key={w}>
                   {w > 0 && " "}
                   <span className="hv2s-word" aria-hidden="true">
-                    {[...word].map((ch, c) => (
+                    {animUnits(word, lang).map((ch, c) => (
                       <span key={c} className="hv2s-letter" style={{ ["--i" as string]: letterIndex++ }}>
                         {ch}
                       </span>
@@ -102,8 +108,7 @@ export default function HomeV2Services() {
               ))}
             </h2>
             <p className="hv2s-desc" data-anim>
-              From AI-powered MVPs to fractional sales support, everything you need to launch,
-              scale and grow, under one team.
+              {t("From AI-powered MVPs to fractional sales support, everything you need to launch, scale and grow, under one team.")}
             </p>
           </div>
 
@@ -115,7 +120,7 @@ export default function HomeV2Services() {
               return (
                 <a
                   key={s.slug}
-                  href={`/services/${s.slug}`}
+                  href={loc(`/services/${s.slug}`)}
                   className={`hv2s-row${active === i ? " is-active" : ""}${rowsVisible[i] ? " in-view" : ""}`}
                   style={{ ["--d" as string]: `${i * 0.08}s` }}
                   // Same as the zip: the hovered/focused row becomes active
@@ -131,16 +136,16 @@ export default function HomeV2Services() {
                   <div className="hv2s-body">
                     <div className="hv2s-info">
                       <div className="hv2s-num">{s.number}</div>
-                      <h3 className="hv2s-title">{s.title}</h3>
+                      <h3 className="hv2s-title">{t(s.title)}</h3>
                     </div>
                     <div className="hv2s-bottom">
                       <span className="hv2s-arrow">
                         <Arrow className="hv2s-arrow-icon" />
                       </span>
                       <div className="hv2s-tags">
-                        {shown.map((t) => (
-                          <span key={t} className="hv2s-tag">
-                            {t}
+                        {shown.map((x) => (
+                          <span key={x} className="hv2s-tag">
+                            {t(x)}
                           </span>
                         ))}
                       </div>
