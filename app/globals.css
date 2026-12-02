@@ -13517,3 +13517,15 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 /* Game changers: video background in the Join our team block */
 .tm-cta video.tm-cta-bg { object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .tm-cta video.tm-cta-bg { display: none; } .tm-cta { background: #3a1460 url(/images/hero/careers-cta-poster.webp) center / cover; } }
+
+/* Case study cards: purple overlay on the project image (all card types) */
+.hv2c-card-overlay,
+.hv3-page .hv2c-card-overlay {
+  background: linear-gradient(180deg, rgba(106, 68, 154, 0.45) 0%, rgba(58, 24, 98, 0.62) 55%, rgba(20, 6, 38, 0.82) 100%);
+}
+.nx-proj-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(106, 68, 154, 0.18) 0%, rgba(58, 24, 98, 0.38) 100%);
+  mix-blend-mode: multiply;
+}
+.nx-proj-media .nx-proj-status { z-index: 1; }
