@@ -13549,3 +13549,10 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
   .csv2-cardgrid .hv2c-card:hover .hv2c-card-title,
   .ics-card .hv2c-card:hover .hv2c-card-title { font-size: clamp(20px, 1.45vw, 24px); line-height: 1.08; max-width: 85%; -webkit-line-clamp: 5; }
 }
+
+/* Case study cards: slightly smaller, wider default title */
+.csv2-cardgrid .hv2c-card-title, .ics-card .hv2c-card-title { font-size: clamp(22px, 1.75vw, 28px); line-height: 1.04; max-width: 78%; }
+@media (hover: hover) {
+  .csv2-cardgrid .hv2c-card:hover .hv2c-card-title,
+  .ics-card .hv2c-card:hover .hv2c-card-title { font-size: clamp(19px, 1.35vw, 22px); max-width: 85%; }
+}
