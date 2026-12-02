@@ -13513,3 +13513,7 @@ button.isc-btn { cursor: pointer; font-family: var(--font-body); }
 .csv2-more-wrap { display: flex; justify-content: center; margin-top: 48px; }
 .csv2-more .hv2-btn-icon svg { transform: rotate(135deg); transition: transform .3s ease; }
 .csv2-more.is-up .hv2-btn-icon svg { transform: rotate(-45deg); }
+
+/* Game changers: video background in the Join our team block */
+.tm-cta video.tm-cta-bg { object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .tm-cta video.tm-cta-bg { display: none; } .tm-cta { background: #3a1460 url(/images/hero/careers-cta-poster.webp) center / cover; } }

@@ -96,8 +96,11 @@ export default function TeamPage() {
 
       <section className="tm-wide">
         <div className="tm-cta tm-reveal" data-nav-theme="dark">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="tm-cta-bg" src="/images/hero/join-our-team-banner.webp" alt="" aria-hidden="true" />
+          {/* Looping background (converted from the supplied GIF) */}
+          <video className="tm-cta-bg" autoPlay muted loop playsInline preload="metadata" poster="/images/hero/careers-cta-poster.webp" aria-hidden="true">
+            <source src="/videos/careers-cta-bg.webm" type="video/webm" />
+            <source src="/videos/careers-cta-bg.mp4" type="video/mp4" />
+          </video>
           <p className="tm-subtitle is-light">Join our team</p>
           <h2>
             Start a career with <span className="tm-fade">Penaxis</span>
