@@ -324,9 +324,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-041.webp",
     "gridImage": "/images/case-studies/hero/px-041.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-041.webp",
-      "/images/case-studies/px/px-041-2.webp",
-      "/images/case-studies/px/px-041-3.webp"
+      "/images/case-studies/hero/px-041.webp"
     ]
   },
   {
@@ -526,9 +524,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-003.webp",
     "gridImage": "/images/case-studies/hero/px-003.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-003.webp",
-      "/images/case-studies/px/px-003-2.webp",
-      "/images/case-studies/px/px-003-3.webp"
+      "/images/case-studies/hero/px-003.webp"
     ]
   },
   {
@@ -728,9 +724,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-014.webp",
     "gridImage": "/images/case-studies/hero/px-014.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-014.webp",
-      "/images/case-studies/px/px-014-2.webp",
-      "/images/case-studies/px/px-014-3.webp"
+      "/images/case-studies/hero/px-014.webp"
     ]
   },
   {
@@ -1249,9 +1243,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-039.webp",
     "gridImage": "/images/case-studies/hero/px-039.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-039.webp",
-      "/images/case-studies/px/px-039-2.webp",
-      "/images/case-studies/px/px-039-3.webp"
+      "/images/case-studies/hero/px-039.webp"
     ]
   },
   {
@@ -1614,9 +1606,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-058.webp",
     "gridImage": "/images/case-studies/hero/px-058.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-058.webp",
-      "/images/case-studies/px/px-058-2.webp",
-      "/images/case-studies/px/px-058-3.webp"
+      "/images/case-studies/hero/px-058.webp"
     ]
   },
   {
@@ -1899,9 +1889,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-067.webp",
     "gridImage": "/images/case-studies/hero/px-067.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-067.webp",
-      "/images/case-studies/px/px-067-2.webp",
-      "/images/case-studies/px/px-067-3.webp"
+      "/images/case-studies/hero/px-067.webp"
     ]
   },
   {
@@ -2343,9 +2331,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-037.webp",
     "gridImage": "/images/case-studies/hero/px-037.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-037.webp",
-      "/images/case-studies/px/px-037-2.webp",
-      "/images/case-studies/px/px-037-3.webp"
+      "/images/case-studies/hero/px-037.webp"
     ]
   },
   {
@@ -2526,9 +2512,7 @@ export const ALL_CASE_STUDIES: CaseStudy[] = [
     "image": "/images/case-studies/hero/px-068.webp",
     "gridImage": "/images/case-studies/hero/px-068.webp",
     "bannerImages": [
-      "/images/case-studies/hero/px-068.webp",
-      "/images/case-studies/px/px-068-2.webp",
-      "/images/case-studies/px/px-068-3.webp"
+      "/images/case-studies/hero/px-068.webp"
     ]
   },
   {
