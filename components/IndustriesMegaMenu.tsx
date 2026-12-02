@@ -1,6 +1,7 @@
 "use client";
 
 import { INDUSTRY_MENU, type MenuIndustryGroup } from "@/lib/industryMenu";
+import { useT, useHref } from "./i18n/LocaleProvider";
 
 // Industries mega menu, laid out like the supplied reference: dark panel,
 // intro column on the left (label pill, heading, "Explore all" link and a
@@ -17,17 +18,19 @@ const ICONS: Record<MenuIndustryGroup["icon"], React.ReactNode> = {
 };
 
 export default function IndustriesMegaMenu() {
+  const tr = useT();
+  const loc = useHref();
   return (
     <div className="mega-panel im">
       <div className="im-intro">
-        <span className="im-pill">Industries</span>
-        <p className="im-title">Industries we serve</p>
-        <a href="/industries" className="im-explore">
-          Explore all industries
+        <span className="im-pill">{tr("Industries")}</span>
+        <p className="im-title">{tr("Industries we serve")}</p>
+        <a href={loc("/industries")} className="im-explore">
+          {tr("Explore all industries")}
         </a>
 
-        <a href="/industries#lets-work-together" className="mm-cta im-cta">
-          <span>Start a project</span>
+        <a href={loc("/industries#lets-work-together")} className="mm-cta im-cta">
+          <span>{tr("Start a project")}</span>
           <span className="mm-cta-icon">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </span>
@@ -42,11 +45,11 @@ export default function IndustriesMegaMenu() {
                 {ICONS[g.icon]}
               </svg>
             </span>
-            <p className="im-group-title">{g.title}</p>
+            <p className="im-group-title">{tr(g.title)}</p>
             <ul className="im-links">
               {g.items.map((t) => (
                 <li key={t.label}>
-                  <a href={t.href}>{t.label}</a>
+                  <a href={loc(t.href)}>{tr(t.label)}</a>
                 </li>
               ))}
             </ul>

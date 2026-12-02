@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useT, useHref } from "./i18n/LocaleProvider";
 
 // Shared layout for the navbar mega menus (Services, Industries, Case
 // Studies), in the /home-v2 style: a black intro panel on the left
@@ -26,15 +29,18 @@ function Arrow() {
 }
 
 export default function MegaShell({ eyebrow, title, text, cta, sectionLabel, viewAll, introExtra, children }: Props) {
+  // Callers pass English; translated here so every mega menu gets Arabic.
+  const t = useT();
+  const loc = useHref();
   return (
     <div className="mega-panel mm">
       <div className="mm-intro">
-        <p className="mm-eyebrow">{eyebrow}</p>
-        <p className="mm-title">{title}</p>
-        <p className="mm-text">{text}</p>
+        <p className="mm-eyebrow">{t(eyebrow)}</p>
+        <p className="mm-title">{t(title)}</p>
+        <p className="mm-text">{t(text)}</p>
         {introExtra}
-        <a href={cta.href} className="mm-cta">
-          <span>{cta.label}</span>
+        <a href={loc(cta.href)} className="mm-cta">
+          <span>{t(cta.label)}</span>
           <span className="mm-cta-icon">
             <Arrow />
           </span>
@@ -42,9 +48,9 @@ export default function MegaShell({ eyebrow, title, text, cta, sectionLabel, vie
       </div>
       <div className="mm-main">
         <div className="mm-head">
-          <p className="mm-eyebrow">{sectionLabel}</p>
-          <a href={viewAll.href} className="mm-viewall">
-            {viewAll.label}
+          <p className="mm-eyebrow">{t(sectionLabel)}</p>
+          <a href={loc(viewAll.href)} className="mm-viewall">
+            {t(viewAll.label)}
             <Arrow />
           </a>
         </div>

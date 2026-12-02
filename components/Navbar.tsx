@@ -121,8 +121,9 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const scrollToTop = () => {
-    if (pathname !== "/") {
-      router.push("/");
+    const home = loc("/");
+    if (pathname !== home) {
+      router.push(home);
       return;
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -147,7 +148,7 @@ export default function Navbar() {
         <div className="relative mx-auto max-w-7xl px-4 md:px-6 pt-4 md:pt-5 hidden lg:flex items-center justify-between">
           {/* LEFT CAPSULE */}
           <nav
-            aria-label="Primary"
+            aria-label={t("Primary")}
             className={`relative pointer-events-auto flex items-center gap-1 rounded-full px-2 py-2 transition-colors duration-500 ${capsuleSurface}`}
           >
             {navLeft.map((item, i) =>
@@ -241,7 +242,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={scrollToTop}
-            aria-label="Penaxis home"
+            aria-label={t("Penaxis home")}
             className={`pointer-events-auto relative flex items-center justify-center rounded-full transition-all duration-500 ease-out overflow-hidden ${capsuleSurface} ${
               scrolled ? "w-14 h-14" : "w-[168px] h-14"
             }`}
@@ -329,7 +330,7 @@ export default function Navbar() {
 
                 {item.children && (
                   <div
-                    className={`absolute right-0 top-full mt-2 transition-all duration-200 ${
+                    className={`nav-about-pop absolute right-0 top-full mt-2 transition-all duration-200 ${
                       activeMenu === "about"
                         ? "opacity-100 translate-y-0 pointer-events-auto"
                         : "opacity-0 -translate-y-2 pointer-events-none"
@@ -349,7 +350,7 @@ export default function Navbar() {
             <LanguageSwitch dark={isDark} className="mx-1" />
             <a
               href={loc(navCta.href)}
-              className="btn-grad ml-1 px-5 py-2.5 text-sm"
+              className="nav-cta-desktop btn-grad ml-1 px-5 py-2.5 text-sm"
             >
               {t(navCta.label)}
             </a>
@@ -361,7 +362,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={scrollToTop}
-            aria-label="Penaxis home"
+            aria-label={t("Penaxis home")}
             className={`flex items-center justify-center rounded-full w-12 h-12 transition-colors duration-500 ${capsuleSurface}`}
           >
             <span className="relative flex items-center justify-center w-7 h-7">
@@ -383,7 +384,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
+            aria-label={t("Open menu")}
             aria-expanded={mobileOpen}
             className={`flex items-center justify-center rounded-full w-12 h-12 transition-colors duration-500 ${capsuleSurface}`}
           >
@@ -406,7 +407,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            aria-label="Close menu"
+            aria-label={t("Close menu")}
             className="flex items-center justify-center rounded-full border border-white/15 w-12 h-12"
           >
             <span className="relative w-5 h-5 block">
@@ -416,7 +417,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="flex flex-col gap-2 px-6 pt-16 overflow-y-auto max-h-[calc(100dvh-7rem)]">
+        <nav aria-label={t("Mobile")} className="flex flex-col gap-2 px-6 pt-16 overflow-y-auto max-h-[calc(100dvh-7rem)]">
           {navMobile.map((item, i) => {
             const submenu = MOBILE_SUBMENUS[item.label];
             const isOpen = mobileAccordion === item.label;
@@ -467,7 +468,7 @@ export default function Navbar() {
                   }`}
                   style={{ overflow: "hidden" }}
                 >
-                  <ul className="flex flex-col gap-1 pb-4 pl-1 min-h-0">
+                  <ul className="nav-mobile-sub flex flex-col gap-1 pb-4 pl-1 min-h-0">
                     {submenu.items.map((sub) => (
                       <li key={sub.href}>
                         <a

@@ -2,6 +2,7 @@
 
 import { services } from "@/lib/data";
 import MegaShell from "./MegaShell";
+import { useT, useHref } from "./i18n/LocaleProvider";
 import { SERVICE_MENU_TEXT, SERVICE_TAGS } from "@/lib/serviceTags";
 
 // Services mega menu: shared MegaShell layout (black intro panel + white
@@ -34,6 +35,8 @@ const ICONS: Record<string, JSX.Element> = {
 };
 
 export default function ServicesMegaMenu() {
+  const tr = useT();
+  const loc = useHref();
   return (
     <MegaShell
       eyebrow="Services"
@@ -46,16 +49,16 @@ export default function ServicesMegaMenu() {
       <div className="mm-grid mm-grid--2 mm-svc-grid">
         {services.map((s) => (
           <div key={s.slug} className="mm-svc">
-            <a href={`/services/${s.slug}`} className="mm-svc-head">
+            <a href={loc(`/services/${s.slug}`)} className="mm-svc-head">
               <span className="mm-svc-icon">{ICONS[s.slug]}</span>
-              <span className="mm-svc-title">{s.title}</span>
+              <span className="mm-svc-title">{tr(s.title)}</span>
             </a>
-            <p className="mm-svc-text">{SERVICE_MENU_TEXT[s.slug] ?? s.short}</p>
+            <p className="mm-svc-text">{tr(SERVICE_MENU_TEXT[s.slug] ?? s.short)}</p>
             <ul className="mm-svc-tags">
               {(SERVICE_TAGS[s.slug] ?? []).map((t) => (
                 <li key={t}>
-                  <a href={`/services/${s.slug}`} className="svc-tag">
-                    {t}
+                  <a href={loc(`/services/${s.slug}`)} className="svc-tag">
+                    {tr(t)}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                   </a>
                 </li>
