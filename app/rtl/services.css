@@ -71,3 +71,8 @@ html[dir="rtl"] .sbn-num { right: auto; left: 26px; }
 /* Tech names (".NET", "Node.js") are Latin: keep their own reading order. */
 html[dir="rtl"] .tss-tile { unicode-bidi: plaintext; }
 html[dir="rtl"] .tss-tile * { unicode-bidi: plaintext; }
+
+/* "Why choose Penaxis for …": the English line-height of 1 clips Arabic
+   letters (and the purple highlight hides their tops/bottoms). */
+html[lang="ar"] .swu .swu-title { line-height: 1.45 !important; font-size: clamp(34px, 3.8vw, 56px) !important; }
+html[lang="ar"] .swu-mark { padding: 0.06em 0.12em; }
