@@ -11,13 +11,15 @@ import company from "./company";
 import chatbot from "./chatbot";
 import caseCards from "./caseCards";
 
+// Later spreads win on duplicate keys: the area that owns a term goes last
+// (industry names: industries; service names and tags: services).
 export const AR: Record<string, string> = {
   ...common,
-  ...shell,
-  ...home,
-  ...services,
-  ...industries,
-  ...company,
   ...chatbot,
   ...caseCards,
+  ...home,
+  ...company,
+  ...shell,
+  ...industries,
+  ...services,
 };

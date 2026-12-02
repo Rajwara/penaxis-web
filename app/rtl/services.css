@@ -67,3 +67,7 @@ html[dir="rtl"] .spr-line span { transform-origin: right; }
 
 /* ---- Service page: Key benefits ---- */
 html[dir="rtl"] .sbn-num { right: auto; left: 26px; }
+
+/* Tech names (".NET", "Node.js") are Latin: keep their own reading order. */
+html[dir="rtl"] .tss-tile { unicode-bidi: plaintext; }
+html[dir="rtl"] .tss-tile * { unicode-bidi: plaintext; }
