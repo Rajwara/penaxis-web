@@ -11,6 +11,7 @@ import { INDUSTRY_MENU } from "@/lib/industryMenu";
 import ServicesMegaMenu from "./ServicesMegaMenu";
 import CaseStudiesMegaMenu from "./CaseStudiesMegaMenu";
 import LanguageSwitch from "./i18n/LanguageSwitch";
+import { SERVICE_TAGS, subServiceHref } from "@/lib/serviceTags";
 import { useT, useHref } from "./i18n/LocaleProvider";
 
 const LOGO_FULL_LIGHT = "/images/logo/penaxis-logo-purple.png"; // light nav surface
@@ -39,9 +40,16 @@ function LogoMark({ size = 22 }: { size?: number }) {
   );
 }
 
-const MOBILE_SUBMENUS: Record<string, { items: { label: string; href: string }[] }> = {
+type MobileLink = { label: string; href: string; children?: { label: string; href: string }[] };
+
+const MOBILE_SUBMENUS: Record<string, { items: MobileLink[] }> = {
   Services: {
-    items: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+    // each service opens its own sub-service pages (same as the desktop capsules)
+    items: services.map((s) => ({
+      label: s.title,
+      href: `/services/${s.slug}`,
+      children: (SERVICE_TAGS[s.slug] ?? []).map((tag) => ({ label: tag, href: subServiceHref(s.slug, tag) })),
+    })),
   },
   Industries: {
     items: INDUSTRY_MENU.flatMap((g) => g.items),
@@ -65,6 +73,7 @@ export default function Navbar() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  const [mobileSubOpen, setMobileSubOpen] = useState<string | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [activeMenu, setActiveMenu] = useState<"industries" | "services" | "caseStudies" | "about" | null>(null);
   const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -469,17 +478,62 @@ export default function Navbar() {
                   style={{ overflow: "hidden" }}
                 >
                   <ul className="nav-mobile-sub flex flex-col gap-1 pb-4 pl-1 min-h-0">
-                    {submenu.items.map((sub) => (
-                      <li key={sub.href}>
-                        <a
-                          href={loc(sub.href)}
-                          onClick={() => setMobileOpen(false)}
-                          className="block py-2 text-base text-white/70 hover:text-volt transition-colors"
-                        >
-                          {t(sub.label)}
-                        </a>
-                      </li>
-                    ))}
+                    {submenu.items.map((sub) => {
+                      if (!sub.children?.length) {
+                        return (
+                          <li key={sub.href}>
+                            <a
+                              href={loc(sub.href)}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-2 text-base text-white/70 hover:text-volt transition-colors"
+                            >
+                              {t(sub.label)}
+                            </a>
+                          </li>
+                        );
+                      }
+                      const subOpen = mobileSubOpen === sub.href;
+                      return (
+                        <li key={sub.href} className="nav-msub">
+                          <div className="flex items-center justify-between gap-3">
+                            <a
+                              href={loc(sub.href)}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-2 text-base text-white/80 hover:text-volt transition-colors"
+                            >
+                              {t(sub.label)}
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => setMobileSubOpen(subOpen ? null : sub.href)}
+                              aria-expanded={subOpen}
+                              aria-label={t(subOpen ? "Hide {name}" : "Show {name}", { name: t(sub.label) })}
+                              className="nav-msub-toggle shrink-0 grid place-items-center w-9 h-9 rounded-full border border-white/15 text-white/70"
+                            >
+                              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform duration-300 ${subOpen ? "rotate-180" : ""}`}>
+                                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </button>
+                          </div>
+                          <div className={`grid transition-all duration-300 ease-in-out ${subOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} style={{ overflow: "hidden" }}>
+                            <ul className="nav-msub-list min-h-0 flex flex-col gap-0.5 pb-2">
+                              {sub.children.map((c) => (
+                                <li key={c.href}>
+                                  <a
+                                    href={loc(c.href)}
+                                    onClick={() => setMobileOpen(false)}
+                                    tabIndex={subOpen ? undefined : -1}
+                                    className="block py-1.5 text-sm text-white/55 hover:text-volt transition-colors"
+                                  >
+                                    {t(c.label)}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>

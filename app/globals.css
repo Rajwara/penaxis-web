@@ -13621,3 +13621,7 @@ html.vb-hero .pxc-teaser { opacity: 0 !important; visibility: hidden; translate:
   .sl-tab, .sl-tab.cc-cleared { left: 24px; bottom: 28px; }
   .stt-btn, .stt-btn.cc-cleared { left: 26px; bottom: 90px; }
 }
+
+/* Phone menu: sub-service pages under each service */
+.nav-msub-list { margin-left: 0.25rem; padding-left: 0.9rem; border-left: 1px solid rgba(255,255,255,.12); }
+html[dir="rtl"] .nav-msub-list { margin-left: 0; margin-right: 0.25rem; padding-left: 0; padding-right: 0.9rem; border-left: 0; border-right: 1px solid rgba(255,255,255,.12); }
