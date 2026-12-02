@@ -1,0 +1,15 @@
+/* Arabic (RTL) fixes: policy pages (/ar/policies/privacy, /ar/policies/terms).
+   Loaded only on /ar pages. The body grid (contents list beside the article),
+   numbered sections, key-point cards and tabs mirror on their own; these rules
+   flip the physical left/right list bullets and keep phone numbers in order. */
+
+/* ---- Bullet lists: bullet and its padding on the right ---- */
+html[dir="rtl"] .fwb .pol-section li { padding: 12px 40px 12px 16px; }
+html[dir="rtl"] .fwb .pol-section li::before { left: auto; right: 18px; }
+
+/* ---- "Need help?" box: the phone link reads left to right (+92 ...) ---- */
+html[dir="rtl"] .fwb .pol-help a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+
+/* ---- Translation note under "Last updated" (Arabic page only) ---- */
+html[dir="rtl"] .fwb .pol-note { max-width: 620px; margin: 16px auto 0 !important; color: var(--pol-muted); font-size: 14px; line-height: 24px; }
+html[dir="rtl"] .fwb .pol-note a { color: #000; font-weight: 500; border-bottom: 1px solid currentColor; white-space: nowrap; }

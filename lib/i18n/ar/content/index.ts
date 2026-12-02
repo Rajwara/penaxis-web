@@ -1,4 +1,4 @@
-// Long-form Arabic (case study and blog article text). Used only on the
+// Long-form Arabic (case study, blog article and policy text). Used only on the
 // server (lib/i18n/server.ts) so it is never sent to the browser as a
 // dictionary: pages render already-translated HTML.
 import cs1 from "./cs1";
@@ -8,6 +8,9 @@ import cs4 from "./cs4";
 import cs5 from "./cs5";
 import blog from "./blog";
 import splits from "./splits";
+import industryPages from "./industryPages";
+import careers from "./careers";
+import policies from "./policies";
 
 export const AR_CONTENT: Record<string, string> = {
   ...cs1,
@@ -17,4 +20,7 @@ export const AR_CONTENT: Record<string, string> = {
   ...cs5,
   ...blog,
   ...splits,
+  ...industryPages,
+  ...careers,
+  ...policies,
 };

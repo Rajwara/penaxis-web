@@ -1,0 +1,37 @@
+/* Arabic (RTL) fixes: careers page (/ar/careers) and job pages
+   (/ar/careers/[slug]). Loaded only on /ar pages. Flex rows and grids
+   mirror on their own; these rules mirror arrows and physical offsets and
+   give the Arabic headings room (the Latin headings use line-height 1). */
+
+/* ---- Hero: "أفضل خطوة / في مسيرتك [tile] المهنية / تبدأ من هنا" ---- */
+html[dir="rtl"] .car-page .crh-title { line-height: 1.35; }
+/* The arrow tile points up-left (the tile is mirrored, so the hover turn
+   mirrors too). */
+html[dir="rtl"] .car-page .crh-tile { transform: translateY(-0.02em) scaleX(-1); }
+/* Curved eyebrow/label arrows point left. */
+html[dir="rtl"] .crh-eyebrow-icon,
+html[dir="rtl"] .crh-label-icon { transform: scaleX(-1); }
+html[dir="rtl"] .car-page .crh-dark-title { line-height: 1.3; }
+html[dir="rtl"] .car-page .crh-stat-value { line-height: 1.2; }
+/* Logo marquee: keep the left-scrolling strip (an RTL track would start off
+   to the right and leave a gap). */
+html[dir="rtl"] .crh-logos-track { direction: ltr; }
+
+/* ---- Open roles list ---- */
+html[dir="rtl"] .car-page .car-roles-title { line-height: 1.3; }
+html[dir="rtl"] .car-page .car-row-title { line-height: 1.35; }
+html[dir="rtl"] .car-row-cta svg { transform: translate(0, 0) scaleX(-1); }
+html[dir="rtl"] .car-row:hover .car-row-cta svg { transform: translate(-2px, -2px) scaleX(-1); }
+
+/* ---- Job page ---- */
+html[dir="rtl"] .job-back svg { transform: scaleX(-1); }
+html[dir="rtl"] .job-page .job-title { line-height: 1.3; }
+html[dir="rtl"] .job-page .job-content h2 { line-height: 1.35; }
+html[dir="rtl"] .job-content li { padding-left: 0; padding-right: 28px; }
+html[dir="rtl"] .job-content li::before { left: auto; right: 9px; top: 11px; }
+html[dir="rtl"] .job-page .job-apply-title { line-height: 1.3; }
+/* Email / phone typed left-to-right, aligned with the Arabic labels. */
+html[dir="rtl"] .job-field input[type="email"],
+html[dir="rtl"] .job-field input[type="tel"] { direction: ltr; text-align: right; }
+/* Uploaded file names are usually Latin. */
+html[dir="rtl"] .job-upload strong { unicode-bidi: plaintext; }

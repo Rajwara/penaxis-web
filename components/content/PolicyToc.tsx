@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
-/** "On this page" list that highlights the section currently in view. */
+/** "On this page" list that highlights the section currently in view.
+ * Titles arrive in English and are translated here (Arabic: lib/i18n/ar/policiesUi). */
 export default function PolicyToc({ items }: { items: { id: string; title: string }[] }) {
+  const t = useT();
   const [active, setActive] = useState(items[0]?.id);
   const listRef = useRef<HTMLOListElement>(null);
 
@@ -39,7 +42,7 @@ export default function PolicyToc({ items }: { items: { id: string; title: strin
         <li key={i.id}>
           <a href={`#${i.id}`} className={active === i.id ? "on" : undefined} aria-current={active === i.id ? "true" : undefined}>
             <span>{String(n + 1).padStart(2, "0")}</span>
-            {i.title}
+            {t(i.title)}
           </a>
         </li>
       ))}

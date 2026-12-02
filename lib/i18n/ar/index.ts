@@ -12,10 +12,13 @@ import chatbot from "./chatbot";
 import caseCards from "./caseCards";
 import caseStudiesUi from "./caseStudiesUi";
 import blogUi from "./blogUi";
+import policiesUi from "./policiesUi";
 import subAiMvp from "./sub-ai-mvp";
 import subDigitalTransformation from "./sub-digital-transformation";
 import subSalesGrowth from "./sub-sales-growth";
 import subWebCrmSoftware from "./sub-web-crm-software";
+import industryPagesUi from "./industryPagesUi";
+import careers from "./careers";
 
 // Later spreads win on duplicate keys: the area that owns a term goes last
 // (industry names: industries; service names and tags: services).
@@ -25,13 +28,16 @@ export const AR: Record<string, string> = {
   ...caseCards,
   ...caseStudiesUi,
   ...blogUi,
+  ...policiesUi,
   ...subAiMvp,
   ...subDigitalTransformation,
   ...subSalesGrowth,
   ...subWebCrmSoftware,
   ...home,
   ...company,
+  ...careers,
   ...shell,
+  ...industryPagesUi,
   ...industries,
   ...services,
 };
