@@ -252,7 +252,7 @@ export default function HomeV2Cta({
                   <div className={`hv2q-contact ${slide("left")}`}>
                     <div>
                       <div className="hv2q-text-s is-light">{t("Call us")}</div>
-                      <a href={telHref} className="hv2q-link hv2q-phone">{contact.phone}</a>
+                      <a href={telHref} className="hv2q-link">{contact.phone}</a>
                     </div>
                   </div>
 
