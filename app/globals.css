@@ -13645,3 +13645,16 @@ html[dir="rtl"] .nav-msub-list { margin-left: 0; margin-right: 0.25rem; padding-
 @media (max-width: 767px) {
   .qq-tab, .qq-tab:hover { padding: 0.75rem 0.12rem; font-size: 0.62rem; letter-spacing: 0.04em; line-height: 1; border-radius: 0 8px 8px 0; }
 }
+
+/* Phones: smaller chat button (and teaser bubble moved down to match) */
+@media (max-width: 767px) {
+  .pxc-launcher { width: 48px; height: 48px; right: 16px; bottom: 26px; }
+  .pxc-launcher .pxr-bot { width: 34px; }
+  .pxc-teaser { right: 16px; bottom: 84px; max-width: 220px; font-size: 13px; padding: 9px 28px 9px 12px; }
+}
+
+/* Phones: "Let's chat" tab back to a readable, tappable size (between the
+   original and the earlier slim version). */
+@media (max-width: 767px) {
+  .qq-tab, .qq-tab:hover { padding: 0.95rem 0.32rem; font-size: 0.72rem; letter-spacing: 0.06em; line-height: 1.1; border-radius: 0 10px 10px 0; }
+}
