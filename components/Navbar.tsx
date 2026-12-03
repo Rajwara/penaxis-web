@@ -451,25 +451,34 @@ export default function Navbar() {
                 className="border-b border-white/10"
                 style={{ transitionDelay: mobileOpen ? `${i * 40}ms` : "0ms" }}
               >
-                <button
-                  type="button"
-                  onClick={() => setMobileAccordion(isOpen ? null : item.label)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 py-3 font-display text-4xl font-medium transition-colors hover:text-volt"
-                >
-                  {t(item.label)}
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="22"
-                    height="22"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    className={`shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                <div className="flex items-center justify-between gap-4">
+                  <a
+                    href={loc(item.href)}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 py-3 font-display text-4xl font-medium transition-colors hover:text-volt"
                   >
-                    <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
+                    {t(item.label)}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setMobileAccordion(isOpen ? null : item.label)}
+                    aria-expanded={isOpen}
+                    aria-label={t(isOpen ? "Hide {name}" : "Show {name}", { name: t(item.label) })}
+                    className="shrink-0 grid place-items-center w-11 h-11 rounded-full border border-white/15 transition-colors hover:text-volt"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className={`shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                    >
+                      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
 
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${
