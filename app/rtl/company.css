@@ -70,3 +70,9 @@ html[dir="rtl"] .tm-js .tm-reveal.in { transform: none; }
 html[dir="rtl"] .cv2-locator .leaflet-container { direction: ltr; }
 /* Street addresses are written in Latin script */
 html[dir="rtl"] .cv2-info-grid p { unicode-bidi: plaintext; text-align: right; }
+
+/* "Building what's next" big line at the bottom of the journey panel: it is
+   pushed below the panel edge on purpose, which suits Latin capitals but
+   cuts off the lower half of Arabic letters. Lift it inside the panel. */
+html[lang="ar"] .cz-big { bottom: 2vw; margin-bottom: 0; line-height: 1.25; font-size: 8.5vw; }
+@media (max-width: 767px) { html[lang="ar"] .cz-big { bottom: 3vw; font-size: 12vw; } }
