@@ -13675,3 +13675,14 @@ html.px-loaded .px-loader { display: none; }
    (it used to be pushed past the bottom edge, cutting the letters). */
 .cz-big { bottom: 1.6vw; margin-bottom: 0; line-height: 1.05; }
 @media (max-width: 767px) { .cz-big { bottom: 3vw; font-size: 13vw; } }
+
+/* Team cards: Safari (iOS) can size the photo box from the image's own
+   800px width instead of the aspect ratio, so the card became very wide and
+   showed only the torso. Width is now set explicitly from the height. */
+.ts-section { --ts-h: clamp(260px, calc(100svh - 470px), 512px); }
+.ts-media { height: var(--ts-h); width: calc(var(--ts-h) * 338 / 512); aspect-ratio: auto; flex: none; }
+.ts-card { width: calc(var(--ts-h) * 338 / 512); }
+.ts-img { object-position: 50% 20%; }
+@media (max-width: 767px) {
+  .ts-section { --ts-h: clamp(260px, calc(100svh - 430px), 460px); }
+}
