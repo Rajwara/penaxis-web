@@ -13670,3 +13670,8 @@ html.px-loaded .px-loader { display: none; }
    (replaces the radial gradient above). */
 .nav-cta-desktop.btn-grad, .nav-cta-mobile.btn-grad { background: #734fa0; background-image: none; box-shadow: 0 8px 20px -8px rgba(115, 79, 160, 0.55); transition: background 0.2s, transform 0.2s ease, box-shadow 0.2s ease; }
 .nav-cta-desktop.btn-grad:hover, .nav-cta-mobile.btn-grad:hover { background: #5c3e82; background-image: none; box-shadow: 0 10px 24px -8px rgba(92, 62, 130, 0.6); }
+
+/* Who we are: "Building what's next" line fully inside the journey panel
+   (it used to be pushed past the bottom edge, cutting the letters). */
+.cz-big { bottom: 1.6vw; margin-bottom: 0; line-height: 1.05; }
+@media (max-width: 767px) { .cz-big { bottom: 3vw; font-size: 13vw; } }
