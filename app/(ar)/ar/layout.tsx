@@ -7,6 +7,7 @@ import QuickQuote from "@/components/QuickQuote";
 import StoreLocator from "@/components/StoreLocator";
 import Chatbot from "@/components/chatbot/Chatbot";
 import { chatbotData } from "@/components/chatbot/data";
+import SiteLoader, { loaderInitScript } from "@/components/SiteLoader";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { AR } from "@/lib/i18n/server";
 
@@ -46,8 +47,10 @@ export default function ArabicRootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ar" dir="rtl">
       <body className="bg-paper text-ink antialiased">
+        <script dangerouslySetInnerHTML={{ __html: loaderInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <LocaleProvider lang="ar" dict={AR}>
+          <SiteLoader />
           {children}
           <ScrollToTop />
           <QuickQuote />

@@ -13658,3 +13658,10 @@ html[dir="rtl"] .nav-msub-list { margin-left: 0; margin-right: 0.25rem; padding-
 @media (max-width: 767px) {
   .qq-tab, .qq-tab:hover { padding: 0.95rem 0.32rem; font-size: 0.72rem; letter-spacing: 0.06em; line-height: 1.1; border-radius: 0 10px 10px 0; }
 }
+
+/* Site loader (components/SiteLoader.tsx): black full-screen logo animation */
+.px-loader { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: #000; opacity: 1; transition: opacity .5s ease; }
+.px-loader.is-fading { opacity: 0; pointer-events: none; }
+.px-loader-video { width: min(70vw, 620px); height: auto; display: block; }
+html.px-loaded .px-loader { display: none; }
+@media (max-width: 767px) { .px-loader-video { width: 86vw; } }

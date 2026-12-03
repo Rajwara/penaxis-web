@@ -8,6 +8,7 @@ import QuickQuote from "@/components/QuickQuote";
 import StoreLocator from "@/components/StoreLocator";
 import Chatbot from "@/components/chatbot/Chatbot";
 import { chatbotData } from "@/components/chatbot/data";
+import SiteLoader, { loaderInitScript } from "@/components/SiteLoader";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 
 export const metadata: Metadata = {
@@ -63,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-paper text-ink antialiased">
+        <script dangerouslySetInnerHTML={{ __html: loaderInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -70,6 +72,7 @@ export default function RootLayout({
         {/* CuboidLoader temporarily disabled per client request — re-enable by uncommenting */}
         {/* <CuboidLoader /> */}
         <LocaleProvider lang="en">
+          <SiteLoader />
           {children}
           <ScrollToTop />
           <QuickQuote />
