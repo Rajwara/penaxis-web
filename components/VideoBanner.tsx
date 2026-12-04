@@ -107,7 +107,7 @@ export default function VideoBanner() {
         ref={videoRef}
         className="vb-video"
         src={src}
-        poster="/images/hero/video-banner-poster.jpg"
+        poster={src?.includes("-mobile") ? "/images/hero/video-banner-poster-mobile.jpg" : "/images/hero/video-banner-poster.jpg"}
         loop
         playsInline
         preload="auto"
